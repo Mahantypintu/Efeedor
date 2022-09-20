@@ -1,0 +1,408 @@
+/**
+ * AngularJS Tutorial 1
+ * @author Nick Kaye <nick.c.kaye@gmail.com>
+ */
+/**
+ * Main AngularJS Web Application
+ */
+var app = angular.module('ehandorApp', [
+    'ngRoute', 'ui.bootstrap', 'ngSanitize' 
+]);
+
+/**
+ * Configure the Routes
+ */
+
+app.config(['$routeProvider', function($routeProvider) {
+    $routeProvider
+        // Home
+        .when("/", {
+            templateUrl: "views/application/profile.html",
+			controller: "ProfileCtrl"
+        })
+        .when("/forgot_password", {
+            templateUrl: "views/users/forgot_password.html",
+            controller: "ProfileCtrl"
+        }).
+    when("/register", {
+        templateUrl: "views/users/sigup.html",
+        controller: "ProfileCtrl"
+    }).
+    when("/contact_us", {
+        templateUrl: "views/users/contact_us.html",
+        controller: "ProfileCtrl"
+    }).
+    when("/term_condition", {
+        templateUrl: "views/pages/termandcondition.html",
+        controller: "ProfileCtrl"
+    }).
+    when("/profile", {
+        templateUrl: "views/application/profile.html",
+        controller: "ProfileCtrl"
+    }).
+	
+	when("/setuppage", {
+        templateUrl: "views/application/setuppage.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/registration-success", {
+        templateUrl: "views/users/registration-success.html",
+        controller: "ProfileCtrl"
+
+    }).
+    when("/edit-profile", {
+        templateUrl: "views/users/edit-profile.html",
+        controller: "EditApplicatioCtrl"
+
+    }).
+	when("/googleLink", {
+        templateUrl: "views/pages/googleLink.html",
+        controller: "ApplicationCtrl"
+
+    }).
+	when("/thankyou", {
+        templateUrl: "views/pages/thankyoupage.html",
+        controller: "ApplicationCtrl"
+
+    }).
+	when("/thankyouKannada", {
+        templateUrl: "views/pages/thankyoupageKannada.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/about", {
+        templateUrl: "views/pages/about.html",
+        controller: "EditApplicatioCtrl"
+
+    }).
+    when("/termandcondition", {
+        templateUrl: "views/pages/termandcondition.html",
+        controller: "EditApplicatioCtrl"
+
+    }).
+    when("/support", {
+        templateUrl: "views/pages/support.html"
+    }).
+	when("/sharepage", {
+        templateUrl: "views/pages/sharepage.html"
+    }).
+	
+    when("/wardlist", {
+        templateUrl: "views/application/wardlist.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/patientlist", {
+        templateUrl: "views/application/patientlist.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/modulelist", {
+        templateUrl: "views/application/modulelist.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/modulelisthistory", {
+        templateUrl: "views/application/modulelisthistory.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/handoverlist", {
+        templateUrl: "views/application/handoverlist.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/nursecare", {
+        templateUrl: "views/application/nursecare.html",
+        controller: "NurseCareCtrl"
+
+    }).
+    when("/nursecare", {
+            templateUrl: "views/application/nursecare.html",
+            controller: "NurseCareCtrl"
+
+     }).
+    when("/patientfeedback", {
+        templateUrl: "views/application/patientfeedback.html",
+        controller: "PatientFeedbackCtrl"
+
+    }).
+	
+	when("/interimFeedback", {
+            templateUrl: "views/application/interimFeedback.html",
+            controller: "interimFeedback"
+
+        }).
+	when("/patientfeedbackOp", {
+            templateUrl: "views/application/patientfeedbackOp.html",
+            controller: "PatientFeedbackCtrl"
+
+        }).
+     when("/patientfeedbackKannada", {
+            templateUrl: "views/application/patientfeedbackkannada.html",
+            controller: "PatientFeedbackCtrl"
+
+        }).
+    when("/intake", {
+        templateUrl: "views/application/intake.html",
+        controller: "IntakeCtrl"
+
+    }).
+	when("/patientfeedbackOp", {
+            templateUrl: "views/application/patientfeedbackOp.html",
+            controller: "PatientFeedbackCtrlOP"
+
+        }).
+    when("/handoverReport", {
+        templateUrl: "views/application/handoverReport.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/nursenotes", {
+        templateUrl: "views/application/nursenote/list.html",
+        controller: "NurseNotesCtrl"
+
+    }).
+    when("/nursenotel1", {
+        templateUrl: "views/application/nursenote/nursenotel1.html",
+        controller: "NurseNotesCtrl"
+
+    }).
+    when("/nursenotel2", {
+        templateUrl: "views/application/nursenote/nursenotel2.html",
+        controller: "NurseNotesCtrl"
+
+    }).
+
+    when("/nursenotel3", {
+        templateUrl: "views/application/nursenote/nursenotel3.html",
+        controller: "NurseNotesCtrl"
+
+    }).
+    when("/vitalsigns", {
+        templateUrl: "views/application/vitalsign.html",
+        controller: "VitalSignsCtrl"
+
+    }).
+	when("/sink", {
+        templateUrl: "views/application/sink.html",
+        controller: "ApplicationCtrl"
+
+    }).
+
+	when("/updateapk", {
+        templateUrl: "views/application/updateapk.html",
+        controller: "ApplicationCtrl"
+
+    }).
+
+    when("/credits", {
+            templateUrl: "views/pages/credits.html",
+            controller: "EditApplicatioCtrl"
+
+        })
+        .otherwise("/", {
+            templateUrl: "partials/404.html",
+            controller: "PageCtrl"
+        });
+}]).run(['$rootScope', '$http', '$browser', '$timeout', "$route", "$location", "$window", function($rootScope, $http, $browser, $timeout, $route, $location, $window) {
+    $rootScope.youimage = 'dist/img/maleavatar.png';
+    localStorage.removeItem('ehandor');
+    $rootScope.baseurl_main = 'https://devv8.efeedor.com//api';
+	$rootScope.weblink = 'http://devv8.efeedor.com/ipfeedback'; 
+    $location.path('/profile');
+    $rootScope.loginactive = true;
+    $rootScope.activesubmenu = false;
+    $rootScope.loader = false;
+	$rootScope.gotoqrpage = function(){
+		$location.path('/support');
+	}
+	$rootScope.gotosharepage = function(){
+		$location.path('/sharepage');
+	}
+	
+    $rootScope.internetcheck = function() {
+        if (!navigator.onLine) {
+            $rootScope.internetstatus = true;
+            $rootScope.loader = false;
+            navigator.showToast('Internet Connection error');
+            $rootScope.$apply();
+            return false;
+        } else {
+            return true;
+        }
+
+
+        return true;
+    };
+	$rootScope.gohome = function() {
+        $location.path('/profile');
+    }
+    //Module list
+        $rootScope.handover = true;
+        $rootScope.nurshingnotes = true;
+        $rootScope.nurshingcare = true;
+        $rootScope.intake = true;
+        $rootScope.vital = true;
+
+
+    setInterval(function() {
+
+        //$rootScope.loader = false;
+        $rootScope.$apply();
+    }, 90000)
+
+    setInterval(function() {
+        $('.modal-backdrop').hide();
+
+        $rootScope.$apply();
+    }, 5000)
+
+    $rootScope.logout = function() {
+        $rootScope.loginactive = false;
+        $rootScope.hidemenu();
+          localStorage.removeItem('ehandor');
+        $location.path('/profile');
+    }
+	
+	if (localStorage.getItem("feedbackstore")) {
+		dataset = JSON.parse(localStorage.getItem("feedbackstore"));
+		$rootScope.feedbackstored = dataset.length;
+		
+	}else{
+		 localStorage.setItem("feedbackstore", '[]');
+	}	
+	if (localStorage.getItem("feedbackstore_OP")) {
+		dataset = JSON.parse(localStorage.getItem("feedbackstore_OP"));
+		$rootScope.feedbackstored_OP = dataset.length;
+		
+	}else{
+		 localStorage.setItem("feedbackstore_OP", '[]');
+	}
+	$rootScope.sinkdatafun = function(){
+		var dataset = JSON.parse(localStorage.getItem("feedbackstore"));
+		$rootScope.loader = true;
+        $http.post($rootScope.baseurl_main + '/sinkdataip.php', dataset,{timeout:20000}).then(function(responsedata) {
+            console.log(responsedata);
+			$rootScope.loader = false;
+            localStorage.setItem("feedbackstore", '[]');
+            //$rootScope.logout();
+			$rootScope.feedbackstored = 0;
+
+        },function myError(response) {
+			console.log(responsedata);
+			 $rootScope.loader = false;
+			alert('Internet Error Try Again');
+		});
+		
+		$rootScope.sinkdatafun_OP();
+	}
+	
+	$rootScope.sinkdatafun_OP = function(){
+		var dataset = JSON.parse(localStorage.getItem("feedbackstore_OP"));
+        $rootScope.loader = true;
+        $http.post($rootScope.baseurl_main + '/sinkdata.php', dataset,{timeout:20000}).then(function(responsedata) {
+            console.log(responsedata);
+			 $rootScope.loader = false;
+            localStorage.setItem("feedbackstore_OP", '[]');
+            //$rootScope.logout();
+			$rootScope.feedbackstored_OP = 0;
+
+        },function myError(response) {
+			 $rootScope.loader = false;
+			alert('Internet Error Try Again');
+		});
+	}
+	
+	
+	$rootScope.gotosinkpage = function(){
+		 $location.path('/sink');
+	}
+
+    $rootScope.backtohomepage = function() {
+        $location.path('/profile');
+    }
+
+    $rootScope.editprolink = function() {
+        $location.path('/editbacktohomepage-profile2');
+    }
+    $rootScope.hidemenu = function() {
+        $('#appinfunderline').removeClass('appinfline');
+        $rootScope.activesubmenu = false;
+        $('.control-sidebar-dark').removeClass('control-sidebar-open');
+
+    }
+    $rootScope.profilen = {};
+    $rootScope.setinit = function() {
+        if (localStorage.getItem("setting_data")) {
+            console.log('SETTING IS THERE');
+        }else{
+			$location.path('/setuppage');
+		}
+    }
+	
+	
+	$rootScope.setupapplication = function(){
+		//$rootScope.loader = true;
+		$http.get($rootScope.baseurl_main + '/ward.php', {timeout:20000}).then(function(responsedata) {
+                //$rootScope.loader = false;
+                //$scope.wardlist = responsedata.data;
+				localStorage.setItem("wardIP", JSON.stringify(responsedata.data));
+				localStorage.setItem("setting_data", JSON.stringify(responsedata.data.setting_data));
+				$rootScope.loader = false;
+				$rootScope.setting_data = JSON.parse(localStorage.getItem("setting_data"));
+				$rootScope.setupapplicationOP();
+            },
+            function myError(response) {
+				$rootScope.loader = false;
+                //alert('Internal server error');
+            }
+        );
+		
+	}
+	$rootScope.setupapplicationOP = function(){
+		//$rootScope.loader = true;
+		$http.get($rootScope.baseurl_main + '/department.php', {timeout:20000}).then(function(responsedata) {
+                //$rootScope.loader = false;
+                //$scope.wardlist = responsedata.data;
+				localStorage.setItem("wardOP", JSON.stringify(responsedata.data));
+				$rootScope.loader = false;
+				//$rootScope.getcordinatorlist();
+            },
+            function myError(response) {
+				$rootScope.loader = false;
+                //alert('Internal server error');
+            }
+        );
+		
+	}
+	$rootScope.getcordinatorlist = function(){
+		//$rootScope.loader = true;
+		$http.get($rootScope.baseurl_main + '/cordinators.php', {timeout:20000}).then(function(responsed) {
+						$rootScope.loader = false;
+						
+						localStorage.setItem("cordinator", JSON.stringify(responsed.data));
+						//alert('Data successfully updated');
+                
+					},
+					function myError(response) {
+						$rootScope.loader = false;
+						//alert('Internal server error');
+					}
+				);
+	}
+	$rootScope.setupapplication();
+	$rootScope.setupapplicationOP();
+
+
+
+
+    $rootScope.userguid = true;
+}]);
+app.config(['$locationProvider', function($locationProvider) {
+    $locationProvider.hashPrefix('!');
+}]);
+app.config(['$qProvider', function($qProvider) {
+    $qProvider.errorOnUnhandledRejections(false);
+}]);

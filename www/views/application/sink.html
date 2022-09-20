@@ -1,0 +1,27 @@
+<div class="loginpage"  ng-controller="ApplicationCtrl"   >
+
+		<div class="box box-primary profilepage" >
+            <div class="box-body box-profile">
+              
+
+             
+
+              <h3 class="text-muted text-center">Sync application Data</h3>
+			  <br />
+			  <p>Kindly sync locally stored patient feedbacks to the server by clicking Sync Feedbacks Button.</p>
+			  <br>
+			           <p class="text-center">
+                <input ng-show="feedbackstored > 0 || feedbackstored_OP > 0" type="button" ng-click="sinkdatafun()" style="    width: 200px; " class="btn btn-primary" value="Sync Feedbacks">
+				<input ng-show="feedbackstored == 0 && feedbackstored_OP == 0" type="button"  style="    width: 200px; " class="btn btn-default" value="Sync Feedbacks">
+</p>
+<br >
+          
+			  <p>Note: This feature allows you to capture patient feedbacks even when the device is not connected to the Internet(offline). After you capture the patient feedbacks offline, kindly do not forget to connect the device to Wifi/ Internet and click on Sync feedback button. This will push your local data to the server.</p>
+<br />
+  
+			</div>
+            <!-- /.box-body -->
+		</div>
+    <input type="button" style="display:none;" id="ongoback" ng-click="gohome()">
+  
+</div>

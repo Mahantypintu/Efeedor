@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html class="no-js">
+   <!--<![endif]-->
+   <head>
+      <!-- Meta-Information -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>Efeedor Patient feedback Management Software</title>
+      <!-- Tell the browser to be responsive to screen width -->
+      <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+      <!-- Bootstrap 3.3.7 -->
+      <link rel="stylesheet" href="library/bootstrap/css/bootstrap.min.css">
+      <!-- Font Awesome -->
+      <link rel="stylesheet" href="library/font-awesome/css/font-awesome.min.css">
+      <link rel="stylesheet" href="dist/css/AdminLTE.css">
+      <link rel="stylesheet" href="dist/css/skins/_all-skins.min.css">
+      <link rel="stylesheet" href="dist/css/bootstrap-float-label.css">
+      <!-- Morris chart -->
+      <link rel="stylesheet" href="library/3d/carousel-3d.css">
+      <link rel="stylesheet" href="dist/css/custom.css">
+   </head>
+   <body class="hold-transition skin-blue sidebar-mini" ng-app="ehandorApp">
+      <div class="wrapper">
+         <header ng-include='"templates/header.html"' class="main-header" ng-show="loginactive == true"> </header>
+         <div class="contentwrapper hidebeforeload"  ng-click="hidemenu()" ng-view></div>
+         <aside ng-include='"templates/menu.html"' class="control-sidebar control-sidebar-dark"></aside>
+      </div>
+      <script src="library/jquery/jquery.min.js"></script>
+      <script src="cordova.js"></script>
+      <script src="index.js"></script>
+      <!-- jQuery UI 1.11.4 -->
+      <script src="library/jquery-ui/jquery-ui.min.js"></script>
+      <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+      <!-- Bootstrap 3.3.7 -->
+      <script src="library/bootstrap/js/bootstrap.min.js"></script>
+      <script src="library/jquery-slimscroll/jquery.slimscroll.js"></script>
+      <script src="dist/js/adminlte.min.js"></script>
+		<script type="text/javascript" src="library/SocialSharing.js"></script>
+      <!-- Vendor: Angular, followed by our custom Javascripts -->
+      <script src="library/angular.min.js"></script>
+      <script src="library/angular-route.min.js"></script>
+      <script src="library/angular-sanitize/angular-sanitize.js"></script>
+      <script src="library/angular-swipe/dist/angular-swipe.js"></script>
+      <script src="library/angular-touch.js"></script>
+	  <!-- <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular-animate.js"> -->
+      <!-- Our Website Javascripts -->
+      <script src="library/ui-bootstrap-tpls.min.js"></script>
+      <script src="app/app.js"></script>
+      <script src="app/ProfileCtrl.js"></script>
+      <script src="app/ApplicationCtrl.js"></script>
+      
+      <script src="app/PatientFeedbackCtrl.js"></script>
+      <script src="app/PatientFeedbackCtrlOP.js"></script>
+      <script src="app/interimFeedback.js"></script>
+
+
+      <div class="nointernet text-center" ng-click="hideinterneterror()" ng-show="internetstatus == true">
+      </div>
+      <div ng-show="loader == true" class="loadercontainer" >
+         <div class="loader"></div>
+      </div>
+      <div id="logout" class="modal fade" role="dialog">
+         <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+               <div class="modal-body">
+                  <h2>Do you want to Logout?</h2>
+                  <div class="form-group">
+                     <button type="button" ng-click="logout()"  data-dismiss="modal" class="btn btn-primary col-md-2 appbutton lgoinbutton">Yes</button>
+                     <button type="button" data-dismiss="modal" class="btn btn-primary col-md-2 appbutton signupbutton logoutcancle">No</button>
+                  </div>
+                  <br />
+               </div>
+            </div>
+         </div>
+      </div>
+      <script src="app/backbutton.js"></script>
+   </body>
+</html>

@@ -1,0 +1,35 @@
+<div class=" loginpage" ng-controller="ApplicationCtrl">
+   <div class="login-box">
+      <div class="login-logo">
+        
+      </div>
+      <!-- /.login-logo -->
+      <div class="login-box-body">
+         <p class="login-box-msg"> <img src="dist/img/logo.png" class="logoholder"></p>
+		  
+		  <div class="row" align="center">
+			  <h3>Contact Us</h3>
+			  <p>
+				  In case of support, queries or suggestions, please write a mail at &nbsp<a href="mailto:contact@efeedor.com">contact@efeedor.com </a></p>
+			  <p>OR</p>
+			  <p> To talk to us, call us at +91 9964244957/ +91 8151801000
+			  </p>
+
+			  <p>OR</p>
+			  <p>In case of errors, Watsapp your error message/ screenshot to +91 9964244957
+			  </p>
+		   </div>
+         
+      </div>
+      <!-- /.login-box-body -->
+   </div>
+   <!-- /.login-box -->
+	<input type="button" style="display:none;" id="ongobackcontact" ng-click="backtohomepage()">
+	<script>
+	document.addEventListener("backbutton", onBackKeyDown, false);
+
+	function onBackKeyDown() {
+		$('#ongobackcontact').click();
+	}
+	</script>
+</div>

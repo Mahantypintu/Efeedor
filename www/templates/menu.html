@@ -1,0 +1,35 @@
+ <div class="user-panel">
+        <div class="pull-left image">
+          <img src="dist/img/user.png" class="img-circle" alt="User Image">
+        </div>
+        <div class="pull-left info">
+          <p>{{profile.username}}</p>
+          <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
+        </div>
+      </div>
+<ul class="sidebar-menu" data-widgetr="tree">
+        <li class="header">MAIN NAVIGATION</li>
+        <li class="active treeview" >
+            <a href="#!/about" ng-click="hidemenu()"><i class="fa fa-circle-o"></i> About Us</a>
+        </li>
+		<li class="active treeview" >
+            <a href="#!/setuppage" ng-click="hidemenu()" class="setup"><i class="fa fa-circle-o"></i>Refresh Data</a>
+        </li>
+		<li class="active treeview" >
+            <a href="#!/updateapk" ng-click="hidemenu()" class="updateapk"><i class="fa fa-circle-o"></i>Update App</a>
+        </li>
+	
+		<li class="active treeview">
+            <a href="#!/support" ng-click="hidemenu()"><i class="fa fa-circle-o"></i> QR code </a>
+        </li>
+		<li class="active treeview">
+				<a href="#!/term_condition" ng-click="hidemenu()"><i class="fa fa-circle-o"></i> Terms & Condition</a>
+		</li>
+		<li class="active treeview">
+            <a href="#!/contact_us" ng-click="hidemenu()"><i class="fa fa-circle-o"></i> Contact Us</a>
+        </li>
+		
+		<!--<li class="active treeview">
+            <a ng-click="logout()"><i class="fa fa-circle-o"></i> Logout</a>
+        </li>-->
+</ul>

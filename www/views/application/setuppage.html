@@ -1,0 +1,24 @@
+<div class="loginpage"  ng-controller="ApplicationCtrl"   >
+
+		<div class="box box-primary profilepage" >
+            <div class="box-body box-profile">
+         
+
+              
+			<h3 class="text-muted text-center">Refresh Application Data</h3>
+			 <br />
+             
+              <p>
+		Click on Refresh Data Button after you make any data changes in the backend application before using the App. The data changes include addition/ deletion of patient coordinators, wards, departments, patients etc. Refresh Data will sync your local data with the server data and update the same.</p>
+		<br />
+	
+             <p class="text-center">
+                <input type="button" ng-click="setupapplication()" class="btn btn-primary"  style="width:200px;" value="Refresh Data">
+</p>
+          
+			</div>
+            <!-- /.box-body -->
+		</div>
+    <input type="button" style="display:none;" id="ongoback" ng-click="gohome()">
+  
+</div>
