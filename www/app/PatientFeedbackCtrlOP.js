@@ -966,8 +966,9 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 				return false;
 			}
 		}
-		if ($scope.feedback.patientid == '' || $scope.feedback.patientid == undefined) {
-           
+        $scope.feedback.patientid = $scope.feedback.patientid.toString();
+		if ($scope.feedback.patientid == '' || $scope.feedback.patientid == undefined || $scope.feedback.patientid == "NaN") {
+            $scope.feedback.patientid = '';
 			alert('Please enter valid Patient ID');
 			return false;
         }else {
