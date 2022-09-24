@@ -17489,8 +17489,12 @@ app.controller('PatientFeedbackCtrl', function($rootScope, $scope, $http, $locat
             alert('Please enter valid Patient Name');
 			return false;
         }
-		if ($scope.feedback.patientid == '' || $scope.feedback.patientid == undefined) {
+        $scope.feedback.patientid = $scope.feedback.patientid.toString();
+        
+		if ($scope.feedback.patientid == '' || $scope.feedback.patientid == undefined || $scope.feedback.patientid == "NaN" ) {
+            $scope.feedback.patientid = '';
             alert('Please enter valid Patient ID');
+            
 			return false;
         }
 		//alert($scope.feedback.ward);
