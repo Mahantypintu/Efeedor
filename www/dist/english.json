@@ -46,7 +46,7 @@
    "verygood":"Good",
    "good":"Average",
    "average":"Poor",
-   "poor":"Worst",
+   "poor":"Very Poor",
    "recommendation":"Recommendation",
    "recommendationmessage":"On a scale from 0-10, how likely are you to recommend this hospital to your friends or family members?",
    "definitelywill":"Definitely Will",
