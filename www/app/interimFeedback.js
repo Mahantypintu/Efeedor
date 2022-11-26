@@ -152,7 +152,7 @@ app.controller('interimFeedback', function($rootScope, $scope, $http, $location)
 				return false;
 			}
 		}
-		if ($scope.feedback.patientid == '' || $scope.feedback.patientid ==undefined) {
+		if ($scope.feedback.patientid == '' || $scope.feedback.patientid === undefined || $scope.feedback.patientid === NaN) {
             alert('Please enter valid Patient ID');
 			return false;
         }else {

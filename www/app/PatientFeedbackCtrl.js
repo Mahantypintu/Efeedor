@@ -82,7 +82,7 @@ app.controller('PatientFeedbackCtrl', function($rootScope, $scope, $http, $locat
 	$scope.feedback.datetime = d.getTime();
 	if($rootScope.patientName !='' && $rootScope.patientName != 'undefined'){
 		$scope.feedback.name = $rootScope.patientName;
-		$scope.feedback.patientid = parseFloat($rootScope.patientid);
+		$scope.feedback.patientid = $rootScope.patientid;
 	}else{
 		$scope.feedback.name = '';
 		$scope.feedback.patientid = '';
@@ -17489,7 +17489,8 @@ app.controller('PatientFeedbackCtrl', function($rootScope, $scope, $http, $locat
             alert('Please enter valid Patient Name');
 			return false;
         }
-		if ($scope.feedback.patientid == '' || $scope.feedback.patientid == undefined) {
+        console.log($scope.feedback.patientid);
+		if ($scope.feedback.patientid == '' || $scope.feedback.patientid === undefined || $scope.feedback.patientid === NaN) {
             alert('Please enter valid Patient ID');
 			return false;
         }

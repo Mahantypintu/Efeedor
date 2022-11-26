@@ -73,7 +73,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 	var d = new Date();
 	$scope.feedback.datetime = d.getTime();
 	$scope.feedback.name = $rootScope.patientName;
-	$scope.feedback.patientid = parseFloat($rootScope.patientid);
+	$scope.feedback.patientid = $rootScope.patientid;
     $rootScope.overallScore1 = 0;
     $rootScope.staffHelpfullnessScore1;
     $rootScope.promptScore1;
@@ -966,7 +966,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 				return false;
 			}
 		}
-		if ($scope.feedback.patientid == '' || $scope.feedback.patientid == undefined) {
+		if ($scope.feedback.patientid == '' || $scope.feedback.patientid === undefined  || $scope.feedback.patientid === NaN) {
            
 			alert('Please enter valid Patient ID');
 			return false;
