@@ -14,37 +14,8 @@ app.controller('ProfileCtrl', function($rootScope, $scope, $http, $location, $wi
 	});
 	
 
-    $scope.register = function() {
-        var intstatus = $rootScope.internetcheck();
-        if (intstatus == false) {
-            return false;
-        }
+	
 
-        $scope.userprofile.provider = 'web';
-        if ($scope.userprofile.password != $scope.userprofile.confirmpassword) {
-            $scope.siguperror = 'Password does not match the confirm password.';
-            return false;
-        }
-        $rootScope.loader = true;
-        $http.post($rootScope.baseurl_main + 'registration/register', $scope.userprofile).then(function(responsedata) {
-            var response = responsedata.data;
-            $rootScope.loader = false;
-            if (response.status === 'fail') {
-                $scope.siguperror = response.message;
-            } else if (response.status === 'success') {
-                $rootScope.sigupmessage = response.message;
-                $location.path('/registration-success')
-            }
-
-        });
-    }
-	$scope.googleLinkOpen = function() {
-        var ref = cordova.InAppBrowser.open('http://search.google.com/local/writereview?placeid=ChIJNfBq064VrjsRo71_JkWSdeU','_system', 'location=no');
-    }
-
-    $scope.signup = function() {
-        $location.path('/sigup')
-    }
 
    $scope.login = function() {
         /*var intstatus = $rootScope.internetcheck();
