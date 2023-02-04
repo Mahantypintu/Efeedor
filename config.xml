@@ -40,4 +40,29 @@
     <allow-intent href="geo:*"/>
     <allow-intent href="market:*"/>
     <preference name="loglevel" value="DEBUG"/>
+
+    <preference name="SplashScreen" value="screen"/>
+    <preference name="StatusBarOverlaysWebView" value="false" />
+    <preference name="StatusBarBackgroundColor" value="#62c52d" />
+    <preference name="SplashScreenDelay" value="3000" />
+  
+    <preference name="android-minSdkVersion" value="22" />
+    <preference name="android-targetSdkVersion" value="32" />
+    <preference name="android-compileSdkVersion" value="32" />
+    <platform name="android">
+       
+        <resource-file src="res/android/drawable-mdpi/notification_icon.png" target="app/src/main/res/drawable-mdpi/notification_icon.png" />
+        <resource-file src="res/android/drawable-hdpi/notification_icon.png" target="app/src/main/res/drawable-hdpi/notification_icon.png" />
+        <resource-file src="res/android/drawable-xhdpi/notification_icon.png" target="app/src/main/res/drawable-xhdpi/notification_icon.png" />
+        <resource-file src="res/android/drawable-xxhdpi/notification_icon.png" target="app/src/main/res/drawable-xxhdpi/notification_icon.png" />
+        <resource-file src="res/android/drawable-xxxhdpi/notification_icon.png" target="app/src/main/res/drawable-xxxhdpi/notification_icon.png" />
+        <resource-file src="res/android/drawable-xxxhdpi/notification_icon_large.png" target="app/src/main/res/drawable-xxxhdpi/notification_icon_large.png" />
+        <icon background="res/icon/android/mipmap-ldpi/ic_launcher_adaptive_back.png" density="ldpi" foreground="res/icon/android/mipmap-ldpi/ic_launcher_adaptive_fore.png" src="res/icon/android/mipmap-ldpi/ic_launcher.png" />
+        <icon background="res/icon/android/mipmap-hdpi/ic_launcher_adaptive_back.png" density="mdpi" foreground="res/icon/android/mipmap-ldpi/ic_launcher_adaptive_fore.png" src="res/icon/android/mipmap-hdpi/ic_launcher.png" />
+        <icon background="res/icon/android/mipmap-mdpi/ic_launcher_adaptive_back.png" density="hdpi" foreground="res/icon/android/mipmap-ldpi/ic_launcher_adaptive_fore.png" src="res/icon/android/mipmap-mdpi/ic_launcher.png" />
+        <icon background="res/icon/android/mipmap-xhdpi/ic_launcher_adaptive_back.png" density="xhdpi" foreground="res/icon/android/mipmap-ldpi/ic_launcher_adaptive_fore.png" src="res/icon/android/mipmap-xhdpi/ic_launcher.png" />
+        <icon background="res/icon/android/mipmap-xxhdpi/ic_launcher_adaptive_back.png" density="xxhdpi" foreground="res/icon/android/mipmap-ldpi/ic_launcher_adaptive_fore.png" src="res/icon/android/mipmap-xxhdpi/ic_launcher.png" />
+        <icon background="res/icon/android/mipmap-xxxhdpi/ic_launcher_adaptive_back.png" density="xxxhdpi" foreground="res/icon/android/mipmap-ldpi/ic_launcher_adaptive_fore.png" src="res/icon/android/mipmap-xxxhdpi/ic_launcher.png" />
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/icon/android/mipmap-xxxhdpi/splashscreen_logo.png" />
+    </platform>
 </widget>
