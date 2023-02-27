@@ -6,7 +6,7 @@
             <ul class="langswitch">
                <li ng-click="language('english')">English</li>
                <li ng-click="language('kanada')">ಕನ್ನಡ</li>
-               <!--<li ng-click="language('malayalam')">മലയാളം</li>-->
+               <li ng-click="language('malayalam')">മലയാളം</li>
             </ul>
             
          </div>
@@ -97,12 +97,14 @@
                <p style="margin-top:20px;font-size: 17px;">{{lang.guestmessagesec}}</p>
                <div ng-repeat="x in questioset">
 					<div class="setsection">
-						 <h3 class="sectiondivision" ng-show="typel == 'english'" style="text-align: center;     margin-top: -17px;">{{x.category}}</h3>
-						 <h3 class="sectiondivision" ng-show="typel != 'english'" style="text-align: center;     margin-top: -17px;">{{x.categoryk}}</h3>
+						 <h3 class="sectiondivision" ng-show="typel != 'kanada' && typel != 'malayalam'" style="text-align: center;     margin-top: -17px;">{{x.category}}</h3>
+						 <h3 class="sectiondivision" ng-show="typel == 'kanada'" style="text-align: center;     margin-top: -17px;">{{x.categoryk}}</h3>
+                   <h3 class="sectiondivision" ng-show="typel == 'malayalam'" style="text-align: center;     margin-top: -17px;">{{x.categorym}}</h3>
 						 <div class="questionset" ng-repeat="q in x.question">
 							<div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
-								 <p style="font-size:18px;margin-top:12px;" ng-show="typel == 'english'"><b>{{q.question}}</b></p>
-								 <p style="font-size:18px;margin-top:12px;" ng-show="typel != 'english'"><b>{{q.questionk}}</b></p>
+								 <p style="font-size:18px;margin-top:12px;" ng-show="typel != 'kanada' && typel != 'malayalam'"><b>{{q.question}}</b></p>
+								 <p style="font-size:18px;margin-top:12px;" ng-show="typel == 'kanada'"><b>{{q.questionk}}</b></p>
+                         <p style="font-size:18px;margin-top:12px;" ng-show="typel == 'malayalam'"><b>{{q.questionm}}</b></p>
 							</div>
 							<div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
 								 <ul class="modulelist">
@@ -164,8 +166,9 @@
 			
 					<div   ng-repeat="y in questioset" style="text-align: left;">
 						<span class="has-float-label"  ng-show="y.errortitle == true">
-							<span ng-show="typel == 'english'">{{y.category}}</span>
-							<span ng-show="typel != 'english'">{{y.categoryk}}</span>
+							<span ng-show="typel != 'kanada' && typel != 'malayalam'">{{y.category}}</span>
+							<span ng-show="typel == 'kanada'">{{y.categoryk}}</span>
+                     <span ng-show="typel == 'malayalam'">{{y.categorym}}</span>
 							<input class="form-control " placeholder="Type Here" id="diagnosticComment" ng-model="feedback.comment[y.settitle]"  ng-change="setthevaluefeedback(x.settitle,this.value)" style="display: table;margin:0 auto;"  ></br>
 						</span>
 					</div>

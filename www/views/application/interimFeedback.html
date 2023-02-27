@@ -9,10 +9,10 @@
 				<a href="javascript:void(0)"  id="kanadaid" class="nav-link mr-4" ng-click="language('kanada')">ಕನ್ನಡ</a>
                
 			</div> 
-			<!--<div class="nav-item"  style="width: 70px;    float: left;">
-				<a href="javascript:void(0)"  id="kanadaid" class="nav-link mr-4" ng-click="language('malayalam')">മലയാളം</a>
+			<div class="nav-item"  style="width: 70px;    float: left;">
+				<a href="javascript:void(0)"  id="malayalamid" class="nav-link mr-4" ng-click="language('malayalam')">മലയാളം</a>
                
-			</div>-->
+			</div>
         </div>
 	</nav>
 	
@@ -122,7 +122,7 @@
 								 </optgroup>
 								
 								</select>
-								<select class="form-control" style="       width: 100%;    margin: 0px auto; font-size: 16px;" aria-label="Default select example"  ng-model="dropdownvalue"   ng-change="activateselected()"  ng-show="typel != 'english'">
+								<select class="form-control" style="       width: 100%;    margin: 0px auto; font-size: 16px;" aria-label="Default select example"  ng-model="dropdownvalue"   ng-change="activateselected()"  ng-show="typel == 'kanada'">
 								  <optgroup>
 								  <option value="" >{{lang.department}}</option>
 								 
@@ -130,13 +130,20 @@
 								 </optgroup>
 								
 								</select>
-								
+								<select class="form-control" style="       width: 100%;    margin: 0px auto; font-size: 16px;" aria-label="Default select example"  ng-model="dropdownvalue"   ng-change="activateselected()"  ng-show="typel == 'malayalam'">
+									<optgroup>
+									<option value="" >{{lang.department}}</option>
+								   
+									<option ng-repeat="q in questioset" value="{{q.settitle}}" >{{q.categorym}}</option>
+								   </optgroup>
+								  
+								  </select>
 								<br />
 								<br />
 								
 								<div class="text-left" style="width: 100%; margin: 0px auto;" ng-show="feedback.parameter.length != 0">
 								<h4 style="font-size: 18px; margin-bottom: 22px;"><b>{{lang.telluswrong}}</b></h4>
-								<label class="container" ng-repeat="p in feedback.parameter.question"><span ng-show="typel == 'english'">{{p.question}}</span><span ng-show="typel != 'english'">{{p.questionk}}</span>
+								<label class="container" ng-repeat="p in feedback.parameter.question"><span ng-show="typel != 'kanada' && typel != 'malayalam'">{{p.question}}</span><span ng-show="typel == 'kanada'">{{p.questionk}}</span><span ng-show="typel == 'malayalam'">{{p.questionm}}</span>
 								  <input type="checkbox" ng-click="checkstatus()" ng-model="p.valuetext">
 								  <span class="checkmark"></span>
 								</label>
