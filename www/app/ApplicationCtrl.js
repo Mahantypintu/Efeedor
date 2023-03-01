@@ -84,13 +84,13 @@ app.controller('ApplicationCtrl', function($rootScope, $scope, $http, $location,
             return false;
         }*/
         $rootScope.loader = true;
-        $http.get($rootScope.baseurl_main + '/patient.php?ward_id=' + $rootScope.wardid, {timeout:20000}).then(function(responsedata) {
+        $http.get($rootScope.baseurl_main + '/get_patient.php?ward_id=' + $rootScope.wardid, {timeout:20000}).then(function(responsedata) {
             $rootScope.loader = false;
-            //$scope.patientlist = responsedata.data;
+                $scope.patientlist = responsedata.data;
 				$rootScope.loader = false;
 				$rootScope.patientid = '';
 				$rootScope.patientName = '';
-				$location.path('/patientfeedback');
+				//$location.path('/patientfeedback');
 				$(window).scrollTop(0);
 			/*angular.forEach($scope.patientlist.paitent,function (value,k){
 				if(value.feedback=="done"){
