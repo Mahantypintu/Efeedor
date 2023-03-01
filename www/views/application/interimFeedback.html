@@ -10,11 +10,15 @@
 				<a href="javascript:void(0)" id="kanadaid" class="nav-link mr-4" ng-click="language('kanada')">ಕನ್ನಡ</a>
 
 			</div>
-			<!--<div class="nav-item"  style="width: 70px;    float: left;">
-				<a href="javascript:void(0)"  id="kanadaid" class="nav-link mr-4" ng-click="language('malayalam')">മലയാളം</a>
+			<div class="nav-item"  style="width: 70px;    float: left;">
+				<a href="javascript:void(0)"  id="kanadaid" class="nav-link mr-4" ng-click="language('kanada')">ಕನ್ನಡ</a>
                
-			</div>-->
-		</div>
+			</div> 
+			<div class="nav-item"  style="width: 70px;    float: left;">
+				<a href="javascript:void(0)"  id="malayalamid" class="nav-link mr-4" ng-click="language('malayalam')">മലയാളം</a>
+               
+			</div>
+        </div>
 	</nav>
 
 	<div class="container-fluid" id="grad1">
@@ -113,114 +117,98 @@
 													</span>
 												</div>
 											</div>
-
-
-
-
-										</div>
-
-									</div>
-									<input type="button" name="next" ng-click="next1()"
-										class="next action-button btn btn-primary" value="Next" />
-								</fieldset>
-								<fieldset ng-show="step2 == true">
-									<div class="form-card text-left">
-
-
-
-										<p style="margin:0px;font-size: 16px;">{{lang.gustname}} {{feedback.name}},</p>
-
-										<p style="margin:0px;font-size: 16px;">{{lang.gustmessageint}}</p>
-
-
-									</div>
-									<br />
-
-									<br />
-									<select class="form-control"
-										style="       width: 100%;    margin: 0px auto; font-size: 16px;"
-										aria-label="Default select example" ng-model="dropdownvalue"
-										ng-change="activateselected()" ng-show="typel == 'english'">
-										<optgroup>
-											<option value="">{{lang.department}}</option>
-											<option ng-repeat="q in questioset" value="{{q.settitle}}"
-												ng-show="typel == 'english'">{{q.category}}</option>
-
-										</optgroup>
-
-									</select>
-									<select class="form-control"
-										style="       width: 100%;    margin: 0px auto; font-size: 16px;"
-										aria-label="Default select example" ng-model="dropdownvalue"
-										ng-change="activateselected()" ng-show="typel != 'english'">
-										<optgroup>
-											<option value="">{{lang.department}}</option>
-
-											<option ng-repeat="q in questioset" value="{{q.settitle}}">{{q.categoryk}}
-											</option>
-										</optgroup>
-
-									</select>
-
-									<br />
-									<br />
-
-									<div class="text-left" style="width: 100%; margin: 0px auto;"
-										ng-show="feedback.parameter.length != 0">
-										<h4 style="font-size: 18px; margin-bottom: 22px;"><b>{{lang.telluswrong}}</b>
-										</h4>
-										<label class="container" ng-repeat="p in feedback.parameter.question"><span
-												ng-show="typel == 'english'">{{p.question}}</span><span
-												ng-show="typel != 'english'">{{p.questionk}}</span>
-											<input type="checkbox" ng-click="checkstatus()" ng-model="p.valuetext">
-											<span class="checkmark"></span>
-										</label>
-
-										<div class="form-group" ng-show="feedback.parameter.length != 0"
-											style="    margin-top: 44px;">
-											<label for="comment">{{lang.commentt}}</label>
-											<textarea style="border: 2px solid #ccc;" class="form-control"
-												ng-model="feedback.other" rows="5" id="comment"></textarea>
-										</div>
-									</div>
-									<br />
-									<br />
-									<input type="button" name="previous"
-										class="previous action-button-previous  btn btn-primary" ng-click="prev1()"
-										value="Previous" />
-										 <input type="button" name="next" ng-show="loader == false"
-										class="next  action-button  btn btn-primary" ng-click="savefeedback()"
-										value="Submit" />
-
-								</fieldset>
-								<fieldset ng-show="step4 == true">
-									<div class="form-card">
-										<div class="row justify-content-center">
-											<div class="col-3"> <img
-													src="https://img.icons8.com/color/96/000000/ok--v2.png"
-													class="fit-image"> </div>
-										</div>
-										<br><br>
-										<h2 class="fs-title text-center" style="font-weight: 300;">{{lang.thankyou }}
-										</h2> <br><br>
-
-
-										<div class="row justify-content-center">
-											<div class="col-12 text-center">
-												<p style="text-align:center; margin-top: 45px; font-weight: 300;"
-													class="lead">{{lang.thankyoumessage}}</p>
-
-											</div>
-										</div>
-									</div>
-								</fieldset>
-							</form>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+										 </div>
+										 
+										 
+										 
+										
+									  </div>
+               
+                                </div> 
+								<input type="button" name="next" ng-click="next1()" class="next action-button btn btn-primary" value="Next" />
+                            </fieldset>
+                            <fieldset ng-show="step2 == true">
+                                <div class="form-card text-left">
+									
+                                 
+								   
+									   <p style="margin:0px;font-size: 16px;">{{lang.gustname}} {{feedback.name}},</p>
+									    
+									   <p style="margin:0px;font-size: 16px;">{{lang.gustmessageint}}</p>
+									   
+										 
+								</div> 
+								<br />
+								
+								<br />
+								<select class="form-control" style="       width: 100%;    margin: 0px auto; font-size: 16px;" aria-label="Default select example"  ng-model="dropdownvalue"   ng-change="activateselected()"  ng-show="typel == 'english'">
+								  <optgroup>
+								  <option value="" >{{lang.department}}</option>
+								  <option ng-repeat="q in questioset" value="{{q.settitle}}" ng-show="typel == 'english'">{{q.category}}</option>
+								 
+								 </optgroup>
+								
+								</select>
+								<select class="form-control" style="       width: 100%;    margin: 0px auto; font-size: 16px;" aria-label="Default select example"  ng-model="dropdownvalue"   ng-change="activateselected()"  ng-show="typel == 'kanada'">
+								  <optgroup>
+								  <option value="" >{{lang.department}}</option>
+								 
+								  <option ng-repeat="q in questioset" value="{{q.settitle}}" >{{q.categoryk}}</option>
+								 </optgroup>
+								
+								</select>
+								<select class="form-control" style="       width: 100%;    margin: 0px auto; font-size: 16px;" aria-label="Default select example"  ng-model="dropdownvalue"   ng-change="activateselected()"  ng-show="typel == 'malayalam'">
+									<optgroup>
+									<option value="" >{{lang.department}}</option>
+								   
+									<option ng-repeat="q in questioset" value="{{q.settitle}}" >{{q.categorym}}</option>
+								   </optgroup>
+								  
+								  </select>
+								<br />
+								<br />
+								
+								<div class="text-left" style="width: 100%; margin: 0px auto;" ng-show="feedback.parameter.length != 0">
+								<h4 style="font-size: 18px; margin-bottom: 22px;"><b>{{lang.telluswrong}}</b></h4>
+								<label class="container" ng-repeat="p in feedback.parameter.question"><span ng-show="typel != 'kanada' && typel != 'malayalam'">{{p.question}}</span><span ng-show="typel == 'kanada'">{{p.questionk}}</span><span ng-show="typel == 'malayalam'">{{p.questionm}}</span>
+								  <input type="checkbox" ng-click="checkstatus()" ng-model="p.valuetext">
+								  <span class="checkmark"></span>
+								</label>
+								
+								<div class="form-group" ng-show="feedback.parameter.length != 0" style="    margin-top: 44px;">
+								  <label for="comment">{{lang.commentt}}</label>
+								  <textarea style="border: 2px solid #ccc;" class="form-control" ng-model="feedback.other" rows="5" id="comment"></textarea>
+								</div>
+								</div>
+								<br />
+								<br />
+								<input type="button" name="previous" class="previous action-button-previous  btn btn-primary" ng-click="prev1()" value="Previous" /> <input type="button" name="next" class="next  action-button  btn btn-primary"  ng-click="savefeedback()" value="Submit" />
+								
+                            </fieldset>
+                            <fieldset ng-show="step4 == true">
+                                <div class="form-card">
+									<div class="row justify-content-center">
+                                        <div class="col-3"> <img src="https://img.icons8.com/color/96/000000/ok--v2.png" class="fit-image"> </div>
+                                    </div>
+									 <br><br>
+                                    <h2 class="fs-title text-center" style="font-weight: 300;">{{lang.thankyou	}}</h2> <br><br>
+                                    
+                                    
+									<div class="row justify-content-center" >
+                                        <div class="col-12 text-center">
+                                             <p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">{{lang.thankyoumessage}}</p>
+											 
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 </section>
 <style>

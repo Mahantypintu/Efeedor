@@ -46,5 +46,7 @@
   "son": "Son",
   "daughter": "Daughter",
   "otherattendant": "Other",
-  "submit": "സമർപ്പിക്കുക"
+  "department":"വകുപ്പ്( Department)", 
+  "submit": "സമർപ്പിക്കുക",
+  "badreviewtitle":"ചുവടെയുള്ള സേവനത്തിൽ നിങ്ങളുടെ നെഗറ്റീവ് റേറ്റിംഗിന്റെ കാരണം"
 }

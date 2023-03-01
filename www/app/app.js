@@ -209,7 +209,7 @@ app.config(['$routeProvider', function($routeProvider) {
 }]).run(['$rootScope', '$http', '$browser', '$timeout', "$route", "$location", "$window", function($rootScope, $http, $browser, $timeout, $route, $location, $window) {
     $rootScope.youimage = 'dist/img/maleavatar.png';
     localStorage.removeItem('ehandor');
-    $rootScope.baseurl_main = 'https://djtest.efeedor.com/api';
+    $rootScope.baseurl_main = 'https://djtest.efeedor.com//api';
 	$rootScope.weblink = 'http://djtest.efeedor.com/ipfeedback'; 
     $location.path('/profile');
     $rootScope.loginactive = true;

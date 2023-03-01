@@ -30,8 +30,7 @@
       "cordova-plugin-statusbar": {}
     },
     "platforms": [
-      "browser",
-      "android"
+      "browser"
     ]
   }
 }
