@@ -129,20 +129,12 @@ app.controller('ApplicationCtrl', function($rootScope, $scope, $http, $location,
 		 $rootScope.patientid = $rootScope.activepatient.patent_id;
 		$rootScope.mobileno = $rootScope.activepatient.mobile;
 		$rootScope.email = $rootScope.activepatient.email;
-        $(window).scrollTop(0);
-    }
-
-    $scope.patientFeedbackEnglish = function() {
-		$rootScope.patientid = $rootScope.activepatient.patent_id;
-		$rootScope.patientName = $rootScope.activepatient.name;
         $location.path('/patientfeedback');
         $(window).scrollTop(0);
     }
-    $scope.patientFeedbackKannada = function() {
-		    $rootScope.patientid = $rootScope.activepatient.patent_id;
-            $location.path('/patientfeedbackKannada');
-            $(window).scrollTop(0);
-        }
+
+    
+    
     $scope.patientFeedbackOp = function() {
 		    $rootScope.patientid = $rootScope.activepatient.patent_id;
 			$rootScope.patientName = $rootScope.activepatient.name;

@@ -5,7 +5,7 @@
 				<h1>{{x.wardtitle}}</h1>
               <ul class="list-group list-group-unbordered">
                 <li style="margin: 15px 0px;padding-bottom: 0; padding-top: 5px;" class="list-group-item patientlist" ng-repeat="x in patientlist.paitent" >
-				    <div ng-show="x.feedback == 'pending'" ng-click="hidePatientFeedback();activepatinet(x)"  data-toggle="modal" data-target="#myModal3">
+				    <div ng-show="x.feedback == 'pending'" ng-click="hidePatientFeedback();activepatinet(x);" >
 						<div class="patientimage" >
 								<img src="dist/img/bed.png" class="img-responsive">
 						</div>
@@ -36,35 +36,7 @@
             <!-- /.box-body -->
 		</div>
 
-	<!-- Modal -->
-	<div class="modal " id="myModal3" role="dialog" aria-hidden="true">
-		<div class="modal-dialog">
-			<!-- Modal content-->
-			<div class="modal-content">
-				<div class="modal-header">
-					<button type="button" class="close" data-dismiss="modal">&times;</button>
-					<h4 class="modal-title">Select PatientFeedback form</h4>
-				</div>
-				<div class="modal-body">
-					<ul class="nursecarelist">
-						<a data-dismiss="modal">
-							<li style="padding:20px;" ng-click="patientFeedbackEnglish(x)">
-								<p style="font-size:14px;">ENGLISH</p>
-							</li>
-						</a>
-						<a data-dismiss="modal">
-							<li style="padding:20px;" ng-click="patientFeedbackEnglish(x)">
-								<p style="font-size:14px;">KANNADA</p>
-							</li>
-						</a>
-					</ul>
-
-				</div>
-
-			</div>
-
-		</div>
-	</div>
+	
 
 	<input type="button" style="display:none;" id="ongoback" ng-click="goward()">
 
