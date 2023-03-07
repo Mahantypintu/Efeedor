@@ -31,17 +31,22 @@
       top: 10px;">
 						<!-- <button type="button" class="btn btn-success">{{typel}}</button> -->
 						<div class="btn-group">
-							<button type="button" class="btn btn-success dropdown-toggle dropdown-icon"
-								data-toggle="dropdown" aria-expanded="false">
-								<i class="fa fa-language" aria-hidden="true"></i>
+							<button type="button" class="languagedropdown dropdown-toggle dropdown-icon" data-toggle="dropdown"
+							   aria-expanded="false">
+							   <i class="fa fa-language" aria-hidden="true"></i>
+							   <span ng-show="typel == 'english'">English</span>
+							   <span ng-show="typel == 'kanada'">ಕನ್ನಡ</span>
+							   <span ng-show="typel == 'malayalam'">മലയാളം</span>
+							   <span class="drop_arrow_lng"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+							   
 							</button>
-							<div class="dropdown-menu" style="    margin-left: -115px;  ">
-
-								<a ng-click="language('english')" class="solid">English</a>
-								<a ng-click="language('kanada')" class="solid">ಕನ್ನಡ</a>
-								<a ng-click="language('malayalam')" class="solid">മലയാളം</a>
+							<div class="dropdown-menu" >
+			 
+							   <a ng-click="language('english')" class="solid">English</a>
+							   <a ng-click="language('kanada')" class="solid">ಕನ್ನಡ</a>
+							   <a ng-click="language('malayalam')" class="solid">മലയാളം</a>
 							</div>
-						</div>
+						 </div>
 					</div>
 					<div class="row">
 						<div class="col-md-12 mx-0">
@@ -346,6 +351,14 @@
 		-ms-transform: rotate(45deg);
 		transform: rotate(45deg);
 	}
+	.languagedropdown{
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      margin-top: 4px;
+   }
 </style>
 <style>
 	.navbar-custom-menu {
