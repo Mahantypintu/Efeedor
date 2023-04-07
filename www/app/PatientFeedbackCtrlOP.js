@@ -28,31 +28,31 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $(window).scrollTop(0);
     }, 0);
 	$scope.typel = 'english';
-	 $scope.language = function(type){
+	 $rootScope.language = function(type){
 		 $scope.typel = type;
 		if(type =='english'){
 			 $http.get('dist/op/english.json').then(function(responsedata) {
                 
-                $scope.lang = responsedata.data;
+                $rootScope.lang = responsedata.data;
                 
             });
 		}
-		if(type =='kanada'){
-			 $http.get('dist/op/kanada.json').then(function(responsedata) {
+		if(type =='lang2'){
+			 $http.get('dist/op/lang2.json').then(function(responsedata) {
                 
-                $scope.lang = responsedata.data;
+                $rootScope.lang = responsedata.data;
                 
 			 });
 		}
-		if(type =='malayalam'){
-			 $http.get('dist/op/malayalam.json').then(function(responsedata) {
+		if(type =='lang3'){
+			 $http.get('dist/op/lang3.json').then(function(responsedata) {
                 
-                $scope.lang = responsedata.data;
+                $rootScope.lang = responsedata.data;
                 
 			 });
 		}
 	}
-	$scope.language('english');
+	$rootScope.language('english');
 	//console.log($rootScope);
     $rootScope.headerPage = $rootScope.wardtitle;
     var staffHelpfullnessScore = 0;

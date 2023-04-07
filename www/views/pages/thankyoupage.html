@@ -1,21 +1,28 @@
-<div class="jumbotron"  ng-controller="ProfileCtrl">
-  <img style="display:table;margin:0 auto; margin-top: 6%;" src="dist/img/success.png" class="img-responsive img-centre">
-  <h1 style="text-align:center; margin-top: 45px;font-weight: 700;" class="display-3">Thank You!</h1>
+<div class="jumbotron" ng-controller="ApplicationCtrl">
+
+  <h3 style="text-align:center; margin-top: 45px;font-weight: 700;" class="display-3">{{lang.thankyou}}</h3>
   <div ng-show="positivefeedback == false">
-  <p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead"><b>We’ve received your feedback. We are always trying to improve the service we deliver.</b></p>
+    <img style="display:table;margin:0 auto; margin-top: 6%;" src="dist/unhappy100x100.png"
+    class="img-responsive img-centre">
+    <p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">
+      <b>{{lang.unhappythankyoumessage}}</b></p>
   </div>
   <div ng-show="positivefeedback == true">
-  <p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">We've received your feedback. We request you to also rate us on Google by clicking the below link sent to you via SMS.</p>
-  
+    <img style="display:table;margin:0 auto; margin-top: 6%;" src="dist/happy100x100.png"
+    class="img-responsive img-centre">
+    <p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">{{lang.happythankyoumessage}}</p>
+
   </div>
   <hr>
- 
+
   <p class="lead">
-    <a style="display:table;margin:0 auto;" class="btn btn-primary btn-sm" ng-click="goward()" role="button">Continue to homepage</a>
+    <a style="display:table;margin:0 auto;" class="btn btn-primary btn-sm" ng-click="goward()" role="button">Continue to
+      homepage</a>
   </p>
-   <p>&nbsp;</p>
-			
-			<div style="background: transparent;    margin-top: 61px;    position: fixed;    bottom: 28px;    width: 100%;">
-              <img class="profile-user-img img-responsive" style="width: 150px;" src="dist/img/logo.png" alt="User profile picture">
-			</div>
+  <p>&nbsp;</p>
+
+  <div style="background: transparent;    margin-top: 61px;    position: fixed;    bottom: 28px;    width: 100%;">
+    <img class="profile-user-img img-responsive" style="width: 150px;" src="dist/img/logo.png"
+      alt="User profile picture">
+  </div>
 </div>

@@ -19,16 +19,16 @@ app.controller('interimFeedback', function($rootScope, $scope, $http, $location)
                 
             });
 		}
-		if(type =='kanada'){
-			 $http.get('dist/interim/kanada.json').then(function(responsedata) {
+		if(type =='lang2'){
+			 $http.get('dist/interim/lang2.json').then(function(responsedata) {
                 
                 $scope.lang = responsedata.data;
 				$('#kanadaid').addClass('btn-primary');
                 
 			 });
 		}
-		if(type =='malayalam'){
-			 $http.get('dist/interim/malayalam.json').then(function(responsedata) {
+		if(type =='lang3'){
+			 $http.get('dist/interim/lang3.json').then(function(responsedata) {
                 
                 $scope.lang = responsedata.data;
                 $('#malayalamid').addClass('btn-primary');

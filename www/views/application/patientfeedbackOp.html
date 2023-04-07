@@ -11,62 +11,59 @@
                   aria-expanded="false">
                   <i class="fa fa-language" aria-hidden="true"></i>
                   <span ng-show="typel == 'english'">English</span>
-                  <span ng-show="typel == 'kanada'">ಕನ್ನಡ</span>
-                  <!-- <span ng-show="typel == 'malayalam'">മലയാളം</span> -->
+                  <span ng-show="typel == 'lang2'">ಕನ್ನಡ</span>
+                  <!-- <span ng-show="typel == 'lang3'">தமிழ்</span> -->
+                  <!-- <span ng-show="typel == 'lang3'">മലയാളം</span> -->
                   <span class="drop_arrow_lng"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
-                  
+
                </button>
-               <div class="dropdown-menu" >
+               <div class="dropdown-menu">
 
                   <a ng-click="language('english')" class="solid">English</a>
-                  <a ng-click="language('kanada')" class="solid">ಕನ್ನಡ</a>
-                  <!-- <a ng-click="language('malayalam')" class="solid">മലയാളം</a> -->
+                  <a ng-click="language('lang2')" class="solid">ಕನ್ನಡ</a>
+                  <!-- <a ng-click="language('lang3')" class="solid">தமிழ்</a> -->
+                  <!-- <a ng-click="language('lang3')" class="solid">മലയാളം</a> -->
                </div>
             </div>
          </div>
          <div class="well-block">
-            <!-- <div class="well-title" style="margin-top:48px!important;">
-               <ul class="langswitch">
-                  <li ng-click="language('english')">English</li>
-                  <li ng-click="language('kanada')">ಕನ್ನಡ</li>
-                  <li ng-click="language('malayalam')">മലയാളം</li>
-               </ul>
-
-            </div> -->
 
             <div class="box-body box-profile">
                <div class="tab" ng-show="tab1">
                   <h3 class="sectiondivision" style="background-color: #bcc3bd;    color: #000;    padding: 6px;
-    text-align: center;    border-radius: 11px;  font-size:20px;">PATIENT INFORMATION</h3>
+                   text-align: center;    border-radius: 11px;  font-size:20px;"> {{lang.patient_info}}</h3>
                   <form name="feedbackForm" style="margin-top:35px;" ng-submit="feedbackForm.$valid">
                      <!-- Form start -->
+                     <!-- Form start -->
                      <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
                            <div class="form-group">
-                              <span class="" style="font-size:16px;">{{lang.patientname}}<sup
+                              <span class="addon" style="    font-size: 16px;"> {{lang.patientname}}<sup
                                     style="color:red">*</sup></span>
                               <span class="has-float-label">
-                                 <input class="form-control" type="text" id="PatientName" ng-required="true"
-                                    ng-model="feedback.name" style="padding-top:0px;" ng-required="feedback.name"
-                                    onblur="this.value = this.value.toUpperCase();" />
+                                 <input class="form-control" placeholder="{{lang.patient_name_placeholder}}" name="name"
+                                    maxlength="25" type="text" id="emailid" ng-model="feedback.name"
+                                    onblur="this.value = this.value.toUpperCase();" autocomplete="off"
+                                    style=" padding-top:0px;" />
+                                 <label for="emailid"></label>
+                              </span>
+                           </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                           <div class="form-group">
+                              <span class="addon" style="    font-size: 16px;">{{lang.patientid}}<sup
+                                    style="color:red">*</sup></span>
+                              <span class="has-float-label">
+                                 <input class="form-control" placeholder="{{lang.enter_placeholder}}" maxlength="20"
+                                    type="text" id="contactnumber" ng-required="true" ng-model="feedback.patientid"
+                                    autocomplete="off" placeholder="Numerical digits only" style="padding-top:0px;" />
                                  <label for="contactnumber"></label>
                               </span>
                            </div>
                         </div>
                         <div class="col-xs-12">
-                           <div class="form-group ">
-                              <span class="" style="font-size:16px;">{{lang.patientid}}<sup
-                                    style="color:red">*</sup></span>
-                              <span class="has-float-label">
-                                 <input class="form-control" type="text" id="patientidid" ng-required="true"
-                                    ng-model="feedback.patientid" style=" padding-top:0px;" placeholder="" step="1" />
-                                 <label for="contactnumber"></label>
-                              </span>
-                           </div>
-                        </div>
-                        <div class="col-xs-12">
                            <div class="form-group">
-                              <span class="" style="font-size:16px;">{{lang.department}}<sup
+                              <span class="" style="font-size:16px;">{{lang.department}} <sup
                                     style="color:red">*</sup></span>
                               <span class="has-float-label">
                                  <select class="form-control" ng-model="feedback.ward">
@@ -77,40 +74,30 @@
                               </span>
                            </div>
                         </div>
-                        <div class="col-xs-12">
+
+                        <div class="col-xs-12 col-sm-12 col-md-12">
                            <div class="form-group">
-                              <span class="" style="font-size:16px;">{{lang.mobileno}}</span>
+                              <span class="addon" style="    font-size: 16px;">{{lang.mobileno}}</span>
                               <span class="has-float-label">
-                                 <input class="form-control" type="number" id="contactnumber" step="1"
-                                    ng-required="true" ng-model="feedback.contactnumber" style=" padding-top:0px;" />
+                                 <input class="form-control" placeholder="{{lang.mobile_placeholder}}"
+                                    name="contactnumber" type="tel" maxlength="10" id="emailid"
+                                    ng-model="feedback.contactnumber" autocomplete="off" pattern="/d*"
+                                    style=" padding-top:0px;">
                                  <label for="contactnumber"></label>
                               </span>
                            </div>
                         </div>
-                        <div class="col-xs-12">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
                            <div class="form-group">
-                              <span class="" style="font-size:16px;">{{lang.emailid}}</span>
+                              <span class="addon" style="    font-size: 16px;">{{lang.emailid}}</span>
                               <span class="has-float-label">
                                  <input class="form-control" type="text" id="emailid" ng-model="feedback.email"
-                                    style="padding-top:0px;" />
-
+                                    autocomplete="off" style="padding-top:0px;"
+                                    placeholder="{{lang.emailid_placeholder}}" />
+                                 <label for="emailid"></label>
                               </span>
                            </div>
                         </div>
-
-
-                        <!--<div class="col-xs-12">
-                        <div class="form-group">
-                           <span class=""  style="font-size:16px;">Consultant Name</span>
-                           <span class="has-float-label">
-								<input type="text" name="country" id="country" ng-model="feedback.consultant" ng-keyup="complete(feedback.consultant)" class="form-control" />
-								<ul class="list-group" style="    max-height: 400px;    overflow: auto;">
-									<li class="list-group-item" ng-repeat="countrydata in filterCountry" ng-click="fillTextbox(countrydata)">{{countrydata}}</li>
-								</ul>
-                          
-                           </span>
-                        </div>
-                     </div>-->
 
 
                      </div>
@@ -130,20 +117,23 @@
                   <p style="margin-top:20px;font-size: 17px;">{{lang.guestmessagesec}}</p>
                   <div ng-repeat="x in questioset">
                      <div class="setsection">
-                        <h3 class="sectiondivision" ng-show="typel != 'kanada' && typel != 'malayalam'"
-                           style="text-align: center;     margin-top: -17px;">{{x.category}}</h3>
-                        <h3 class="sectiondivision" ng-show="typel == 'kanada'"
-                           style="text-align: center;     margin-top: -17px;">{{x.categoryk}}</h3>
-                        <h3 class="sectiondivision" ng-show="typel == 'malayalam'"
-                           style="text-align: center;     margin-top: -17px;">{{x.categorym}}</h3>
+
+                        <!-- "Admission Experience" in three language start -->
+                        <h3 class="sectiondivision" ng-show="typel != 'lang2' && typel != 'lang3'"
+                           style="text-align: center;     margin-top: 10px;font-weight:bold;">{{x.category}}</h3>
+                        <h3 class="sectiondivision" ng-show="typel == 'lang2'"
+                           style="text-align: center;     margin-top: 10px;font-weight:bold;">{{x.categoryk}}</h3>
+                        <h3 class="sectiondivision" ng-show="typel == 'lang3'"
+                           style="text-align: center;     margin-top: 10px;font-weight:bold;">{{x.categorym}}</h3>
+                        <!-- "Admission Experience" in three language end -->
+
+
                         <div class="questionset" ng-repeat="q in x.question">
                            <div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
-                              <p style="font-size:18px;margin-top:12px;"
-                                 ng-show="typel != 'kanada' && typel != 'malayalam'"><b>{{q.question}}</b></p>
-                              <p style="font-size:18px;margin-top:12px;" ng-show="typel == 'kanada'">
-                                 <b>{{q.questionk}}</b></p>
-                              <p style="font-size:18px;margin-top:12px;" ng-show="typel == 'malayalam'">
-                                 <b>{{q.questionm}}</b></p>
+                              <p style="font-size:18px;margin-top:12px;" ng-show="typel != 'lang2' && typel != 'lang3'">
+                                 {{q.question}}</p>
+                              <p style="font-size:18px;margin-top:12px;" ng-show="typel == 'lang2'">{{q.questionk}}</p>
+                              <p style="font-size:18px;margin-top:12px;" ng-show="typel == 'lang3'">{{q.questionm}}</p>
                            </div>
                            <div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
                               <ul class="modulelist">
@@ -224,9 +214,9 @@
 
                      <div ng-repeat="y in questioset" style="text-align: left;">
                         <span class="has-float-label" ng-show="y.errortitle == true">
-                           <span ng-show="typel != 'kanada' && typel != 'malayalam'">{{y.category}}</span>
-                           <span ng-show="typel == 'kanada'">{{y.categoryk}}</span>
-                           <span ng-show="typel == 'malayalam'">{{y.categorym}}</span>
+                           <span ng-show="typel != 'lang2' && typel != 'lang3'">{{y.category}}</span>
+                           <span ng-show="typel == 'lang2'">{{y.categoryk}}</span>
+                           <span ng-show="typel == 'lang3'">{{y.categorym}}</span>
                            <input class="form-control " placeholder="Type Here" id="diagnosticComment"
                               ng-model="feedback.comment[y.settitle]"
                               ng-change="setthevaluefeedback(x.settitle,this.value)"
@@ -259,50 +249,7 @@
                         <p style="font-size:18px;"><b>{{lang.recommendationmessage}}</b></p>
                      </div>
                      <div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
-                        <!--<ul class="modulelist">
-                        <li ng-click="recommend1_definite()" ng-show="recommend1_definite_grey == false" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/happy_plus_grey.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">{{lang.definitelywill}}</p>
-                        </li>
-                        <li ng-click="not_recommend1_definite()" ng-model="feedback.recommend1excellent" ng-show="recommend1_definite_grey == true" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/Rating5.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">{{lang.definitelywill}}</p>
-                        </li>
-                        <li  ng-click="recommend1_excellent()" ng-show="recommend1_excellent_grey == false" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/happy_grey.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">{{lang.maybeyes}}</p>
-                        </li>
-                        <li ng-click="not_recommend1_excellent()" ng-model="feedback.recommend1verygood" ng-show="recommend1_excellent_grey == true" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/Rating4.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">{{lang.maybeyes}}</p>
-                        </li>
-                        <li ng-click="recommend1_neutral()" ng-show="recommend1_neutral_grey == false" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/medium_happy_grey.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">{{lang.neutral}}</p>
-                        </li>
-                        <li ng-click="not_recommend1_neutral()" ng-model="feedback.recommend1good" ng-show="recommend1_neutral_grey == true" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/Rating3.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">{{lang.neutral}}</p>
-                        </li>
-                        <li ng-click="recommend1_poor()" ng-show="recommend1_poor_grey == false" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/unhappy_grey.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">{{lang.maybeno}}</N>
-                           </p>
-                        </li>
-                        <li ng-click="not_recommend1_poor()" ng-model="feedback.recommend1Average" ng-show="recommend1_poor_grey == true" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/Rating2.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">{{lang.maybeno}}</N>
-                           </p>
-                        </li>
-                        <li ng-click="recommend1_vpoor()" ng-show="recommend1_vpoor_grey == false" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/unhappy_plus_grey.png" class="img-responsive img-centre">
-                           <p>{{lang.definitelynot}}</p>
-                        </li>
-                        <li ng-click="not_recommend1_vpoor()" ng-model="feedback.recommend1poor" ng-show="recommend1_vpoor_grey == true" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/Rating1.png" class="img-responsive img-centre">
-                           <p>{{lang.definitelynot}}</p>
-                        </li>
-                     </ul>-->
+
                         <br />
                         <div class="container">
                            <div class="row">
@@ -353,164 +300,61 @@
                   </div>
 
                   <h3>&nbsp;</h3>
-                  <h3 style="text-align: center;padding-top:0px;"><b>{{lang.yourreasonfor}}</b></h3>
+                  <h3 style="text-align: center;padding-top:0px;"><b>{{lang.yourreason}}</b></h3>
                   <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:4%;   margin-bottom: 5%;">
                      <div class="col-xs-12 col-md-6 col-sm-6">
                         <input ng-model="feedback.location" id="location" type="checkbox"
                            style="width: 18px;height: 18px;" />
-                        <span style="font-size:17px;margin-left:2%;" for="location"> {{lang.location}}</span>
+                        <span style="font-size:18px;margin-left:2%;" for="location"> {{lang.location}}</span>
                      </div>
                      <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
                         <input ng-model="feedback.specificservice" id="spec_service" type="checkbox"
                            style="width: 18px;height: 18px;" />
-                        <span style="font-size:17px;margin-left:2%;" for="spec_service">
-                           {{lang.specificservices}}</span>
+                        <span style="font-size:18px;margin-left:2%;" for="spec_service">{{lang.specificservices}}
+                        </span>
                      </div>
                      <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
                         <input ng-model="feedback.referred" id="referred" type="checkbox"
                            style="width: 18px;height: 18px;" />
-                        <span style="font-size:17px;margin-left:2%;" for="referred"> {{lang.referredbydoctor}}</span>
+                        <span style="font-size:18px;margin-left:2%;" for="referred">{{lang.referredbydoc}} </span>
                      </div>
                      <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
                         <input ng-model="feedback.friend" id="friend" type="checkbox"
                            style="width: 18px;height: 18px;" />
-                        <span style="font-size:17px;margin-left:2%;" for="friend"> {{lang.familyrecommendation}}</span>
+                        <span style="font-size:18px;margin-left:2%;" for="friend"> {{lang.friendfamily}}</span>
                      </div>
                      <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
                         <input ng-model="feedback.previous" id="previous" type="checkbox"
                            style="width: 18px;height: 18px;" />
-                        <span style="font-size:17px;margin-left:2%;" for="previous"> {{lang.previousexperience}}</span>
+                        <span style="font-size:18px;margin-left:2%;" for="previous"> {{lang.previousexp}} </span>
                      </div>
                      <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
                         <input ng-model="feedback.docAvailability" id="doctor" type="checkbox"
                            style="width: 18px;height: 18px;" />
-                        <span style="font-size:17px;margin-left:2%;" for="doctor"> {{lang.yourdoctor}}</span>
+                        <span style="font-size:18px;margin-left:2%;" for="doctor"> {{lang.yourdoctor}} </span>
                      </div>
                      <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
                         <input ng-model="feedback.companyRecommend" id="company" type="checkbox"
                            style="width: 18px;height: 18px;" />
-                        <span style="font-size:17px;margin-left:2%;" for="company">
-                           {{lang.comapanyrecommendation}}</span>
+                        <span style="font-size:18px;margin-left:2%;" for="company">{{lang.companyreco}}</span>
                      </div>
-                     <!--<div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
-                     <input ng-model="feedback.insurancefacility" id="company" type="checkbox" style="width: 18px;height: 18px;" />
-                     <span style="font-size:17px;margin-left:2%;" for="company"> {{lang.insurancefacility}}</span>
-                  </div>
-				   <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
-                     <input ng-model="feedback.onlinsocial" id="company" type="checkbox" style="width: 18px;height: 18px;" />
-                     <span style="font-size:17px;margin-left:2%;" for="company"> {{lang.onlinsocial}}</span>
-                  </div>-->
                      <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
                         <input ng-model="feedback.otherReason" id="company" type="checkbox"
                            style="width: 18px;height: 18px;" />
-                        <span style="font-size:17px;margin-left:2%;" for="company"> {{lang.otherrecommendation}}</span>
+                        <span style="font-size:18px;margin-left:2%;" for="company">{{lang.other}} </span>
                      </div>
-                     <!--<div ng-show="feedback.otherReason" class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
-                     <div class="form-group input-group">
-                        <span class="input-group-addon"> {{lang.otherrecommendation}}</span>
-                        <span class="has-float-label">
-                        <input class="form-control" type="text" id="otherReasonText" ng-model="feedback.otherReasonText"  ng-required="feedback.otherReasonText"/>
-                        <label for="otherReasonText"></label>
-                        </span>
-                     </div>
-                  </div>-->
+
                   </div>
-                  <!-- <div class="col-xs-12 col-sm-12 col-md-12" style="padding-right:0px;padding-left:0px;">
-                  <div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
-                     <p style="font-size:18px;margin-top:5%;"><b>B. Would you recommend Zion Hospital to your friends/family members?</b></p>
-                  </div>
-                  <div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
-                     <ul class="modulelist">
-                        <li ng-click="recommend2_definite()" ng-show="recommend2_definite_grey == false" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/happy_plus_grey.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">Definitely will</p>
-                        </li>
-                        <li ng-click="not_recommend2_definite()" ng-model="feedback.recommend2excellent" ng-show="recommend2_definite_grey == true" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/Rating5.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">Definitely will</p>
-                        </li>
-                        <li ng-click="recommend2_excellent()" ng-show="recommend2_excellent_grey == false" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/happy_grey.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">May be</p>
-                        </li>
-                        <li ng-click="not_recommend2_excellent()" ng-model="feedback.recommend2verygood" ng-show="recommend2_excellent_grey == true" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/Rating4.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">May be</p>
-                        </li>
-                        <li ng-click="recommend2_neutral()" ng-show="recommend2_neutral_grey == false" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/medium_happy_grey.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">Neutral</p>
-                        </li>
-                        <li ng-click="not_recommend2_neutral()" ng-model="feedback.recommend2good" ng-show="recommend2_neutral_grey == true" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/Rating3.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">Neutral</p>
-                        </li>
-                        <li ng-click="recommend2_poor()" ng-show="recommend2_poor_grey == false" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/unhappy_grey.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">Maybe Not</N>
-                           </p>
-                        </li>
-                        <li ng-click="not_recommend2_poor()" ng-model="feedback.recommend2Average" ng-show="recommend2_poor_grey == true" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/Rating2.png" class="img-responsive img-centre">
-                           <p style="margin-top:4px;">Maybe Not</N>
-                           </p>
-                        </li>
-                        <li ng-click="recommend2_vpoor()" ng-show="recommend2_vpoor_grey == false" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/unhappy_plus_grey.png" class="img-responsive img-centre">
-                           <p>Definitely not</p>
-                        </li>
-                        <li ng-click="not_recommend2_vpoor()" ng-model="feedback.recommend2poor" ng-show="recommend2_vpoor_grey == true" class="text-center" style="width:20%;font-size: 12.5px;">
-                           <img src="dist/img/Rating1.png" class="img-responsive img-centre">
-                           <p>Definitely not</p>
-                        </li>
-                     </ul>
-                  </div>
-               </div> -->
+
 
                   <br />
                   <br />
                   <br />
-                  <!--<h3 class="sectiondivision" style="text-align: center;margin-top:0px; padding-top:0px;"> Staff Recognition</h3>
-             <p style="font-size:17px;margin-top:3%;margin-bottom:5%;">It is our mission to provide you with caring and attentive service at all times. To help us achieve this, we would like to recognize staff who give outstanding service. If you feel that a specific staff member has delighted you with his/ her service please do complete the following.</p>
-				
-               <p style="font-size:18px;margin-top:3%;margin-bottom:5%;"> Please help us recognize a team member who may have performed services beyond your expectations</p>
-               <form>
-                  <div class="row">
-                      <div class="col-xs-12 col-sm-6 col-md-6">
-                        <div class="form-group input-group">
-                           <span class="input-group-addon">Staff Name </span>
-                           <span class="has-float-label">
-                           <input class="form-control" type="text" id="staffname" ng-model="feedback.staffname" onkeyup="this.value = this.value.toUpperCase();"  style="min-width:195px !important;max-width:195px !important;padding-top:0px;"/>
-                           <label for="staffname">	</label>
-                           </span>
-                        </div>
-                     </div>
-                     <!--<div class="col-xs-12 col-sm-6 col-md-6">
-                        <div class="form-group input-group">
-                           <span class="input-group-addon">Department </span>
-                           <span class="has-float-label">
-                           <select class="form-control" id="department" ng-model="feedback.department" ng-options="item for item in a"  style="min-width:195px !important;max-width:195px !important;" required>
-                           </select>
-                           <label for="department"></label>
-                           </span>
-                        </div>
-                     </div>
-                     <div class="col-xs-12 col-sm-6 col-md-6" style="margin-top:3%;">
-                        <div class="form-group input-group">
-                           <span class="input-group-addon">Reason for recommending him/her </span>
-                           <span class="has-float-label">
-                           <select class="form-control" id="reason" ng-model="feedback.reason" ng-options="item for item in reasonItems"  style="min-width:195px !important;max-width:195px !important;" required>
-                           </select>
-                           </span>
-                        </div>
-                     </div>
-                  </div>
-               </form> -->
 
 
                   <div class="col-xs-12 col-sm-12 col-md-12" style="padding-right:0px;padding-left:0px;">
                      <div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
-                        <p style="font-size:18px;margin-top:5%;"><b> {{lang.feedbacktitle}}</b></p>
+                        <p style="font-size:18px;margin-top:5%;"><b> {{lang.feedbacksuggestion}}</b></p>
                      </div>
                      <div class="col-xs-12 col-sm-12 col-md-12">
                         <div style="margin-top:2%;">
@@ -523,46 +367,8 @@
                      </div>
                   </div>
 
-                  <div style="overflow: hidden;    width: 100%;    padding-top: 32px; display:none;">
-                     <div class="col-xs-5 col-sm-5 col-md-"><span style="font-size:18px;"><b>
-                              {{lang.feedbackfillby}}</b></span> </div>
-                     <div class="col-xs-7 col-sm-7 col-md-7">
-                        <form>
-                           <input ng-model="feedback.self" id="location" name="formfilled" type="radio"
-                              style="width: 24px;height: 24px; " ng-checked="false"
-                              ng-click="showHideAttendant=false;othersEdit=false;selfClick();"> <b
-                              style="font-size:18px;"> {{lang.self}}</b> </input>
-                           </br>
-                           <input ng-model="feedback.attendant" id="spec_service" name="formfilled" type="radio"
-                              style="width: 24px;height: 24px;" ng-checked="false"
-                              ng-click="showHideAttendant=true;attendantClick();"> <b style="font-size:18px;">
-                              {{lang.attendant}}</b> </input>
-                        </form>
-                     </div>
-                  </div>
-                  <div class="col-xs-12 col-sm-12 col-md-12" style="padding-left:0px;" ng-show="showHideAttendant">
-                     <div class="col-xs-6 col-sm-6 col-md-6" style="margin-top:3%;"><span>
-                           {{lang.relationshippatient}}</span> </div>
-                     <div class="col-xs-6 col-sm-6 col-md-6" style="margin-top:3%;">
-                        <div class="form-group input-group">
-                           <select class="form-control" id="intakeFeed" ng-model="feedback.relationshipText"
-                              ng-options="item for item in relationItems" ng-change="feedback.relationDropDown()"
-                              style="min-width:195px !important;max-width:195px !important;" required>
-                           </select>
-                        </div>
-                     </div>
-                  </div>
-                  <div class="col-xs-12 col-sm-6 col-md-6" style="margin-top: 5%;" ng-show="othersEdit">
-                     <div class="form-group input-group">
-                        <span class="input-group-addon">{{lang.otherattendant}}</span>
-                        <span class="has-float-label">
-                           <input class="form-control" id="others" ng-model="feedback.others"
-                              style="min-width:195px !important;max-width:195px !important;" required />
-                           <label for="amount"></label>
-                        </span>
-                     </div>
-                  </div>
-                  <div  style="margin-bottom:15px;">
+
+                  <div style="margin-bottom:15px;">
                      <div>
                         <button style="padding: 12px 22px;font-size:18px;margin-top: 3%;"
                            style="padding: 12px 20px;font-size:18px;" class="btn btn-default pull-left" type="button"
@@ -584,16 +390,18 @@
       .navbar-custom-menu {
          display: none;
       }
-   
+
       .dropdown-menu a.solid {
          display: block;
          padding: 5px;
          border-bottom: 1px solid #ccc;
       }
-      .well-block{
+
+      .well-block {
          margin-top: 37px;
       }
-      .languagedropdown{
+
+      .languagedropdown {
          background: transparent;
          border: none;
          color: #fff;

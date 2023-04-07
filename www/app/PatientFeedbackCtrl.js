@@ -5,36 +5,36 @@ app.controller('PatientFeedbackCtrl', function($rootScope, $scope, $http, $locat
     }, 0);
 	$scope.wardlist =  JSON.parse(localStorage.getItem('wardIP'));
 	$scope.typel = 'english';
-	 $scope.language = function(type){
+	 $rootScope.language = function(type){
 		 $scope.typel = type;
 		if(type =='english'){
 			 $http.get('dist/english.json').then(function(responsedata) {
                 
-                $scope.lang = responsedata.data;
+                $rootScope.lang = responsedata.data;
                 
             });
 		}
-		if(type =='kanada'){
-			 $http.get('dist/kanada.json').then(function(responsedata) {
+		if(type =='lang2'){
+			 $http.get('dist/lang2.json').then(function(responsedata) {
                 
-                $scope.lang = responsedata.data;
-                
-			 });
-		}
-		if(type =='malayalam'){
-			 $http.get('dist/malayalam.json').then(function(responsedata) {
-                
-                $scope.lang = responsedata.data;
+                $rootScope.lang = responsedata.data;
                 
 			 });
 		}
+        if(type =='lang3'){
+            $http.get('dist/lang3.json').then(function(responsedata) {
+               
+               $rootScope.lang = responsedata.data;
+               
+            });
+       }
 	}
-	$scope.language('english');
+	$rootScope.language('english');
 	$scope.questionset = function(){
 		
 			 $http.get('dist/questionset.json').then(function(responsedata) {
                 
-                $scope.questioset = responsedata.data;
+                $rootScope.questioset = responsedata.data;
 				console.log($scope.questioset);
                 
             });
@@ -82,7 +82,7 @@ app.controller('PatientFeedbackCtrl', function($rootScope, $scope, $http, $locat
 	$scope.feedback.datetime = d.getTime();
 	if($rootScope.patientName !='' && $rootScope.patientName != 'undefined'){
 		$scope.feedback.name = $rootScope.patientName;
-		$scope.feedback.patientid = $rootScope.patientid;
+		$scope.feedback.patientid = parseFloat($rootScope.patientid);
 	}else{
 		$scope.feedback.name = '';
 		$scope.feedback.patientid = '';
@@ -117,7 +117,7 @@ app.controller('PatientFeedbackCtrl', function($rootScope, $scope, $http, $locat
 
     $scope.a = ["Doctor", "Nurse", "Administration"];
     $scope.relationItems = ["Father", "Mother", "Son", "Daughter", "Wife", "Husband", "Uncle", "Aunt", "Others"];
-    $scope.kannadaitems = ["ಆರೈಕೆಯ ವರ್ತನೆ", "ಸಹಾನುಭೂತಿ", "ವೃತ್ತಿಪರತೆ", "ಜ್ಞಾನ", "ಪ್ರಾಮಾಣಿಕತೆ", "ಸಹಾಯ ಮನೋಭಾವ", "ಸಂವಹನ ಶೈಲಿ ", "ಶಿಷ್ಟಾಚಾರ"];
+    $scope.lang2items = ["ಆರೈಕೆಯ ವರ್ತನೆ", "ಸಹಾನುಭೂತಿ", "ವೃತ್ತಿಪರತೆ", "ಜ್ಞಾನ", "ಪ್ರಾಮಾಣಿಕತೆ", "ಸಹಾಯ ಮನೋಭಾವ", "ಸಂವಹನ ಶೈಲಿ ", "ಶಿಷ್ಟಾಚಾರ"];
 
     $scope.showHideAttendant = false;
 
