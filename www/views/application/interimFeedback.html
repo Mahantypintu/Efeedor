@@ -198,16 +198,17 @@
 							<br />
 							<br />
 
-							<div class="text-left" style="width: 100%; margin: 0px auto;"
+							<div class="text-left department_container" style="width: 100%; margin: 0px auto;"
 								ng-show="feedback.parameter.length != 0">
 								<h4 style="font-size: 18px; margin-bottom: 22px;"><b>{{lang.telluswrong}}</b>
 								</h4>
 								<label class="container" ng-repeat="p in feedback.parameter.question">
-									<span ng-show="typel != 'lang2' && typel != 'lang3'">{{p.question}}</span>
-									<span ng-show="typel == 'lang2'">{{p.questionk}}</span>
-									<span ng-show="typel == 'lang3'">{{p.questionm}}</span>
 									<input type="checkbox" ng-click="checkstatus()" ng-model="p.valuetext">
 									<span class="checkmark"></span>
+									<span ng-show="typel != 'lang2' && typel != 'lang3'" class="checkbox">{{p.question}}</span>
+									<span ng-show="typel == 'lang2'"    class="checkbox">{{p.questionk}}</span>
+									<span ng-show="typel == 'lang3'"  class="checkbox">{{p.questionm}}</span>
+									
 								</label>
 
 								<div class="form-group" ng-show="feedback.parameter.length != 0"
@@ -219,12 +220,17 @@
 							</div>
 							<br />
 							<br />
-							<input type="button" name="previous"
+							<div ng-show="feedback.parameter.length != 0">
+								<input type="button" name="previous"
 								class="previous action-button-previous  btn btn-primary" ng-click="prev1()"
-								value="Previous" /> <input type="button" name="next"
-								class="next  action-button  btn btn-primary" ng-click="savefeedback()"
+								value="Previous" /> 
+								
+							<input type="button" name="next"
+								class="next  action-button  btn btn-primary pull-right" ng-click="savefeedback()"
 								ng-show="loader ==  false" value="Submit" />
 
+							</div>
+							
 						</fieldset>
 
 						<fieldset ng-show="step4 == true">
@@ -330,4 +336,15 @@
 		-ms-transform: rotate(45deg);
 		transform: rotate(45deg);
 	}
+	
+	.department_container label{
+		display: inline-flex;
+		width:100%;
+
+	}
+	.department_container input {
+		margin-right: 10px;
+	}
+
+	
 </style>

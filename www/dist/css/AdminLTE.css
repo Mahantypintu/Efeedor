@@ -3263,7 +3263,7 @@ table.text-center th {
   .login-box,
   .register-box {
     width: 90%;
-    margin-top: 20px;
+    margin-top: 0px;
   }
 }
 .login-box-body,
@@ -4988,14 +4988,14 @@ table.text-center th {
 
 .loginpage{
 	background-image: url('../img/loginpage.png') !important;
-    min-height: 92vh;
+    min-height: 100vh;
     background-size: cover;
-	margin-top: 52px;
+	margin-top: 0px;
 	background-position: 100%;
 }
 
 .login-box {
-    margin-top: 112px;
+    padding-top: 112px;
     /* width: 86%; */
     /* padding: 0px; */
 }
@@ -5005,13 +5005,13 @@ img.logoholder {
     /* padding: 18px; */
 }
 .loadercontainer {
-    position: absolute;
+    position: fixed;
     width: 100%;
     height: 100vh;
     background: rgba(0,0,0,0.6);
     z-index: 9999;
     top: 0px;
-    position: absolute;
+
 }
 
 .loader {

@@ -17,15 +17,15 @@ app.config(['$routeProvider', function($routeProvider) {
     $routeProvider
         // Home
         .when("/", {
-            templateUrl: "views/application/profile.html",
+            templateUrl: "views/application/login.html",
 			controller: "ProfileCtrl"
         })
         .when("/forgot_password", {
             templateUrl: "views/users/forgot_password.html",
             controller: "ProfileCtrl"
         }).
-    when("/register", {
-        templateUrl: "views/users/sigup.html",
+    when("/login", {
+        templateUrl: "views/users/login.html",
         controller: "ProfileCtrl"
     }).
     when("/contact_us", {
@@ -208,11 +208,11 @@ app.config(['$routeProvider', function($routeProvider) {
         });
 }]).run(['$rootScope', '$http', '$browser', '$timeout', "$route", "$location", "$window", function($rootScope, $http, $browser, $timeout, $route, $location, $window) {
     $rootScope.youimage = 'dist/img/maleavatar.png';
-    localStorage.removeItem('ehandor');
+    //localStorage.removeItem('ehandor');
     $rootScope.baseurl_main = 'https://djtest.efeedor.com//api';
 	$rootScope.weblink = 'http://djtest.efeedor.com/ipfeedback'; 
-    $location.path('/profile');
-    $rootScope.loginactive = true;
+    $location.path('/login');
+    $rootScope.loginactive = false;
     $rootScope.activesubmenu = false;
     $rootScope.loader = false;
 	$rootScope.gotoqrpage = function(){
@@ -263,7 +263,7 @@ app.config(['$routeProvider', function($routeProvider) {
         $rootScope.loginactive = false;
         $rootScope.hidemenu();
           localStorage.removeItem('ehandor');
-        $location.path('/profile');
+        $location.path('/login');
     }
 	
 	if (localStorage.getItem("feedbackstore")) {
@@ -335,11 +335,23 @@ app.config(['$routeProvider', function($routeProvider) {
     }
     $rootScope.profilen = {};
     $rootScope.setinit = function() {
-        if (localStorage.getItem("setting_data")) {
-            console.log('SETTING IS THERE');
+        // if (localStorage.getItem("setting_data")) {
+        //     console.log('SETTING IS THERE');
+        // }else{
+		// 	$location.path('/setuppage');
+		// }
+        if(localStorage.getItem("ehandor")){
+            $rootScope.loginactive = true;
+            if (localStorage.getItem("setting_data")) {
+                $location.path('/profile');
+            }else{
+                $location.path('/setuppage');
+            }
+           
+
         }else{
-			$location.path('/setuppage');
-		}
+            $location.path('/login');
+        }
     }
 	
 	
