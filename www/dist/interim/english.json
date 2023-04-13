@@ -22,9 +22,10 @@
    "telluswrong":"Tell us what went wrong",
    "commentt":"Please describe your issue(Optional)",
 
-   "thankyou":"Thank you!",
-   "thankyoumessage":"Your issue is registered with us! One of our executive will get in touch with you shortly.",
-
+   "thankyou":"Thank you for taking time out to provide the feedback.",
+   "happythankyoumessage":"Kindly rate us on our Google review page by clicking on the below link.",
+   "unhappythankyoumessage":"We sincerely apologize for not meeting your expectations. We would like to regain your trust. Our executive will get in touch with you.",
+ 
    "next":"Next",
    "previous":"Previous",
    "submit":"Submit"

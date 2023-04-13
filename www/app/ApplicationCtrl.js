@@ -13,7 +13,7 @@ app.controller('ApplicationCtrl', function($rootScope, $scope, $http, $location,
     $rootScope.nurseCareShiftVal = '';
 	
 	$scope.wardlistdata = function() {
-        $rootScope.headerPage = 'Select Ward';
+        $rootScope.headerPage = '';
         /*var internet = $rootScope.internetcheck();
         if (internet == false) {
             return false;
@@ -78,7 +78,7 @@ app.controller('ApplicationCtrl', function($rootScope, $scope, $http, $location,
 
     
 	 $scope.getpatientlist = function() {
-        $rootScope.headerPage = $rootScope.wardtitle + '-' + 'Patient List';
+        //$rootScope.headerPage = $rootScope.wardtitle + '-' + 'Patient List';
         /*var internet = $rootScope.internetcheck();
         if (internet == false) {
             return false;

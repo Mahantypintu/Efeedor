@@ -234,25 +234,31 @@
 						</fieldset>
 
 						<fieldset ng-show="step4 == true">
-							<div class="form-card">
-								<div class="row justify-content-center">
-									<div class="col-3"> <img src="https://img.icons8.com/color/96/000000/ok--v2.png"
-											class="fit-image"> </div>
+							<div class="jumbotron" ng-controller="ApplicationCtrl">
+								<div style="background: transparent;    margin-top:38px; bottom: 28px;    width: 100%;">
+								  <img class="profile-user-img img-responsive" style="width: 150px;" src="{{setting_data.logo}}" alt="User profile picture">
+							  </div>
+								<h3 style="text-align:center; margin-top: 45px;font-weight: 700;" class="display-3">{{lang.thankyou}}</h3>
+								<div >
+								  <img style="display:table;margin:0 auto; margin-top: 6%;" src="dist/unhappy100x100.png"
+								  class="img-responsive img-centre">
+								  <p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">
+									{{lang.unhappythankyoumessage}}</p>
 								</div>
-								<br><br>
-								<h2 class="fs-title text-center" style="font-weight: 300;">{{lang.thankyou }}
-								</h2>
-								<br><br>
-
-
-								<div class="row justify-content-center">
-									<div class="col-12 text-center">
-										<p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">
-											{{lang.thankyoumessage}}</p>
-
-									</div>
+								
+								<hr>
+							  
+								<p class="lead">
+								  <a style="display:table;margin:0 auto;" class="btn btn-primary btn-sm" href="#!/profile" role="button">Continue to
+									homepage</a>
+								</p>
+								<p>&nbsp;</p>
+							  
+								<div style="background: transparent;  left:0px;  margin-top: 61px;    position: fixed;    bottom: 28px;    width: 100%;">
+								  <img class="profile-user-img img-responsive" style="width: 150px;" src="dist/img/logo.png"
+									alt="User profile picture">
 								</div>
-							</div>
+							  </div>
 						</fieldset>
 						</form>
 					</div>
