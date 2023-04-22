@@ -211,8 +211,8 @@ app.config(['$routeProvider', function($routeProvider) {
     //localStorage.removeItem('ehandor');
     $rootScope.baseurl_main = 'https://djtest.efeedor.com//api';
 	$rootScope.weblink = 'http://djtest.efeedor.com/ipfeedback'; 
-    $location.path('/login');
-    $rootScope.loginactive = false;
+    $location.path('/profile');
+    $rootScope.loginactive = true;
     $rootScope.activesubmenu = false;
     $rootScope.loader = false;
 	$rootScope.gotoqrpage = function(){
@@ -340,6 +340,8 @@ app.config(['$routeProvider', function($routeProvider) {
         // }else{
 		// 	$location.path('/setuppage');
 		// }
+        $rootScope.loginactive = true;
+        $location.path('/profile');
         if(localStorage.getItem("ehandor")){
             $rootScope.loginactive = true;
             if (localStorage.getItem("setting_data")) {
