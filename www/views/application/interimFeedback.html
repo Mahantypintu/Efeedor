@@ -11,18 +11,18 @@
 						aria-expanded="false">
 						<i class="fa fa-language" aria-hidden="true"></i>
 						<span ng-show="typel == 'english'">English</span>
-						<span ng-show="typel == 'lang2'">ಕನ್ನಡ</span>
+						<!-- <span ng-show="typel == 'lang2'">ಕನ್ನಡ</span> -->
 						<!-- <span ng-show="typel == 'lang3'">தமிழ்</span> -->
-						<!-- <span ng-show="typel == 'lang3'">മലയാളം</span> -->
+						<span ng-show="typel == 'lang3'">മലയാളം</span>
 						<span class="drop_arrow_lng"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
 
 					</button>
 					<div class="dropdown-menu">
 
 						<a ng-click="language('english')" class="solid">English</a>
-						<a ng-click="language('lang2')" class="solid">ಕನ್ನಡ</a>
+						<!-- <a ng-click="language('lang2')" class="solid">ಕನ್ನಡ</a> -->
 						<!-- <a ng-click="language('lang3')" class="solid">தமிழ்</a> -->
-						<!-- <a ng-click="language('lang3')" class="solid">മലയാളം</a> -->
+						<a ng-click="language('lang3')" class="solid">മലയാളം</a>
 					</div>
 				</div>
 			</div>
@@ -104,9 +104,9 @@
 													<span class="addon" style="    font-size: 16px;">{{lang.bedno}}<sup
 															style="color:red">*</sup></span>
 													<span class="has-float-label">
-														<input class="form-control" placeholder="Enter your Bed No."
+														<input class="form-control" 
 															type="text" id="bednumber" ng-required="true"
-															ng-model="feedback.bednumber" autocomplete="off"
+															ng-model="feedback.bednumber" autocomplete="off" placeholder="{{lang.bedno_placeholder}}"
 															style="padding-top:0px;" />
 
 														<label for="contactnumber"></label>

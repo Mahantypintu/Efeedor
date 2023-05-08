@@ -209,8 +209,8 @@ app.config(['$routeProvider', function($routeProvider) {
 }]).run(['$rootScope', '$http', '$browser', '$timeout', "$route", "$location", "$window", function($rootScope, $http, $browser, $timeout, $route, $location, $window) {
     $rootScope.youimage = 'dist/img/maleavatar.png';
     //localStorage.removeItem('ehandor');
-    $rootScope.baseurl_main = 'https://djtest.efeedor.com//api';
-	$rootScope.weblink = 'http://djtest.efeedor.com/ipfeedback'; 
+    $rootScope.baseurl_main = 'https://almas.efeedor.com//api';
+	$rootScope.weblink = 'http://almas.efeedor.com/ipfeedback'; 
     $location.path('/profile');
     $rootScope.loginactive = true;
     $rootScope.activesubmenu = false;
@@ -352,7 +352,7 @@ app.config(['$routeProvider', function($routeProvider) {
            
 
         }else{
-            $location.path('/login');
+            $location.path('/profile');
         }
     }
 	
