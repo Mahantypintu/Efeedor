@@ -88,7 +88,7 @@
 													<span class="" style="font-size:16px;">{{lang.wardtitle}} <sup
 															style="color:red">*</sup></span>
 													<span class="has-float-label">
-														<select class="form-control" ng-model="feedback.ward">
+														<select class="form-control" ng-model="feedback.ward" ng-change="change_ward()">
 															<option value="">{{lang.wardtitle}}</option>
 															<option ng-repeat="x in wardlist.ward"
 																ng-show="x.title != 'ALL'" value="{{x.title}}">
@@ -99,7 +99,22 @@
 												</div>
 											</div>
 
-											<div class="col-xs-12 col-sm-12 col-md-12">
+											<div class="col-xs-12 col-sm-12 col-md-12	">
+												<div class="form-group">
+													<span class="" style="font-size:16px;">{{lang.bedno}} <sup
+															style="color:red">*</sup></span>
+													<span class="has-float-label">
+														<select class="form-control" ng-model="feedback.bedno" >
+															<option value="">{{lang.bedno}}</option>
+															<option ng-repeat="x in bed_no" value="{{x}}">
+																{{x}}</option>
+														</select>
+
+													</span>
+												</div>
+											</div>
+
+											<!-- <div class="col-xs-12 col-sm-12 col-md-12">
 												<div class="form-group">
 													<span class="addon" style="    font-size: 16px;">{{lang.bedno}}<sup
 															style="color:red">*</sup></span>
@@ -112,7 +127,7 @@
 														<label for="contactnumber"></label>
 													</span>
 												</div>
-											</div>
+											</div> -->
 
 
 											<div class="col-xs-12 col-sm-12 col-md-12">

@@ -115,6 +115,7 @@ app.controller('interimFeedback', function($rootScope, $scope, $http, $location)
     //     );
 		
 	// }
+	$scope.bed_no = [];
 	$scope.setupapplication = function(){
 		$http.get('dist/interim/interimset.json').then(function(responsedata) {
             	
@@ -128,6 +129,15 @@ app.controller('interimFeedback', function($rootScope, $scope, $http, $location)
             }
         );
 		
+	}
+	$scope.change_ward = function(){
+		console.log($scope.feedback.ward);
+		console.log($scope.wardlist);
+		var foundWard = $scope.wardlist.ward.find(function(ward) {
+			return ward.title === $scope.feedback.ward;
+		  });
+		$scope.bed_no = foundWard.bedno;
+	
 	}
 	$scope.setupapplication();
 	$scope.dropdownvalue = '';
