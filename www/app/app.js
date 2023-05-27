@@ -214,7 +214,7 @@ app.config(['$routeProvider', function($routeProvider) {
 }]).run(['$rootScope', '$http', '$browser', '$timeout', "$route", "$location", "$window", function($rootScope, $http, $browser, $timeout, $route, $location, $window) {
     $rootScope.youimage = 'dist/img/maleavatar.png';
     //localStorage.removeItem('ehandor');
-    $rootScope.baseurl_main = 'https://djtest.efeedor.com//api';
+    $rootScope.baseurl_main = 'https://djtest.efeedor.com/api';
 	$rootScope.weblink = 'http://djtest.efeedor.com/ipfeedback'; 
     $location.path('/profile');
     $rootScope.loginactive = true;
@@ -375,7 +375,7 @@ app.config(['$routeProvider', function($routeProvider) {
             },
             function myError(response) {
 				$rootScope.loader = false;
-                //alert('Internal server error');
+                alert('Internal server error');
             }
         );
 		
@@ -390,15 +390,33 @@ app.config(['$routeProvider', function($routeProvider) {
                 //$scope.wardlist = responsedata.data;
 				localStorage.setItem("wardOP", JSON.stringify(responsedata.data));
 				$rootScope.loader = false;
-				//$rootScope.getcordinatorlist();
+				$rootScope.setupapplicationInterim();
             },
             function myError(response) {
 				$rootScope.loader = false;
-                //alert('Internal server error');
+                alert('Internal server error');
             }
         );
 		
 	}
+
+    $rootScope.setupapplicationInterim = function(){
+		//$rootScope.loader = true;
+		$http.get($rootScope.baseurl_main + '/ward2.php', {timeout:20000}).then(function(responsedata) {
+                //$rootScope.loader = false;
+                //$scope.wardlist = responsedata.data;
+				localStorage.setItem("wardINT", JSON.stringify(responsedata.data));
+				$rootScope.loader = false;
+				
+            },
+            function myError(response) {
+				$rootScope.loader = false;
+                alert('Internal server error');
+            }
+        );
+		
+	}
+    
 	$rootScope.getcordinatorlist = function(){
 		//$rootScope.loader = true;
 		$http.get($rootScope.baseurl_main + '/cordinators.php', {timeout:20000}).then(function(responsed) {
