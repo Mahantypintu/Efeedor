@@ -16,932 +16,1071 @@
 		"qr_code_image": "data:image\/;base64,",
 		"validity_key": null
 	},
-	"question_set": [{
-		"category": "Admission ",
-		"categoryk": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
-		"categorym": "",
-		"settitle": "set1",
-		"errortitle": false,
-		"question": [{
-			"id": "77",
-			"title": "Admission ",
-			"question": "Long time taken for Admission",
-			"shortname": "Long time taken for Admission",
-			"shortkey": "data10",
-			"valuetext": "0",
-			"type": "set1",
-			"questionk": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd \u0c97\u0cc6 \u0cac\u0cb9\u0cb3 \u0cb8\u0cae\u0caf \u0ca4\u0cc6\u0c97\u0cc6\u0ca6\u0cc1\u0c95\u0cca\u0cb3\u0ccd\u0cb3\u0cb2\u0cbe\u0c97\u0cbf\u0ca6\u0cc6",
-			"titlek": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "78",
-			"title": "Admission ",
-			"question": "Admission staff attitude was unsatisfactory",
-			"shortname": "Admission staff attitude was unsatisfactory",
-			"shortkey": "data11",
-			"valuetext": "0",
-			"type": "set1",
-			"questionk": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
-			"titlek": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "79",
-			"title": "Admission ",
-			"question": "Proper information on wards\/ services not given",
-			"shortname": "Proper information on wards\/ services not given",
-			"shortkey": "data12",
-			"valuetext": "0",
-			"type": "set1",
-			"questionk": "\u0cb5\u0cbe\u0cb0\u0ccd\u0ca1\u0ccd\/\u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3 \u0cac\u0c97\u0ccd\u0c97\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0ca6 \u0cae\u0cbe\u0cb9\u0cbf\u0ca4\u0cbf\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0cc0\u0ca1\u0cb2\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "80",
-			"title": "Admission ",
-			"question": "Treatment cost & estimations weren't explained",
-			"shortname": "Treatment cost & estimations weren't explained",
-			"shortkey": "data13",
-			"valuetext": "0",
-			"type": "set1",
-			"questionk": "\u0c9a\u0cbf\u0c95\u0cbf\u0ca4\u0ccd\u0cb8\u0cc6\u0caf \u0cb5\u0cc6\u0c9a\u0ccd\u0c9a \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0c85\u0c82\u0ca6\u0cbe\u0c9c\u0cc1\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb5\u0cbf\u0cb5\u0cb0\u0cbf\u0cb8\u0cb2\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "81",
-			"title": "Admission ",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data14",
-			"valuetext": "0",
-			"type": "set1",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "House Keeping\/ Cleanliness",
-		"categoryk": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
-		"categorym": "",
-		"settitle": "set2",
-		"errortitle": false,
-		"question": [{
-			"id": "82",
-			"title": "House Keeping\/ Cleanliness",
-			"question": "Not happy with cleaning staff attitude",
-			"shortname": "Not happy with cleaning staff attitude",
-			"shortkey": "data20",
-			"valuetext": "0",
-			"type": "set2",
-			"questionk": "\u0cb8\u0ccd\u0cb5\u0c9a\u0ccd\u0c9b\u0ca4\u0cbe \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6\u0caf\u0cbf\u0c82\u0ca6 \u0cb8\u0c82\u0ca4\u0cb8\u0cb5\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "83",
-			"title": "House Keeping\/ Cleanliness",
-			"question": "Cleaning was not carried properly",
-			"shortname": "Cleaning was not carried properly",
-			"shortkey": "data21",
-			"valuetext": "0",
-			"type": "set2",
-			"questionk": "\u0cb8\u0ccd\u0cb5\u0c9a\u0ccd\u0c9b\u0ca4\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0c97\u0cbf \u0ca8\u0ca1\u0cc6\u0ca6\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "84",
-			"title": "House Keeping\/ Cleanliness",
-			"question": "Patient handling during shifting",
-			"shortname": "Patient handling during shifting",
-			"shortkey": "data22",
-			"valuetext": "0",
-			"type": "set2",
-			"questionk": "\u0cb5\u0cb0\u0ccd\u0c97\u0cbe\u0cb5\u0ca3\u0cc6\u0caf \u0cb8\u0cae\u0caf\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0cb0\u0ccb\u0c97\u0cbf\u0caf \u0ca8\u0cbf\u0cb0\u0ccd\u0cb5\u0cb9\u0ca3\u0cc6",
-			"titlek": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "85",
-			"title": "House Keeping\/ Cleanliness",
-			"question": "Response to the assistance when required",
-			"shortname": "Response to the assistance when required",
-			"shortkey": "data23",
-			"valuetext": "0",
-			"type": "set2",
-			"questionk": "\u0c85\u0c97\u0ca4\u0ccd\u0caf\u0cb5\u0cbf\u0ca6\u0ccd\u0ca6\u0cbe\u0c97 \u0cb8\u0cb9\u0cbe\u0caf\u0c95\u0ccd\u0c95\u0cc6 \u0caa\u0ccd\u0cb0\u0ca4\u0cbf\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
-			"titlek": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "86",
-			"title": "House Keeping\/ Cleanliness",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data24",
-			"valuetext": "0",
-			"type": "set2",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Maintenance",
-		"categoryk": "\u0ca8\u0cbf\u0cb0\u0ccd\u0cb5\u0cb9\u0ca3\u0cc6\/ \u0cae\u0cc8\u0c82\u0c9f\u0cc6\u0ca8\u0ca8\u0ccd\u0cb8\u0ccd",
-		"categorym": "",
-		"settitle": "set3",
-		"errortitle": false,
-		"question": [{
-			"id": "87",
-			"title": "Maintenance",
-			"question": "Maintenance issue was not resolved properly",
-			"shortname": "Maintenance issue was not resolved properly",
-			"shortkey": "data30",
-			"valuetext": "0",
-			"type": "set3",
-			"questionk": "\u0ca8\u0cbf\u0cb0\u0ccd\u0cb5\u0cb9\u0ca3\u0cc6 \u0cb8\u0cae\u0cb8\u0ccd\u0caf\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0c97\u0cbf \u0cac\u0c97\u0cc6\u0cb9\u0cb0\u0cbf\u0ca6\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0ca8\u0cbf\u0cb0\u0ccd\u0cb5\u0cb9\u0ca3\u0cc6\/ \u0cae\u0cc8\u0c82\u0c9f\u0cc6\u0ca8\u0ca8\u0ccd\u0cb8\u0ccd",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "88",
-			"title": "Maintenance",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data31",
-			"valuetext": "0",
-			"type": "set3",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0ca8\u0cbf\u0cb0\u0ccd\u0cb5\u0cb9\u0ca3\u0cc6\/ \u0cae\u0cc8\u0c82\u0c9f\u0cc6\u0ca8\u0ca8\u0ccd\u0cb8\u0ccd",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Nursing Experience",
-		"categoryk": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-		"categorym": "",
-		"settitle": "set4",
-		"errortitle": false,
-		"question": [{
-			"id": "89",
-			"title": "Nursing Experience",
-			"question": "Nursing staff attitude was unsatisfactory",
-			"shortname": "Nursing staff attitude was unsatisfactory",
-			"shortkey": "data40",
-			"valuetext": "0",
-			"type": "set4",
-			"questionk": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "90",
-			"title": "Nursing Experience",
-			"question": "Night duty nursing staff attitude was unsatisfactory",
-			"shortname": "Night duty nursing staff attitude was unsatisfactory",
-			"shortkey": "data41",
-			"valuetext": "0",
-			"type": "set4",
-			"questionk": "\u0ca8\u0cc8\u0c9f\u0ccd \u0ca1\u0ccd\u0caf\u0cc2\u0c9f\u0cbf \u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
-			"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "91",
-			"title": "Nursing Experience",
-			"question": "Nursing did not respond to call bell",
-			"shortname": "Nursing did not respond to call bell",
-			"shortkey": "data42",
-			"valuetext": "0",
-			"type": "set4",
-			"questionk": "\u0c95\u0cbe\u0cb2\u0ccd \u0cac\u0cc6\u0cb2\u0ccd \u0c97\u0cc6 \u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0ccd\u0caa\u0c82\u0ca6\u0cbf\u0cb8\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "92",
-			"title": "Nursing Experience",
-			"question": "Medicines weren't administered on time",
-			"shortname": "Medicines weren't administered on time",
-			"shortkey": "data43",
-			"valuetext": "0",
-			"type": "set4",
-			"questionk": "\u0cb8\u0cae\u0caf\u0c95\u0ccd\u0c95\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0c97\u0cbf \u0c94\u0cb7\u0ca7\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0cc0\u0ca1\u0cb2\u0cbe\u0c97\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "93",
-			"title": "Nursing Experience",
-			"question": "Nurses did not have required knowledge and skill",
-			"shortname": "Nurses did not have required knowledge and skill",
-			"shortkey": "data44",
-			"valuetext": "0",
-			"type": "set4",
-			"questionk": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0c85\u0c97\u0ca4\u0ccd\u0caf\u0cb5\u0cbe\u0ca6 \u0c9c\u0ccd\u0c9e\u0cbe\u0ca8 \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0c95\u0ccc\u0cb6\u0cb2\u0ccd\u0caf \u0c87\u0cb0\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "94",
-			"title": "Nursing Experience",
-			"question": "Nurses did not maintain hygeine",
-			"shortname": "Nurses did not maintain hygeine",
-			"shortkey": "data45",
-			"valuetext": "0",
-			"type": "set4",
-			"questionk": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0ca8\u0cc8\u0cb0\u0ccd\u0cae\u0cb2\u0ccd\u0caf \u0c95\u0cbe\u0caa\u0cbe\u0ca1\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "95",
-			"title": "Nursing Experience",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data46",
-			"valuetext": "0",
-			"type": "set4",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Doctor's Experience",
-		"categoryk": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-		"categorym": "",
-		"settitle": "set5",
-		"errortitle": false,
-		"question": [{
-			"id": "96",
-			"title": "Doctor's Experience",
-			"question": "Doctor's attitude was unsatisfactory",
-			"shortname": "Doctor's attitude was unsatisfactory",
-			"shortkey": "data50",
-			"valuetext": "0",
-			"type": "set5",
-			"questionk": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
-			"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "97",
-			"title": "Doctor's Experience",
-			"question": "Doctor was not able to answer my queries",
-			"shortname": "Doctor was not able to answer my queries",
-			"shortkey": "data51",
-			"valuetext": "0",
-			"type": "set5",
-			"questionk": "\u0ca8\u0ca8\u0ccd\u0ca8 \u0caa\u0ccd\u0cb0\u0cb6\u0ccd\u0ca8\u0cc6\u0c97\u0cb3\u0cbf\u0c97\u0cc6 \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cbf\u0c97\u0cc6 \u0cb5\u0cbf\u0cb5\u0cb0\u0cbf\u0cb8\u0cb2\u0cc1 \u0cb8\u0cbe\u0ca7\u0ccd\u0caf\u0cb5\u0cbe\u0c97\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "98",
-			"title": "Doctor's Experience",
-			"question": "Doctor's do not come for rounds on time",
-			"shortname": "Doctor's do not come for rounds on time",
-			"shortkey": "data52",
-			"valuetext": "0",
-			"type": "set5",
-			"questionk": " \u0cb8\u0cae\u0caf\u0c95\u0ccd\u0c95\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0c97\u0cbf \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cc1 \u0cac\u0cb0\u0cc1\u0cb5\u0cc1\u0ca6\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "99",
-			"title": "Doctor's Experience",
-			"question": "Doctor did not spend required time during rounds",
-			"shortname": "Doctor did not spend required time during rounds",
-			"shortkey": "data53",
-			"valuetext": "0",
-			"type": "set5",
-			"questionk": "\u0cb8\u0cc1\u0ca4\u0ccd\u0ca4\u0cbf\u0ca8 \u0cb8\u0cae\u0caf\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cc1 \u0c85\u0c97\u0ca4\u0ccd\u0caf \u0cb8\u0cae\u0caf\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1 \u0c95\u0cb3\u0cc6\u0caf\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "100",
-			"title": "Doctor's Experience",
-			"question": "Doctor did not explain the reason for medication",
-			"shortname": "Doctor did not explain the reason for medication",
-			"shortkey": "data54",
-			"valuetext": "0",
-			"type": "set5",
-			"questionk": "\u0c94\u0cb7\u0ca7\u0cbf\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0cc0\u0ca1\u0cc1\u0cb5 \u0c95\u0cbe\u0cb0\u0ca3\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cc1 \u0cb5\u0cbf\u0cb5\u0cb0\u0cbf\u0cb8\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "101",
-			"title": "Doctor's Experience",
-			"question": "Doctor did not explain the reason for procedures",
-			"shortname": "Doctor did not explain the reason for procedures",
-			"shortkey": "data55",
-			"valuetext": "0",
-			"type": "set5",
-			"questionk": "\u0c95\u0cbe\u0cb0\u0ccd\u0caf\u0cb5\u0cbf\u0ca7\u0cbe\u0ca8\u0ca6 \u0c95\u0cbe\u0cb0\u0ca3\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cc1 \u0cb5\u0cbf\u0cb5\u0cb0\u0cbf\u0cb8\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "102",
-			"title": "Doctor's Experience",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data56",
-			"valuetext": "0",
-			"type": "set5",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Dietary Services",
-		"categoryk": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-		"categorym": "",
-		"settitle": "set6",
-		"errortitle": false,
-		"question": [{
-			"id": "103",
-			"title": "Dietary Services",
-			"question": "Quality of food was bad",
-			"shortname": "Quality of food was bad",
-			"shortkey": "data60",
-			"valuetext": "0",
-			"type": "set6",
-			"questionk": "\u0c86\u0cb9\u0cbe\u0cb0\u0ca6 \u0c97\u0cc1\u0ca3\u0cae\u0c9f\u0ccd\u0c9f \u0c95\u0cc6\u0c9f\u0ccd\u0c9f\u0ca6\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
-			"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "104",
-			"title": "Dietary Services",
-			"question": "Need change in food service timing",
-			"shortname": "Need change in food service timing",
-			"shortkey": "data61",
-			"valuetext": "0",
-			"type": "set6",
-			"questionk": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0caf \u0cb8\u0cae\u0caf\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0cac\u0ca6\u0cb2\u0cbe\u0cb5\u0ca3\u0cc6 \u0c85\u0c97\u0ca4\u0ccd\u0caf\u0cb5\u0cbf\u0ca6\u0cc6",
-			"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "105",
-			"title": "Dietary Services",
-			"question": "Food was not hot when served",
-			"shortname": "Food was not hot when served",
-			"shortkey": "data62",
-			"valuetext": "0",
-			"type": "set6",
-			"questionk": "\u0cac\u0ca1\u0cbf\u0cb8\u0cbf\u0ca6\u0cbe\u0c97 \u0c86\u0cb9\u0cbe\u0cb0 \u0cac\u0cbf\u0cb8\u0cbf\u0caf\u0cbe\u0c97\u0cbf\u0cb0\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "106",
-			"title": "Dietary Services",
-			"question": "Food was too spicy",
-			"shortname": "Food was too spicy",
-			"shortkey": "data63",
-			"valuetext": "0",
-			"type": "set6",
-			"questionk": "\u0c86\u0cb9\u0cbe\u0cb0\u0cb5\u0cc1 \u0ca4\u0cc1\u0c82\u0cac\u0cbe \u0cae\u0cb8\u0cbe\u0cb2\u0cc6\u0caf\u0cc1\u0c95\u0ccd\u0ca4\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
-			"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "107",
-			"title": "Dietary Services",
-			"question": "Canteen staff attitude was unsatisfactory",
-			"shortname": "Canteen staff attitude was unsatisfactory",
-			"shortkey": "data64",
-			"valuetext": "0",
-			"type": "set6",
-			"questionk": "\u0c95\u0ccd\u0caf\u0cbe\u0c82\u0c9f\u0cc0\u0ca8\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "108",
-			"title": "Dietary Services",
-			"question": "Hygiene isn't maintained in canteen",
-			"shortname": "Hygiene isn't maintained in canteen",
-			"shortkey": "data65",
-			"valuetext": "0",
-			"type": "set6",
-			"questionk": "\u0c95\u0ccd\u0caf\u0cbe\u0c82\u0c9f\u0cc0\u0ca8\u0ccd\u200c\u0ca8\u0cb2\u0ccd\u0cb2\u0cbf \u0cb8\u0ccd\u0cb5\u0c9a\u0ccd\u0c9b\u0ca4\u0cc6 \u0c95\u0cbe\u0caa\u0cbe\u0ca1\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "109",
-			"title": "Dietary Services",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data66",
-			"valuetext": "0",
-			"type": "set6",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Radiology Services",
-		"categoryk": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-		"categorym": "",
-		"settitle": "set7",
-		"errortitle": false,
-		"question": [{
-			"id": "110",
-			"title": "Radiology Services",
-			"question": "Radiology staff attitude was unsatisfactory",
-			"shortname": "Radiology staff attitude was unsatisfactory",
-			"shortkey": "data70",
-			"valuetext": "0",
-			"type": "set7",
-			"questionk": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
-			"titlek": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "111",
-			"title": "Radiology Services",
-			"question": "Did not receive the reports on time",
-			"shortname": "Did not receive the reports on time",
-			"shortkey": "data71",
-			"valuetext": "0",
-			"type": "set7",
-			"questionk": "\u0cb8\u0c95\u0cbe\u0cb2\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0cb5\u0cb0\u0ca6\u0cbf\u0c97\u0cb3\u0cc1 \u0cac\u0c82\u0ca6\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "112",
-			"title": "Radiology Services",
-			"question": "Radiologist did not have required knowledge and skill",
-			"shortname": "Radiologist did not have required knowledge and skill",
-			"shortkey": "data72",
-			"valuetext": "0",
-			"type": "set7",
-			"questionk": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf\u0cb8\u0ccd\u0c9f\u0ccd\u200c\u0c97\u0cc6 \u0c85\u0c97\u0ca4\u0ccd\u0caf\u0cb5\u0cbe\u0ca6 \u0c9c\u0ccd\u0c9e\u0cbe\u0ca8 \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0c95\u0ccc\u0cb6\u0cb2\u0ccd\u0caf \u0c87\u0cb0\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "113",
-			"title": "Radiology Services",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data73",
-			"valuetext": "0",
-			"type": "set7",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Laboratory Services",
-		"categoryk": "\u0caa\u0ccd\u0cb0\u0caf\u0ccb\u0c97\u0cbe\u0cb2\u0caf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-		"categorym": "",
-		"settitle": "set8",
-		"errortitle": false,
-		"question": [{
-			"id": "114",
-			"title": "Laboratory Services",
-			"question": "Lab staff attitude was unsatisfactory",
-			"shortname": "Lab staff attitude was unsatisfactory",
-			"shortkey": "data80",
-			"valuetext": "0",
-			"type": "set8",
-			"questionk": "\u0cb2\u0ccd\u0caf\u0cbe\u0cac\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6\u0caf\u0cbf\u0c82\u0ca6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
-			"titlek": "\u0caa\u0ccd\u0cb0\u0caf\u0ccb\u0c97\u0cbe\u0cb2\u0caf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "115",
-			"title": "Laboratory Services",
-			"question": "Did not receive the reports on time",
-			"shortname": "Did not receive the reports on time",
-			"shortkey": "data81",
-			"valuetext": "0",
-			"type": "set8",
-			"questionk": "\u0cb8\u0c95\u0cbe\u0cb2\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0cb5\u0cb0\u0ca6\u0cbf\u0c97\u0cb3\u0cc1 \u0cac\u0c82\u0ca6\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0caa\u0ccd\u0cb0\u0caf\u0ccb\u0c97\u0cbe\u0cb2\u0caf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "116",
-			"title": "Laboratory Services",
-			"question": "Lab technician did not have required knowledge and skill",
-			"shortname": "Lab technician did not have required knowledge and skill",
-			"shortkey": "data82",
-			"valuetext": "0",
-			"type": "set8",
-			"questionk": "\u0cb2\u0ccd\u0caf\u0cbe\u0cac\u0ccd \u0c9f\u0cc6\u0c95\u0ccd\u0ca8\u0cbf\u0cb7\u0cbf\u0caf\u0ca8\u0ccd\u200c\u0c97\u0cc6 \u0c85\u0c97\u0ca4\u0ccd\u0caf\u0cb5\u0cbe\u0ca6 \u0c9c\u0ccd\u0c9e\u0cbe\u0ca8 \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0c95\u0ccc\u0cb6\u0cb2\u0ccd\u0caf \u0c87\u0cb0\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0caa\u0ccd\u0cb0\u0caf\u0ccb\u0c97\u0cbe\u0cb2\u0caf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "117",
-			"title": "Laboratory Services",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data83",
-			"valuetext": "0",
-			"type": "set8",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0caa\u0ccd\u0cb0\u0caf\u0ccb\u0c97\u0cbe\u0cb2\u0caf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Pharmacy Experience",
-		"categoryk": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-		"categorym": "",
-		"settitle": "set9",
-		"errortitle": false,
-		"question": [{
-			"id": "118",
-			"title": "Pharmacy Experience",
-			"question": "Pharmacy staff attitude was unsatisfactory",
-			"shortname": "Pharmacy staff attitude was unsatisfactory",
-			"shortkey": "data90",
-			"valuetext": "0",
-			"type": "set9",
-			"questionk": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6\u0caf\u0cbf\u0c82\u0ca6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
-			"titlek": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "119",
-			"title": "Pharmacy Experience",
-			"question": "Had to wait for too long in the queue",
-			"shortname": "Had to wait for too long in the queue",
-			"shortkey": "data91",
-			"valuetext": "0",
-			"type": "set9",
-			"questionk": "\u0c95\u0ccd\u0caf\u0cc2\u0ca8\u0cb2\u0ccd\u0cb2\u0cbf \u0ca4\u0cc1\u0c82\u0cac\u0cbe \u0cb9\u0cca\u0ca4\u0ccd\u0ca4\u0cc1 \u0c95\u0cbe\u0caf\u0cac\u0cc7\u0c95\u0cbe\u0caf\u0cbf\u0ca4\u0cc1",
-			"titlek": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "120",
-			"title": "Pharmacy Experience",
-			"question": "Prescribed medicines were not available",
-			"shortname": "Prescribed medicines were not available",
-			"shortkey": "data92",
-			"valuetext": "0",
-			"type": "set9",
-			"questionk": "\u0cb8\u0cc2\u0c9a\u0cbf\u0cb8\u0cbf\u0ca6 \u0c94\u0cb7\u0ca7\u0c97\u0cb3\u0cc1 \u0cb2\u0cad\u0ccd\u0caf\u0cb5\u0cbf\u0cb0\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "121",
-			"title": "Pharmacy Experience",
-			"question": "Explanation of medicines were not given",
-			"shortname": "Explanation of medicines were not given",
-			"shortkey": "data93",
-			"valuetext": "0",
-			"type": "set9",
-			"questionk": "\u0c94\u0cb7\u0ca7\u0cbf\u0c97\u0cb3 \u0cb5\u0cbf\u0cb5\u0cb0\u0ca3\u0cc6\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0cc0\u0ca1\u0cb2\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "122",
-			"title": "Pharmacy Experience",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data94",
-			"valuetext": "0",
-			"type": "set9",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Billing Experience",
-		"categoryk": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-		"categorym": "",
-		"settitle": "set10",
-		"errortitle": false,
-		"question": [{
-			"id": "123",
-			"title": "Billing Experience",
-			"question": "Billing staff attitude was unsatisfactory",
-			"shortname": "Billing staff attitude was unsatisfactory",
-			"shortkey": "data100",
-			"valuetext": "0",
-			"type": "set10",
-			"questionk": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "124",
-			"title": "Billing Experience",
-			"question": "Billing queries weren't answered well",
-			"shortname": "Billing queries weren't answered well",
-			"shortkey": "data101",
-			"valuetext": "0",
-			"type": "set10",
-			"questionk": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0caa\u0ccd\u0cb0\u0cb6\u0ccd\u0ca8\u0cc6\u0c97\u0cb3\u0cbf\u0c97\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0c97\u0cbf \u0c89\u0ca4\u0ccd\u0ca4\u0cb0\u0cbf\u0cb8\u0cb2\u0cbe\u0c97\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "125",
-			"title": "Billing Experience",
-			"question": "Accuracy is missing in the final bill",
-			"shortname": "Accuracy is missing in the final bill",
-			"shortkey": "data102",
-			"valuetext": "0",
-			"type": "set10",
-			"questionk": "\u0c85\u0c82\u0ca4\u0cbf\u0cae \u0cac\u0cbf\u0cb2\u0ccd\u200c\u0ca8\u0cb2\u0ccd\u0cb2\u0cbf \u0ca8\u0cbf\u0c96\u0cb0\u0ca4\u0cc6 \u0c95\u0cbe\u0ca3\u0cc6\u0caf\u0cbe\u0c97\u0cbf\u0ca6\u0cc6",
-			"titlek": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "126",
-			"title": "Billing Experience",
-			"question": "Need to know the status of the Bill",
-			"shortname": "Need to know the status of the Bill",
-			"shortkey": "data103",
-			"valuetext": "0",
-			"type": "set10",
-			"questionk": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0ca8 \u0cb8\u0ccd\u0ca5\u0cbf\u0ca4\u0cbf \u0ca4\u0cbf\u0cb3\u0cbf\u0caf\u0cac\u0cc7\u0c95\u0cbf\u0ca6\u0cc6",
-			"titlek": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "127",
-			"title": "Billing Experience",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data104",
-			"valuetext": "0",
-			"type": "set10",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Insurance Processing",
-		"categoryk": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0c82\u0cb8\u0ccd\u0c95\u0cb0\u0ca3\u0cc6",
-		"categorym": "",
-		"settitle": "set11",
-		"errortitle": false,
-		"question": [{
-			"id": "128",
-			"title": "Insurance Processing",
-			"question": "Insurance staff attitude was unsatisfactory",
-			"shortname": "Insurance staff attitude was unsatisfactory",
-			"shortkey": "data110",
-			"valuetext": "0",
-			"type": "set11",
-			"questionk": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6\u0caf\u0cbf\u0c82\u0ca6 \u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0c82\u0cb8\u0ccd\u0c95\u0cb0\u0ca3\u0cc6",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "129",
-			"title": "Insurance Processing",
-			"question": "Long time taken to process insurance",
-			"shortname": "Long time taken to process insurance",
-			"shortkey": "data111",
-			"valuetext": "0",
-			"type": "set11",
-			"questionk": "\u0cb5\u0cbf\u0cae\u0cc6\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6\u0c97\u0cca\u0cb3\u0cbf\u0cb8\u0cb2\u0cc1 \u0cac\u0cb9\u0cb3 \u0cb8\u0cae\u0caf \u0ca4\u0cc6\u0c97\u0cc6\u0ca6\u0cc1\u0c95\u0cca\u0cb3\u0ccd\u0cb3\u0cc1\u0ca4\u0ccd\u0ca4\u0ca6\u0cc6",
-			"titlek": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0c82\u0cb8\u0ccd\u0c95\u0cb0\u0ca3\u0cc6",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "130",
-			"title": "Insurance Processing",
-			"question": "Need status about insurance claim",
-			"shortname": "Need status about insurance claim",
-			"shortkey": "data112",
-			"valuetext": "0",
-			"type": "set11",
-			"questionk": "\u0cb5\u0cbf\u0cae\u0cbe \u0c95\u0ccd\u0cb2\u0cc8\u0cae\u0ccd \u0cac\u0c97\u0ccd\u0c97\u0cc6 \u0cb8\u0ccd\u0ca5\u0cbf\u0ca4\u0cbf \u0cac\u0cc7\u0c95\u0cc1",
-			"titlek": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0c82\u0cb8\u0ccd\u0c95\u0cb0\u0ca3\u0cc6",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "131",
-			"title": "Insurance Processing",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data113",
-			"valuetext": "0",
-			"type": "set11",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0c82\u0cb8\u0ccd\u0c95\u0cb0\u0ca3\u0cc6",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Discharge Process",
-		"categoryk": "\u0cb5\u0cbf\u0cb8\u0cb0\u0ccd\u0c9c\u0ca8\u0cc6 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
-		"categorym": "",
-		"settitle": "set12",
-		"errortitle": false,
-		"question": [{
-			"id": "132",
-			"title": "Discharge Process",
-			"question": "Discharge is delayed",
-			"shortname": "Discharge is delayed",
-			"shortkey": "data120",
-			"valuetext": "0",
-			"type": "set12",
-			"questionk": "\u0ca1\u0cbf\u0cb8\u0ccd\u0c9a\u0cbe\u0cb0\u0ccd\u0c9c\u0ccd \u0ca4\u0ca1\u0cb5\u0cbe\u0c97\u0cbf\u0ca6\u0cc6",
-			"titlek": "\u0cb5\u0cbf\u0cb8\u0cb0\u0ccd\u0c9c\u0ca8\u0cc6 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "133",
-			"title": "Discharge Process",
-			"question": "Need to know the status of Discharge",
-			"shortname": "Need to know the status of Discharge",
-			"shortkey": "data121",
-			"valuetext": "0",
-			"type": "set12",
-			"questionk": "\u0ca1\u0cbf\u0cb8\u0ccd\u0c9a\u0cbe\u0cb0\u0ccd\u0c9c\u0ccd \u0cb8\u0ccd\u0ca5\u0cbf\u0ca4\u0cbf \u0ca4\u0cbf\u0cb3\u0cbf\u0caf\u0cac\u0cc7\u0c95\u0cc1",
-			"titlek": "\u0cb5\u0cbf\u0cb8\u0cb0\u0ccd\u0c9c\u0ca8\u0cc6 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "134",
-			"title": "Discharge Process",
-			"question": "Discharge summary was not explained",
-			"shortname": "Discharge summary was not explained",
-			"shortkey": "data122",
-			"valuetext": "0",
-			"type": "set12",
-			"questionk": "\u0ca1\u0cbf\u0cb8\u0ccd\u0c9a\u0cbe\u0cb0\u0ccd\u0c9c\u0ccd \u0cb8\u0cbe\u0cb0\u0cbe\u0c82\u0cb6\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb5\u0cbf\u0cb5\u0cb0\u0cbf\u0cb8\u0cb2\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cb5\u0cbf\u0cb8\u0cb0\u0ccd\u0c9c\u0ca8\u0cc6 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "135",
-			"title": "Discharge Process",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data123",
-			"valuetext": "0",
-			"type": "set12",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0cb5\u0cbf\u0cb8\u0cb0\u0ccd\u0c9c\u0ca8\u0cc6 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Security Experience",
-		"categoryk": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-		"categorym": "",
-		"settitle": "set13",
-		"errortitle": false,
-		"question": [{
-			"id": "136",
-			"title": "Security Experience",
-			"question": "Security staff attitude was unsatisfactory",
-			"shortname": "Security staff attitude was unsatisfactory",
-			"shortkey": "data130",
-			"valuetext": "0",
-			"type": "set13",
-			"questionk": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6\u0caf\u0cbf\u0c82\u0ca6 \u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "137",
-			"title": "Security Experience",
-			"question": " Security staff were not helpful",
-			"shortname": " Security staff were not helpful",
-			"shortkey": "data131",
-			"valuetext": "0",
-			"type": "set13",
-			"questionk": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf\u0caf \u0cb8\u0cb9\u0cbe\u0caf \u0c95\u0cbe\u0ca3\u0cc6\u0caf\u0cbe\u0c97\u0cbf\u0ca6\u0cc6",
-			"titlek": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "138",
-			"title": "Security Experience",
-			"question": "Security staff was rude",
-			"shortname": "Security staff was rude",
-			"shortkey": "data132",
-			"valuetext": "0",
-			"type": "set13",
-			"questionk": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0c85\u0cb8\u0cad\u0ccd\u0caf\u0cb5\u0cbe\u0c97\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0cbf\u0cb8\u0cbf\u0ca6\u0cb0\u0cc1",
-			"titlek": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "139",
-			"title": "Security Experience",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data133",
-			"valuetext": "0",
-			"type": "set13",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}, {
-		"category": "Other Patient care Services",
-		"categoryk": "\u0c87\u0ca4\u0cb0 \u0cb0\u0ccb\u0c97\u0cbf\u0c97\u0cb3 \u0c86\u0cb0\u0cc8\u0c95\u0cc6 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-		"categorym": "",
-		"settitle": "set14",
-		"errortitle": false,
-		"question": [{
-			"id": "140",
-			"title": "Other Patient care Services",
-			"question": "Routine rounds not conducted",
-			"shortname": "Routine rounds not conducted",
-			"shortkey": "data140",
-			"valuetext": "0",
-			"type": "set14",
-			"questionk": " \u0ca6\u0cbf\u0ca8\u0c9a\u0cb0\u0cbf \u0cb8\u0cc1\u0ca4\u0ccd\u0ca4\u0cc1\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0ca1\u0cc6\u0cb8\u0cb2\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
-			"titlek": "\u0c87\u0ca4\u0cb0 \u0cb0\u0ccb\u0c97\u0cbf\u0c97\u0cb3 \u0c86\u0cb0\u0cc8\u0c95\u0cc6 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "141",
-			"title": "Other Patient care Services",
-			"question": "Shifting is delayed",
-			"shortname": "Shifting is delayed",
-			"shortkey": "data141",
-			"valuetext": "0",
-			"type": "set14",
-			"questionk": "\u0cb8\u0ccd\u0ca5\u0cb3\u0cbe\u0c82\u0ca4\u0cb0 \u0cb5\u0cbf\u0cb3\u0c82\u0cac\u0cb5\u0cbe\u0c97\u0cbf\u0ca6\u0cc6",
-			"titlek": "\u0c87\u0ca4\u0cb0 \u0cb0\u0ccb\u0c97\u0cbf\u0c97\u0cb3 \u0c86\u0cb0\u0cc8\u0c95\u0cc6 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}, {
-			"id": "142",
-			"title": "Other Patient care Services",
-			"question": "Other",
-			"shortname": "Other",
-			"shortkey": "data142",
-			"valuetext": "0",
-			"type": "set14",
-			"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
-			"titlek": "\u0c87\u0ca4\u0cb0 \u0cb0\u0ccb\u0c97\u0cbf\u0c97\u0cb3 \u0c86\u0cb0\u0cc8\u0c95\u0cc6 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
-			"questionm": "",
-			"titlem": ""
-		}]
-	}],
-	"ward": [{
-		"title": "238 WARD",
-		"guid": "1561138744",
-		"bedno": ["B1", "B2", "B3"]
-	}, {
-		"title": "268 WARD",
-		"guid": "1563260826",
-		"bedno": ["B1", "B2", "B3"]
-	}, {
-		"title": "300 WARD",
-		"guid": "1563260857",
-		"bedno": ["B1", "B2", "B3"]
-	}, {
-		"title": "363 WARD",
-		"guid": "1563260841",
-		"bedno": ["B1", "B2", "B3"]
-	}, {
-		"title": "ALL",
-		"guid": "821C559B-9127-376C-4C44-BC2365CA09BX",
-		"bedno": ["MICU"]
-	}, {
-		"title": "CASUALTY",
-		"guid": "1563260904",
-		"bedno": ["B1", "B2", "B4"]
-	}, {
-		"title": "ICU FLOOR",
-		"guid": "1563260875",
-		"bedno": ["B1", "B2", "B3"]
-	}, {
-		"title": "LABOUR ROOM",
-		"guid": "1563260888",
-		"bedno": ["B1", "B2", "B3"]
-	}, {
-		"title": "OP DEPARTMENT",
-		"guid": "1543662767",
-		"bedno": ["B1", "B2", "B3"]
-	}]
+	"question_set": [
+		{
+			"category": "Admission ",
+			"categoryk": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
+			"categorym": "",
+			"settitle": "set1",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "77",
+					"title": "Admission ",
+					"question": "Long time taken for Admission",
+					"shortname": "Long time taken for Admission",
+					"shortkey": "data10",
+					"valuetext": "0",
+					"type": "set1",
+					"questionk": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd \u0c97\u0cc6 \u0cac\u0cb9\u0cb3 \u0cb8\u0cae\u0caf \u0ca4\u0cc6\u0c97\u0cc6\u0ca6\u0cc1\u0c95\u0cca\u0cb3\u0ccd\u0cb3\u0cb2\u0cbe\u0c97\u0cbf\u0ca6\u0cc6",
+					"titlek": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "78",
+					"title": "Admission ",
+					"question": "Admission staff attitude was unsatisfactory",
+					"shortname": "Admission staff attitude was unsatisfactory",
+					"shortkey": "data11",
+					"valuetext": "0",
+					"type": "set1",
+					"questionk": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
+					"titlek": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "79",
+					"title": "Admission ",
+					"question": "Proper information on wards\/ services not given",
+					"shortname": "Proper information on wards\/ services not given",
+					"shortkey": "data12",
+					"valuetext": "0",
+					"type": "set1",
+					"questionk": "\u0cb5\u0cbe\u0cb0\u0ccd\u0ca1\u0ccd\/\u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3 \u0cac\u0c97\u0ccd\u0c97\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0ca6 \u0cae\u0cbe\u0cb9\u0cbf\u0ca4\u0cbf\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0cc0\u0ca1\u0cb2\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "80",
+					"title": "Admission ",
+					"question": "Treatment cost & estimations weren't explained",
+					"shortname": "Treatment cost & estimations weren't explained",
+					"shortkey": "data13",
+					"valuetext": "0",
+					"type": "set1",
+					"questionk": "\u0c9a\u0cbf\u0c95\u0cbf\u0ca4\u0ccd\u0cb8\u0cc6\u0caf \u0cb5\u0cc6\u0c9a\u0ccd\u0c9a \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0c85\u0c82\u0ca6\u0cbe\u0c9c\u0cc1\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb5\u0cbf\u0cb5\u0cb0\u0cbf\u0cb8\u0cb2\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "81",
+					"title": "Admission ",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data14",
+					"valuetext": "0",
+					"type": "set1",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0c85\u0ca1\u0ccd\u0cae\u0cbf\u0cb6\u0ca8\u0ccd\/ \u0caa\u0ccd\u0cb0\u0cb5\u0cc7\u0cb6",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "House Keeping\/ Cleanliness",
+			"categoryk": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
+			"categorym": "",
+			"settitle": "set2",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "82",
+					"title": "House Keeping\/ Cleanliness",
+					"question": "Not happy with cleaning staff attitude",
+					"shortname": "Not happy with cleaning staff attitude",
+					"shortkey": "data20",
+					"valuetext": "0",
+					"type": "set2",
+					"questionk": "\u0cb8\u0ccd\u0cb5\u0c9a\u0ccd\u0c9b\u0ca4\u0cbe \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6\u0caf\u0cbf\u0c82\u0ca6 \u0cb8\u0c82\u0ca4\u0cb8\u0cb5\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "83",
+					"title": "House Keeping\/ Cleanliness",
+					"question": "Cleaning was not carried properly",
+					"shortname": "Cleaning was not carried properly",
+					"shortkey": "data21",
+					"valuetext": "0",
+					"type": "set2",
+					"questionk": "\u0cb8\u0ccd\u0cb5\u0c9a\u0ccd\u0c9b\u0ca4\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0c97\u0cbf \u0ca8\u0ca1\u0cc6\u0ca6\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "84",
+					"title": "House Keeping\/ Cleanliness",
+					"question": "Patient handling during shifting",
+					"shortname": "Patient handling during shifting",
+					"shortkey": "data22",
+					"valuetext": "0",
+					"type": "set2",
+					"questionk": "\u0cb5\u0cb0\u0ccd\u0c97\u0cbe\u0cb5\u0ca3\u0cc6\u0caf \u0cb8\u0cae\u0caf\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0cb0\u0ccb\u0c97\u0cbf\u0caf \u0ca8\u0cbf\u0cb0\u0ccd\u0cb5\u0cb9\u0ca3\u0cc6",
+					"titlek": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "85",
+					"title": "House Keeping\/ Cleanliness",
+					"question": "Response to the assistance when required",
+					"shortname": "Response to the assistance when required",
+					"shortkey": "data23",
+					"valuetext": "0",
+					"type": "set2",
+					"questionk": "\u0c85\u0c97\u0ca4\u0ccd\u0caf\u0cb5\u0cbf\u0ca6\u0ccd\u0ca6\u0cbe\u0c97 \u0cb8\u0cb9\u0cbe\u0caf\u0c95\u0ccd\u0c95\u0cc6 \u0caa\u0ccd\u0cb0\u0ca4\u0cbf\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
+					"titlek": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "86",
+					"title": "House Keeping\/ Cleanliness",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data24",
+					"valuetext": "0",
+					"type": "set2",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0cb9\u0ccc\u0cb8\u0ccd \u0c95\u0cc0\u0caa\u0cbf\u0c82\u0c97\u0ccd\/ \u0cb6\u0cc1\u0c9a\u0cbf\u0ca4\u0ccd\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Maintenance",
+			"categoryk": "\u0ca8\u0cbf\u0cb0\u0ccd\u0cb5\u0cb9\u0ca3\u0cc6\/ \u0cae\u0cc8\u0c82\u0c9f\u0cc6\u0ca8\u0ca8\u0ccd\u0cb8\u0ccd",
+			"categorym": "",
+			"settitle": "set3",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "87",
+					"title": "Maintenance",
+					"question": "Maintenance issue was not resolved properly",
+					"shortname": "Maintenance issue was not resolved properly",
+					"shortkey": "data30",
+					"valuetext": "0",
+					"type": "set3",
+					"questionk": "\u0ca8\u0cbf\u0cb0\u0ccd\u0cb5\u0cb9\u0ca3\u0cc6 \u0cb8\u0cae\u0cb8\u0ccd\u0caf\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0c97\u0cbf \u0cac\u0c97\u0cc6\u0cb9\u0cb0\u0cbf\u0ca6\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0ca8\u0cbf\u0cb0\u0ccd\u0cb5\u0cb9\u0ca3\u0cc6\/ \u0cae\u0cc8\u0c82\u0c9f\u0cc6\u0ca8\u0ca8\u0ccd\u0cb8\u0ccd",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "88",
+					"title": "Maintenance",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data31",
+					"valuetext": "0",
+					"type": "set3",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0ca8\u0cbf\u0cb0\u0ccd\u0cb5\u0cb9\u0ca3\u0cc6\/ \u0cae\u0cc8\u0c82\u0c9f\u0cc6\u0ca8\u0ca8\u0ccd\u0cb8\u0ccd",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Nursing Experience",
+			"categoryk": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+			"categorym": "",
+			"settitle": "set4",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "89",
+					"title": "Nursing Experience",
+					"question": "Nursing staff attitude was unsatisfactory",
+					"shortname": "Nursing staff attitude was unsatisfactory",
+					"shortkey": "data40",
+					"valuetext": "0",
+					"type": "set4",
+					"questionk": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "90",
+					"title": "Nursing Experience",
+					"question": "Night duty nursing staff attitude was unsatisfactory",
+					"shortname": "Night duty nursing staff attitude was unsatisfactory",
+					"shortkey": "data41",
+					"valuetext": "0",
+					"type": "set4",
+					"questionk": "\u0ca8\u0cc8\u0c9f\u0ccd \u0ca1\u0ccd\u0caf\u0cc2\u0c9f\u0cbf \u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
+					"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "91",
+					"title": "Nursing Experience",
+					"question": "Nursing did not respond to call bell",
+					"shortname": "Nursing did not respond to call bell",
+					"shortkey": "data42",
+					"valuetext": "0",
+					"type": "set4",
+					"questionk": "\u0c95\u0cbe\u0cb2\u0ccd \u0cac\u0cc6\u0cb2\u0ccd \u0c97\u0cc6 \u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0ccd\u0caa\u0c82\u0ca6\u0cbf\u0cb8\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "92",
+					"title": "Nursing Experience",
+					"question": "Medicines weren't administered on time",
+					"shortname": "Medicines weren't administered on time",
+					"shortkey": "data43",
+					"valuetext": "0",
+					"type": "set4",
+					"questionk": "\u0cb8\u0cae\u0caf\u0c95\u0ccd\u0c95\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0c97\u0cbf \u0c94\u0cb7\u0ca7\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0cc0\u0ca1\u0cb2\u0cbe\u0c97\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "93",
+					"title": "Nursing Experience",
+					"question": "Nurses did not have required knowledge and skill",
+					"shortname": "Nurses did not have required knowledge and skill",
+					"shortkey": "data44",
+					"valuetext": "0",
+					"type": "set4",
+					"questionk": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0c85\u0c97\u0ca4\u0ccd\u0caf\u0cb5\u0cbe\u0ca6 \u0c9c\u0ccd\u0c9e\u0cbe\u0ca8 \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0c95\u0ccc\u0cb6\u0cb2\u0ccd\u0caf \u0c87\u0cb0\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "94",
+					"title": "Nursing Experience",
+					"question": "Nurses did not maintain hygeine",
+					"shortname": "Nurses did not maintain hygeine",
+					"shortkey": "data45",
+					"valuetext": "0",
+					"type": "set4",
+					"questionk": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0ca8\u0cc8\u0cb0\u0ccd\u0cae\u0cb2\u0ccd\u0caf \u0c95\u0cbe\u0caa\u0cbe\u0ca1\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "95",
+					"title": "Nursing Experience",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data46",
+					"valuetext": "0",
+					"type": "set4",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0ca8\u0cb0\u0ccd\u0cb8\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Doctor's Experience",
+			"categoryk": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+			"categorym": "",
+			"settitle": "set5",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "96",
+					"title": "Doctor's Experience",
+					"question": "Doctor's attitude was unsatisfactory",
+					"shortname": "Doctor's attitude was unsatisfactory",
+					"shortkey": "data50",
+					"valuetext": "0",
+					"type": "set5",
+					"questionk": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
+					"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "97",
+					"title": "Doctor's Experience",
+					"question": "Doctor was not able to answer my queries",
+					"shortname": "Doctor was not able to answer my queries",
+					"shortkey": "data51",
+					"valuetext": "0",
+					"type": "set5",
+					"questionk": "\u0ca8\u0ca8\u0ccd\u0ca8 \u0caa\u0ccd\u0cb0\u0cb6\u0ccd\u0ca8\u0cc6\u0c97\u0cb3\u0cbf\u0c97\u0cc6 \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cbf\u0c97\u0cc6 \u0cb5\u0cbf\u0cb5\u0cb0\u0cbf\u0cb8\u0cb2\u0cc1 \u0cb8\u0cbe\u0ca7\u0ccd\u0caf\u0cb5\u0cbe\u0c97\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "98",
+					"title": "Doctor's Experience",
+					"question": "Doctor's do not come for rounds on time",
+					"shortname": "Doctor's do not come for rounds on time",
+					"shortkey": "data52",
+					"valuetext": "0",
+					"type": "set5",
+					"questionk": " \u0cb8\u0cae\u0caf\u0c95\u0ccd\u0c95\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0c97\u0cbf \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cc1 \u0cac\u0cb0\u0cc1\u0cb5\u0cc1\u0ca6\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "99",
+					"title": "Doctor's Experience",
+					"question": "Doctor did not spend required time during rounds",
+					"shortname": "Doctor did not spend required time during rounds",
+					"shortkey": "data53",
+					"valuetext": "0",
+					"type": "set5",
+					"questionk": "\u0cb8\u0cc1\u0ca4\u0ccd\u0ca4\u0cbf\u0ca8 \u0cb8\u0cae\u0caf\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cc1 \u0c85\u0c97\u0ca4\u0ccd\u0caf \u0cb8\u0cae\u0caf\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1 \u0c95\u0cb3\u0cc6\u0caf\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "100",
+					"title": "Doctor's Experience",
+					"question": "Doctor did not explain the reason for medication",
+					"shortname": "Doctor did not explain the reason for medication",
+					"shortkey": "data54",
+					"valuetext": "0",
+					"type": "set5",
+					"questionk": "\u0c94\u0cb7\u0ca7\u0cbf\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0cc0\u0ca1\u0cc1\u0cb5 \u0c95\u0cbe\u0cb0\u0ca3\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cc1 \u0cb5\u0cbf\u0cb5\u0cb0\u0cbf\u0cb8\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "101",
+					"title": "Doctor's Experience",
+					"question": "Doctor did not explain the reason for procedures",
+					"shortname": "Doctor did not explain the reason for procedures",
+					"shortkey": "data55",
+					"valuetext": "0",
+					"type": "set5",
+					"questionk": "\u0c95\u0cbe\u0cb0\u0ccd\u0caf\u0cb5\u0cbf\u0ca7\u0cbe\u0ca8\u0ca6 \u0c95\u0cbe\u0cb0\u0ca3\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cc1 \u0cb5\u0cbf\u0cb5\u0cb0\u0cbf\u0cb8\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "102",
+					"title": "Doctor's Experience",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data56",
+					"valuetext": "0",
+					"type": "set5",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0 \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Dietary Services",
+			"categoryk": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+			"categorym": "",
+			"settitle": "set6",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "103",
+					"title": "Dietary Services",
+					"question": "Quality of food was bad",
+					"shortname": "Quality of food was bad",
+					"shortkey": "data60",
+					"valuetext": "0",
+					"type": "set6",
+					"questionk": "\u0c86\u0cb9\u0cbe\u0cb0\u0ca6 \u0c97\u0cc1\u0ca3\u0cae\u0c9f\u0ccd\u0c9f \u0c95\u0cc6\u0c9f\u0ccd\u0c9f\u0ca6\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
+					"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "104",
+					"title": "Dietary Services",
+					"question": "Need change in food service timing",
+					"shortname": "Need change in food service timing",
+					"shortkey": "data61",
+					"valuetext": "0",
+					"type": "set6",
+					"questionk": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0caf \u0cb8\u0cae\u0caf\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0cac\u0ca6\u0cb2\u0cbe\u0cb5\u0ca3\u0cc6 \u0c85\u0c97\u0ca4\u0ccd\u0caf\u0cb5\u0cbf\u0ca6\u0cc6",
+					"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "105",
+					"title": "Dietary Services",
+					"question": "Food was not hot when served",
+					"shortname": "Food was not hot when served",
+					"shortkey": "data62",
+					"valuetext": "0",
+					"type": "set6",
+					"questionk": "\u0cac\u0ca1\u0cbf\u0cb8\u0cbf\u0ca6\u0cbe\u0c97 \u0c86\u0cb9\u0cbe\u0cb0 \u0cac\u0cbf\u0cb8\u0cbf\u0caf\u0cbe\u0c97\u0cbf\u0cb0\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "106",
+					"title": "Dietary Services",
+					"question": "Food was too spicy",
+					"shortname": "Food was too spicy",
+					"shortkey": "data63",
+					"valuetext": "0",
+					"type": "set6",
+					"questionk": "\u0c86\u0cb9\u0cbe\u0cb0\u0cb5\u0cc1 \u0ca4\u0cc1\u0c82\u0cac\u0cbe \u0cae\u0cb8\u0cbe\u0cb2\u0cc6\u0caf\u0cc1\u0c95\u0ccd\u0ca4\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
+					"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "107",
+					"title": "Dietary Services",
+					"question": "Canteen staff attitude was unsatisfactory",
+					"shortname": "Canteen staff attitude was unsatisfactory",
+					"shortkey": "data64",
+					"valuetext": "0",
+					"type": "set6",
+					"questionk": "\u0c95\u0ccd\u0caf\u0cbe\u0c82\u0c9f\u0cc0\u0ca8\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "108",
+					"title": "Dietary Services",
+					"question": "Hygiene isn't maintained in canteen",
+					"shortname": "Hygiene isn't maintained in canteen",
+					"shortkey": "data65",
+					"valuetext": "0",
+					"type": "set6",
+					"questionk": "\u0c95\u0ccd\u0caf\u0cbe\u0c82\u0c9f\u0cc0\u0ca8\u0ccd\u200c\u0ca8\u0cb2\u0ccd\u0cb2\u0cbf \u0cb8\u0ccd\u0cb5\u0c9a\u0ccd\u0c9b\u0ca4\u0cc6 \u0c95\u0cbe\u0caa\u0cbe\u0ca1\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "109",
+					"title": "Dietary Services",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data66",
+					"valuetext": "0",
+					"type": "set6",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0c86\u0cb9\u0cbe\u0cb0 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Radiology Services",
+			"categoryk": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+			"categorym": "",
+			"settitle": "set7",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "110",
+					"title": "Radiology Services",
+					"question": "Radiology staff attitude was unsatisfactory",
+					"shortname": "Radiology staff attitude was unsatisfactory",
+					"shortkey": "data70",
+					"valuetext": "0",
+					"type": "set7",
+					"questionk": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
+					"titlek": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "111",
+					"title": "Radiology Services",
+					"question": "Did not receive the reports on time",
+					"shortname": "Did not receive the reports on time",
+					"shortkey": "data71",
+					"valuetext": "0",
+					"type": "set7",
+					"questionk": "\u0cb8\u0c95\u0cbe\u0cb2\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0cb5\u0cb0\u0ca6\u0cbf\u0c97\u0cb3\u0cc1 \u0cac\u0c82\u0ca6\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "112",
+					"title": "Radiology Services",
+					"question": "Radiologist did not have required knowledge and skill",
+					"shortname": "Radiologist did not have required knowledge and skill",
+					"shortkey": "data72",
+					"valuetext": "0",
+					"type": "set7",
+					"questionk": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf\u0cb8\u0ccd\u0c9f\u0ccd\u200c\u0c97\u0cc6 \u0c85\u0c97\u0ca4\u0ccd\u0caf\u0cb5\u0cbe\u0ca6 \u0c9c\u0ccd\u0c9e\u0cbe\u0ca8 \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0c95\u0ccc\u0cb6\u0cb2\u0ccd\u0caf \u0c87\u0cb0\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "113",
+					"title": "Radiology Services",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data73",
+					"valuetext": "0",
+					"type": "set7",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0cb0\u0cc7\u0ca1\u0cbf\u0caf\u0cbe\u0cb2\u0c9c\u0cbf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Laboratory Services",
+			"categoryk": "\u0caa\u0ccd\u0cb0\u0caf\u0ccb\u0c97\u0cbe\u0cb2\u0caf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+			"categorym": "",
+			"settitle": "set8",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "114",
+					"title": "Laboratory Services",
+					"question": "Lab staff attitude was unsatisfactory",
+					"shortname": "Lab staff attitude was unsatisfactory",
+					"shortkey": "data80",
+					"valuetext": "0",
+					"type": "set8",
+					"questionk": "\u0cb2\u0ccd\u0caf\u0cbe\u0cac\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6\u0caf\u0cbf\u0c82\u0ca6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
+					"titlek": "\u0caa\u0ccd\u0cb0\u0caf\u0ccb\u0c97\u0cbe\u0cb2\u0caf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "115",
+					"title": "Laboratory Services",
+					"question": "Did not receive the reports on time",
+					"shortname": "Did not receive the reports on time",
+					"shortkey": "data81",
+					"valuetext": "0",
+					"type": "set8",
+					"questionk": "\u0cb8\u0c95\u0cbe\u0cb2\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0cb5\u0cb0\u0ca6\u0cbf\u0c97\u0cb3\u0cc1 \u0cac\u0c82\u0ca6\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0caa\u0ccd\u0cb0\u0caf\u0ccb\u0c97\u0cbe\u0cb2\u0caf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "116",
+					"title": "Laboratory Services",
+					"question": "Lab technician did not have required knowledge and skill",
+					"shortname": "Lab technician did not have required knowledge and skill",
+					"shortkey": "data82",
+					"valuetext": "0",
+					"type": "set8",
+					"questionk": "\u0cb2\u0ccd\u0caf\u0cbe\u0cac\u0ccd \u0c9f\u0cc6\u0c95\u0ccd\u0ca8\u0cbf\u0cb7\u0cbf\u0caf\u0ca8\u0ccd\u200c\u0c97\u0cc6 \u0c85\u0c97\u0ca4\u0ccd\u0caf\u0cb5\u0cbe\u0ca6 \u0c9c\u0ccd\u0c9e\u0cbe\u0ca8 \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0c95\u0ccc\u0cb6\u0cb2\u0ccd\u0caf \u0c87\u0cb0\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0caa\u0ccd\u0cb0\u0caf\u0ccb\u0c97\u0cbe\u0cb2\u0caf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "117",
+					"title": "Laboratory Services",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data83",
+					"valuetext": "0",
+					"type": "set8",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0caa\u0ccd\u0cb0\u0caf\u0ccb\u0c97\u0cbe\u0cb2\u0caf \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Pharmacy Experience",
+			"categoryk": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+			"categorym": "",
+			"settitle": "set9",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "118",
+					"title": "Pharmacy Experience",
+					"question": "Pharmacy staff attitude was unsatisfactory",
+					"shortname": "Pharmacy staff attitude was unsatisfactory",
+					"shortkey": "data90",
+					"valuetext": "0",
+					"type": "set9",
+					"questionk": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6\u0caf\u0cbf\u0c82\u0ca6 \u0c85\u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0ca4\u0ccd\u0ca4\u0cc1",
+					"titlek": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "119",
+					"title": "Pharmacy Experience",
+					"question": "Had to wait for too long in the queue",
+					"shortname": "Had to wait for too long in the queue",
+					"shortkey": "data91",
+					"valuetext": "0",
+					"type": "set9",
+					"questionk": "\u0c95\u0ccd\u0caf\u0cc2\u0ca8\u0cb2\u0ccd\u0cb2\u0cbf \u0ca4\u0cc1\u0c82\u0cac\u0cbe \u0cb9\u0cca\u0ca4\u0ccd\u0ca4\u0cc1 \u0c95\u0cbe\u0caf\u0cac\u0cc7\u0c95\u0cbe\u0caf\u0cbf\u0ca4\u0cc1",
+					"titlek": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "120",
+					"title": "Pharmacy Experience",
+					"question": "Prescribed medicines were not available",
+					"shortname": "Prescribed medicines were not available",
+					"shortkey": "data92",
+					"valuetext": "0",
+					"type": "set9",
+					"questionk": "\u0cb8\u0cc2\u0c9a\u0cbf\u0cb8\u0cbf\u0ca6 \u0c94\u0cb7\u0ca7\u0c97\u0cb3\u0cc1 \u0cb2\u0cad\u0ccd\u0caf\u0cb5\u0cbf\u0cb0\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "121",
+					"title": "Pharmacy Experience",
+					"question": "Explanation of medicines were not given",
+					"shortname": "Explanation of medicines were not given",
+					"shortkey": "data93",
+					"valuetext": "0",
+					"type": "set9",
+					"questionk": "\u0c94\u0cb7\u0ca7\u0cbf\u0c97\u0cb3 \u0cb5\u0cbf\u0cb5\u0cb0\u0ca3\u0cc6\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0cc0\u0ca1\u0cb2\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "122",
+					"title": "Pharmacy Experience",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data94",
+					"valuetext": "0",
+					"type": "set9",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0cab\u0cbe\u0cb0\u0ccd\u0cae\u0cb8\u0cbf \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Billing Experience",
+			"categoryk": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+			"categorym": "",
+			"settitle": "set10",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "123",
+					"title": "Billing Experience",
+					"question": "Billing staff attitude was unsatisfactory",
+					"shortname": "Billing staff attitude was unsatisfactory",
+					"shortkey": "data100",
+					"valuetext": "0",
+					"type": "set10",
+					"questionk": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6 \u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "124",
+					"title": "Billing Experience",
+					"question": "Billing queries weren't answered well",
+					"shortname": "Billing queries weren't answered well",
+					"shortkey": "data101",
+					"valuetext": "0",
+					"type": "set10",
+					"questionk": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0caa\u0ccd\u0cb0\u0cb6\u0ccd\u0ca8\u0cc6\u0c97\u0cb3\u0cbf\u0c97\u0cc6 \u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0c97\u0cbf \u0c89\u0ca4\u0ccd\u0ca4\u0cb0\u0cbf\u0cb8\u0cb2\u0cbe\u0c97\u0cb2\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "125",
+					"title": "Billing Experience",
+					"question": "Accuracy is missing in the final bill",
+					"shortname": "Accuracy is missing in the final bill",
+					"shortkey": "data102",
+					"valuetext": "0",
+					"type": "set10",
+					"questionk": "\u0c85\u0c82\u0ca4\u0cbf\u0cae \u0cac\u0cbf\u0cb2\u0ccd\u200c\u0ca8\u0cb2\u0ccd\u0cb2\u0cbf \u0ca8\u0cbf\u0c96\u0cb0\u0ca4\u0cc6 \u0c95\u0cbe\u0ca3\u0cc6\u0caf\u0cbe\u0c97\u0cbf\u0ca6\u0cc6",
+					"titlek": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "126",
+					"title": "Billing Experience",
+					"question": "Need to know the status of the Bill",
+					"shortname": "Need to know the status of the Bill",
+					"shortkey": "data103",
+					"valuetext": "0",
+					"type": "set10",
+					"questionk": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0ca8 \u0cb8\u0ccd\u0ca5\u0cbf\u0ca4\u0cbf \u0ca4\u0cbf\u0cb3\u0cbf\u0caf\u0cac\u0cc7\u0c95\u0cbf\u0ca6\u0cc6",
+					"titlek": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "127",
+					"title": "Billing Experience",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data104",
+					"valuetext": "0",
+					"type": "set10",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0cac\u0cbf\u0cb2\u0ccd\u0cb2\u0cbf\u0c82\u0c97\u0ccd \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Insurance Processing",
+			"categoryk": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0c82\u0cb8\u0ccd\u0c95\u0cb0\u0ca3\u0cc6",
+			"categorym": "",
+			"settitle": "set11",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "128",
+					"title": "Insurance Processing",
+					"question": "Insurance staff attitude was unsatisfactory",
+					"shortname": "Insurance staff attitude was unsatisfactory",
+					"shortkey": "data110",
+					"valuetext": "0",
+					"type": "set11",
+					"questionk": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6\u0caf\u0cbf\u0c82\u0ca6 \u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0c82\u0cb8\u0ccd\u0c95\u0cb0\u0ca3\u0cc6",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "129",
+					"title": "Insurance Processing",
+					"question": "Long time taken to process insurance",
+					"shortname": "Long time taken to process insurance",
+					"shortkey": "data111",
+					"valuetext": "0",
+					"type": "set11",
+					"questionk": "\u0cb5\u0cbf\u0cae\u0cc6\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6\u0c97\u0cca\u0cb3\u0cbf\u0cb8\u0cb2\u0cc1 \u0cac\u0cb9\u0cb3 \u0cb8\u0cae\u0caf \u0ca4\u0cc6\u0c97\u0cc6\u0ca6\u0cc1\u0c95\u0cca\u0cb3\u0ccd\u0cb3\u0cc1\u0ca4\u0ccd\u0ca4\u0ca6\u0cc6",
+					"titlek": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0c82\u0cb8\u0ccd\u0c95\u0cb0\u0ca3\u0cc6",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "130",
+					"title": "Insurance Processing",
+					"question": "Need status about insurance claim",
+					"shortname": "Need status about insurance claim",
+					"shortkey": "data112",
+					"valuetext": "0",
+					"type": "set11",
+					"questionk": "\u0cb5\u0cbf\u0cae\u0cbe \u0c95\u0ccd\u0cb2\u0cc8\u0cae\u0ccd \u0cac\u0c97\u0ccd\u0c97\u0cc6 \u0cb8\u0ccd\u0ca5\u0cbf\u0ca4\u0cbf \u0cac\u0cc7\u0c95\u0cc1",
+					"titlek": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0c82\u0cb8\u0ccd\u0c95\u0cb0\u0ca3\u0cc6",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "131",
+					"title": "Insurance Processing",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data113",
+					"valuetext": "0",
+					"type": "set11",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0cb5\u0cbf\u0cae\u0cbe \u0cb8\u0c82\u0cb8\u0ccd\u0c95\u0cb0\u0ca3\u0cc6",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Discharge Process",
+			"categoryk": "\u0cb5\u0cbf\u0cb8\u0cb0\u0ccd\u0c9c\u0ca8\u0cc6 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
+			"categorym": "",
+			"settitle": "set12",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "132",
+					"title": "Discharge Process",
+					"question": "Discharge is delayed",
+					"shortname": "Discharge is delayed",
+					"shortkey": "data120",
+					"valuetext": "0",
+					"type": "set12",
+					"questionk": "\u0ca1\u0cbf\u0cb8\u0ccd\u0c9a\u0cbe\u0cb0\u0ccd\u0c9c\u0ccd \u0ca4\u0ca1\u0cb5\u0cbe\u0c97\u0cbf\u0ca6\u0cc6",
+					"titlek": "\u0cb5\u0cbf\u0cb8\u0cb0\u0ccd\u0c9c\u0ca8\u0cc6 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "133",
+					"title": "Discharge Process",
+					"question": "Need to know the status of Discharge",
+					"shortname": "Need to know the status of Discharge",
+					"shortkey": "data121",
+					"valuetext": "0",
+					"type": "set12",
+					"questionk": "\u0ca1\u0cbf\u0cb8\u0ccd\u0c9a\u0cbe\u0cb0\u0ccd\u0c9c\u0ccd \u0cb8\u0ccd\u0ca5\u0cbf\u0ca4\u0cbf \u0ca4\u0cbf\u0cb3\u0cbf\u0caf\u0cac\u0cc7\u0c95\u0cc1",
+					"titlek": "\u0cb5\u0cbf\u0cb8\u0cb0\u0ccd\u0c9c\u0ca8\u0cc6 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "134",
+					"title": "Discharge Process",
+					"question": "Discharge summary was not explained",
+					"shortname": "Discharge summary was not explained",
+					"shortkey": "data122",
+					"valuetext": "0",
+					"type": "set12",
+					"questionk": "\u0ca1\u0cbf\u0cb8\u0ccd\u0c9a\u0cbe\u0cb0\u0ccd\u0c9c\u0ccd \u0cb8\u0cbe\u0cb0\u0cbe\u0c82\u0cb6\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb5\u0cbf\u0cb5\u0cb0\u0cbf\u0cb8\u0cb2\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cb5\u0cbf\u0cb8\u0cb0\u0ccd\u0c9c\u0ca8\u0cc6 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "135",
+					"title": "Discharge Process",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data123",
+					"valuetext": "0",
+					"type": "set12",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0cb5\u0cbf\u0cb8\u0cb0\u0ccd\u0c9c\u0ca8\u0cc6 \u0caa\u0ccd\u0cb0\u0c95\u0ccd\u0cb0\u0cbf\u0caf\u0cc6",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Security Experience",
+			"categoryk": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+			"categorym": "",
+			"settitle": "set13",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "136",
+					"title": "Security Experience",
+					"question": "Security staff attitude was unsatisfactory",
+					"shortname": "Security staff attitude was unsatisfactory",
+					"shortkey": "data130",
+					"valuetext": "0",
+					"type": "set13",
+					"questionk": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0ca8\u0cc6\u0caf\u0cbf\u0c82\u0ca6 \u0ca4\u0cc3\u0caa\u0ccd\u0ca4\u0cbf\u0c95\u0cb0\u0cb5\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "137",
+					"title": "Security Experience",
+					"question": " Security staff were not helpful",
+					"shortname": " Security staff were not helpful",
+					"shortkey": "data131",
+					"valuetext": "0",
+					"type": "set13",
+					"questionk": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf\u0caf \u0cb8\u0cb9\u0cbe\u0caf \u0c95\u0cbe\u0ca3\u0cc6\u0caf\u0cbe\u0c97\u0cbf\u0ca6\u0cc6",
+					"titlek": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "138",
+					"title": "Security Experience",
+					"question": "Security staff was rude",
+					"shortname": "Security staff was rude",
+					"shortkey": "data132",
+					"valuetext": "0",
+					"type": "set13",
+					"questionk": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0cb8\u0cbf\u0cac\u0ccd\u0cac\u0c82\u0ca6\u0cbf \u0c85\u0cb8\u0cad\u0ccd\u0caf\u0cb5\u0cbe\u0c97\u0cbf \u0cb5\u0cb0\u0ccd\u0ca4\u0cbf\u0cb8\u0cbf\u0ca6\u0cb0\u0cc1",
+					"titlek": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "139",
+					"title": "Security Experience",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data133",
+					"valuetext": "0",
+					"type": "set13",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0cad\u0ca6\u0ccd\u0cb0\u0ca4\u0cbe \u0c85\u0ca8\u0cc1\u0cad\u0cb5",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		},
+		{
+			"category": "Other Patient care Services",
+			"categoryk": "\u0c87\u0ca4\u0cb0 \u0cb0\u0ccb\u0c97\u0cbf\u0c97\u0cb3 \u0c86\u0cb0\u0cc8\u0c95\u0cc6 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+			"categorym": "",
+			"settitle": "set14",
+			"errortitle": false,
+			"question": [
+				{
+					"id": "140",
+					"title": "Other Patient care Services",
+					"question": "Routine rounds not conducted",
+					"shortname": "Routine rounds not conducted",
+					"shortkey": "data140",
+					"valuetext": "0",
+					"type": "set14",
+					"questionk": " \u0ca6\u0cbf\u0ca8\u0c9a\u0cb0\u0cbf \u0cb8\u0cc1\u0ca4\u0ccd\u0ca4\u0cc1\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0ca8\u0ca1\u0cc6\u0cb8\u0cb2\u0cbe\u0c97\u0cbf\u0cb2\u0ccd\u0cb2",
+					"titlek": "\u0c87\u0ca4\u0cb0 \u0cb0\u0ccb\u0c97\u0cbf\u0c97\u0cb3 \u0c86\u0cb0\u0cc8\u0c95\u0cc6 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "141",
+					"title": "Other Patient care Services",
+					"question": "Shifting is delayed",
+					"shortname": "Shifting is delayed",
+					"shortkey": "data141",
+					"valuetext": "0",
+					"type": "set14",
+					"questionk": "\u0cb8\u0ccd\u0ca5\u0cb3\u0cbe\u0c82\u0ca4\u0cb0 \u0cb5\u0cbf\u0cb3\u0c82\u0cac\u0cb5\u0cbe\u0c97\u0cbf\u0ca6\u0cc6",
+					"titlek": "\u0c87\u0ca4\u0cb0 \u0cb0\u0ccb\u0c97\u0cbf\u0c97\u0cb3 \u0c86\u0cb0\u0cc8\u0c95\u0cc6 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				},
+				{
+					"id": "142",
+					"title": "Other Patient care Services",
+					"question": "Other",
+					"shortname": "Other",
+					"shortkey": "data142",
+					"valuetext": "0",
+					"type": "set14",
+					"questionk": "\u0c87\u0ca4\u0cb0\u0cc6",
+					"titlek": "\u0c87\u0ca4\u0cb0 \u0cb0\u0ccb\u0c97\u0cbf\u0c97\u0cb3 \u0c86\u0cb0\u0cc8\u0c95\u0cc6 \u0cb8\u0cc7\u0cb5\u0cc6\u0c97\u0cb3\u0cc1",
+					"questionm": "",
+					"titlem": ""
+				}
+			]
+		}
+	],
+	"ward": [
+		{
+			"title": "238 WARD",
+			"guid": "1561138744",
+			"bedno": [
+				"B1",
+				"B2",
+				"B3"
+			]
+		},
+		{
+			"title": "268 WARD",
+			"guid": "1563260826",
+			"bedno": [
+				"B1",
+				"B2",
+				"B3"
+			]
+		},
+		{
+			"title": "300 WARD",
+			"guid": "1563260857",
+			"bedno": [
+				"B1",
+				"B2",
+				"B3"
+			]
+		},
+		{
+			"title": "363 WARD",
+			"guid": "1563260841",
+			"bedno": [
+				"B1",
+				"B2",
+				"B3"
+			]
+		},
+		{
+			"title": "ALL",
+			"guid": "821C559B-9127-376C-4C44-BC2365CA09BX",
+			"bedno": [
+				"MICU"
+			]
+		},
+		{
+			"title": "CASUALTY",
+			"guid": "1563260904",
+			"bedno": [
+				"B1",
+				"B2",
+				"B4"
+			]
+		},
+		{
+			"title": "ICU FLOOR",
+			"guid": "1563260875",
+			"bedno": [
+				"B1",
+				"B2",
+				"B3"
+			]
+		},
+		{
+			"title": "LABOUR ROOM",
+			"guid": "1563260888",
+			"bedno": [
+				"B1",
+				"B2",
+				"B3"
+			]
+		},
+		{
+			"title": "OP DEPARTMENT",
+			"guid": "1543662767",
+			"bedno": [
+				"B1",
+				"B2",
+				"B3"
+			]
+		}
+	]
 }

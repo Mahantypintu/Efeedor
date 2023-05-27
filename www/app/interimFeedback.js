@@ -164,7 +164,7 @@ app.controller('interimFeedback', function($rootScope, $scope, $http, $location)
             alert('Please select Ward');
 			return false;
         }
-		if ($scope.feedback.bednumber == '' ||  $scope.feedback.bednumber == undefined) {
+		if ($scope.feedback.bedno == '' ||  $scope.feedback.bedno == undefined) {
             alert('Please enter valid Bed Number');
 			return false;
         }
@@ -266,6 +266,8 @@ app.controller('interimFeedback', function($rootScope, $scope, $http, $location)
 		});
 		
 		if(ischeck == false){
+			alert('Please select any one option to submit');
+			return false;
 			angular.forEach($scope.feedback.parameter.question, function (value, k) { 
 			    console.log(value);
 				if(value.question == 'Others'){

@@ -45,6 +45,35 @@ app.controller('PatientFeedbackCtrl', function($rootScope, $scope, $http, $locat
         $(window).scrollTop(0);
     }, 0);
     
+
+
+    $scope.bed_no = [];
+	$scope.setupapplication = function(){
+		$http.get('dist/interim/interimset.json').then(function(responsedata) {
+            	
+				$scope.wardlist = responsedata.data;
+				$scope.questioset = responsedata.data.question_set;
+				
+			},
+            function myError(response) {
+				$rootScope.loader = false;
+               
+            }
+        );
+		
+	}
+	$scope.change_ward = function(){
+		console.log($scope.feedback.ward);
+		console.log($scope.wardlist);
+		var foundWard = $scope.wardlist.ward.find(function(ward) {
+			return ward.title === $scope.feedback.ward;
+		  });
+		$scope.bed_no = foundWard.bedno;
+	
+	}
+
+
+
     var promptScore = 0;
     var serviceEffScore = 0;
     var promptServScore = 0;
@@ -17500,6 +17529,10 @@ app.controller('PatientFeedbackCtrl', function($rootScope, $scope, $http, $locat
 		//alert($scope.feedback.ward);
 		if ($scope.feedback.ward == '' ||  $scope.feedback.ward == undefined) {
             alert('Please select Ward');
+			return false;
+        }
+        if ($scope.feedback.bedno == '' ||  $scope.feedback.bedno == undefined) {
+            alert('Please enter valid Bed Number');
 			return false;
         }
 		if(isNaN($scope.feedback.contactnumber) || $scope.feedback.contactnumber == null){
