@@ -1,29 +1,29 @@
 app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $location) {
-	$scope.wardlistdata = function() {
-        $rootScope.headerPage = 'Select Ward';
-        /*var internet = $rootScope.internetcheck();
-        if (internet == false) {
-            return false;
-        }*/
-        $rootScope.loader = true;
+	// $scope.wardlistdata = function() {
+    //     $rootScope.headerPage = 'Select Ward';
+    //     /*var internet = $rootScope.internetcheck();
+    //     if (internet == false) {
+    //         return false;
+    //     }*/
+    //     $rootScope.loader = true;
 
-        $http.get($rootScope.baseurl_main + '/department.php', {timeout:20000}).then(function(responsedata) {
-                $rootScope.loader = false;
-                $scope.wardlist = responsedata.data;
-                localStorage.setItem('wardOP',JSON.stringify($scope.wardlist));
-            },
-            function myError(response) {
-				$rootScope.loader = false;
-				if(localStorage.getItem('wardOP')){
-					$scope.wardlist =  JSON.parse(localStorage.getItem('wardOP'));
-				}else{
-					alert('Internal server error');
-				}
-            }
-        );
-    }
-	$scope.wardlist = {};
-	$scope.wardlistdata();
+    //     $http.get($rootScope.baseurl_main + '/department.php', {timeout:20000}).then(function(responsedata) {
+    //             $rootScope.loader = false;
+    //             $scope.wardlist = responsedata.data;
+    //             localStorage.setItem('wardOP',JSON.stringify($scope.wardlist));
+    //         },
+    //         function myError(response) {
+	// 			$rootScope.loader = false;
+	// 			if(localStorage.getItem('wardOP')){
+	// 				$scope.wardlist =  JSON.parse(localStorage.getItem('wardOP'));
+	// 			}else{
+	// 				alert('Internal server error');
+	// 			}
+    //         }
+    //     );
+    // }
+	// $scope.wardlist = {};
+	// $scope.wardlistdata();
     window.setTimeout(function() {
         $(window).scrollTop(0);
     }, 0);
@@ -1287,15 +1287,11 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 	}
 	
 	$scope.questionset = function(){
-		
-			 $http.get('dist/op/questionset.json').then(function(responsedata) {
-                
-                $scope.questioset = responsedata.data;
-				console.log($scope.questioset);
-                
-            });
-		
-	}
+        var question_set_OP = JSON.parse(localStorage.getItem("wardOP"));
+
+        $scope.wardlist = question_set_OP;
+        $rootScope.questioset = question_set_OP.question_set;
+  	}
 	$scope.questionset();
 	
 	$scope.setthevaluefeedback = function(v,value){

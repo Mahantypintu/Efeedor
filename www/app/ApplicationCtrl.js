@@ -249,38 +249,38 @@ app.controller('ApplicationCtrl', function($rootScope, $scope, $http, $location,
                 $rootScope.patientfeedbackPopup = true;
         }
 
-	$scope.setupapplication = function(){
-		$rootScope.loader = true;
-		$http.get($rootScope.baseurl_main + '/ward.php', {timeout:20000}).then(function(responsedata) {
-                //$rootScope.loader = false;
-                //$scope.wardlist = responsedata.data;
-				localStorage.setItem("wardIP", JSON.stringify(responsedata.data));
-				$rootScope.loader = false;
-				//$scope.getcordinatorlist();
-            },
-            function myError(response) {
-				$rootScope.loader = false;
-                //alert('Internal server error');
-            }
-        );
+	// $scope.setupapplication = function(){
+	// 	$rootScope.loader = true;
+	// 	$http.get($rootScope.baseurl_main + '/ward.php', {timeout:20000}).then(function(responsedata) {
+    //             //$rootScope.loader = false;
+    //             //$scope.wardlist = responsedata.data;
+	// 			localStorage.setItem("wardIP", JSON.stringify(responsedata.data));
+	// 			$rootScope.loader = false;
+	// 			//$scope.getcordinatorlist();
+    //         },
+    //         function myError(response) {
+	// 			$rootScope.loader = false;
+    //             //alert('Internal server error');
+    //         }
+    //     );
 		
-	}
-	$scope.setupapplicationOP = function(){
-		$rootScope.loader = true;
-		$http.get($rootScope.baseurl_main + '/department.php', {timeout:20000}).then(function(responsedata) {
-                //$rootScope.loader = false;
-                //$scope.wardlist = responsedata.data;
-				localStorage.setItem("wardOP", JSON.stringify(responsedata.data));
-				$rootScope.loader = false;
-				//$scope.getcordinatorlist();
-            },
-            function myError(response) {
-				$rootScope.loader = false;
-                //alert('Internal server error');
-            }
-        );
+	// }
+	// $scope.setupapplicationOP = function(){
+	// 	$rootScope.loader = true;
+	// 	$http.get($rootScope.baseurl_main + '/department.php', {timeout:20000}).then(function(responsedata) {
+    //             //$rootScope.loader = false;
+    //             //$scope.wardlist = responsedata.data;
+	// 			localStorage.setItem("wardOP", JSON.stringify(responsedata.data));
+	// 			$rootScope.loader = false;
+	// 			//$scope.getcordinatorlist();
+    //         },
+    //         function myError(response) {
+	// 			$rootScope.loader = false;
+    //             //alert('Internal server error');
+    //         }
+    //     );
 		
-	}
+	// }
 	$scope.getcordinatorlist = function(){
 		$rootScope.loader = true;
 		$http.get($rootScope.baseurl_main + '/cordinators.php', {timeout:20000}).then(function(responsed) {

@@ -369,9 +369,9 @@ app.config(['$routeProvider', function($routeProvider) {
                 //$scope.wardlist = responsedata.data;
 				localStorage.setItem("wardIP", JSON.stringify(responsedata.data));
 				localStorage.setItem("setting_data", JSON.stringify(responsedata.data.setting_data));
-				$rootScope.loader = false;
 				$rootScope.setting_data = JSON.parse(localStorage.getItem("setting_data"));
 				$rootScope.setupapplicationOP();
+
             },
             function myError(response) {
 				$rootScope.loader = false;
@@ -416,7 +416,7 @@ app.config(['$routeProvider', function($routeProvider) {
         );
 		
 	}
-    
+
 	$rootScope.getcordinatorlist = function(){
 		//$rootScope.loader = true;
 		$http.get($rootScope.baseurl_main + '/cordinators.php', {timeout:20000}).then(function(responsed) {

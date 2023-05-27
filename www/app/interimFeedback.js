@@ -117,17 +117,11 @@ app.controller('interimFeedback', function($rootScope, $scope, $http, $location)
 	// }
 	$scope.bed_no = [];
 	$scope.setupapplication = function(){
-		$http.get('dist/interim/interimset.json').then(function(responsedata) {
-            	
-				$scope.wardlist = responsedata.data;
-				$scope.questioset = responsedata.data.question_set;
-				
-			},
-            function myError(response) {
-				$rootScope.loader = false;
-               
-            }
-        );
+		var question_set_INT = JSON.parse(localStorage.getItem("wardINT"));
+
+		$scope.wardlist = question_set_INT;
+		$rootScope.questioset = question_set_INT.question_set;
+		
 		
 	}
 	$scope.change_ward = function(){
