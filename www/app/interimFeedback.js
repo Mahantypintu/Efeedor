@@ -96,13 +96,27 @@ app.controller('interimFeedback', function($rootScope, $scope, $http, $location)
         });  
 		
 	}
+	// $scope.setupapplication = function(){
+	// 	//$rootScope.loader = true;
+	// 	var url = window.location.href;
+	// 	//console.log(url);
+	// 	var id = url.substring(url.lastIndexOf('=') + 1);
+	// 	//alert(id);
+	// 	$http.get($rootScope.baseurl_main + '/ward2.php?patientid='+id, {timeout:20000}).then(function(responsedata) {
+            	
+	// 			$scope.wardlist = responsedata.data;
+	// 			$scope.questioset = responsedata.data.question_set;
+				
+	// 		},
+    //         function myError(response) {
+	// 			$rootScope.loader = false;
+               
+    //         }
+    //     );
+		
+	// }
 	$scope.setupapplication = function(){
-		//$rootScope.loader = true;
-		var url = window.location.href;
-		//console.log(url);
-		var id = url.substring(url.lastIndexOf('=') + 1);
-		//alert(id);
-		$http.get($rootScope.baseurl_main + '/ward2.php?patientid='+id, {timeout:20000}).then(function(responsedata) {
+		$http.get('dist/interim/interimset.json').then(function(responsedata) {
             	
 				$scope.wardlist = responsedata.data;
 				$scope.questioset = responsedata.data.question_set;
