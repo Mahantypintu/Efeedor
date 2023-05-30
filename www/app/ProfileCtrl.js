@@ -3,7 +3,6 @@ app.controller('ProfileCtrl', function($rootScope, $scope, $http, $location, $wi
         $(window).scrollTop(0);
     }, 0);
     $rootScope.headerPage = '';
-
     $scope.loginvar = {};
     $scope.loginvar.userid = '';
     $scope.loginvar.password = '';
@@ -14,7 +13,14 @@ app.controller('ProfileCtrl', function($rootScope, $scope, $http, $location, $wi
 	});
 	
 
-	
+    // $scope.setupapplication = function(){
+	// 	var logo = JSON.parse(localStorage.getItem("setting_data"));
+
+	// 	$scope.logo = logo;
+	// 	$rootScope.logo = logo.logo;
+		
+		
+	// }
 
 
    $scope.login = function() {

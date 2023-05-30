@@ -11,7 +11,7 @@
    "patientid":"Patient UHID",
    "enter_placeholder":"Enter UHID",
    "wardtitle": "Select Floor/ Ward",
-   "bedno": "Bed no",
+   "bedno": "Room/Bed no",
    "mobileno":"Mobile No",
    "emailid" : "Email id",
    "mobile_placeholder":"Enter Your 10 digit mobile number", 

@@ -13,7 +13,7 @@
                   <span ng-show="typel == 'english'">English</span>
                    <span ng-show="typel == 'lang2'">ಕನ್ನಡ</span>
                   <!-- <span ng-show="typel == 'lang3'">தமிழ்</span>-->
-               <span ng-show="typel == 'lang3'">മലയാളം</span>
+                  <span ng-show="typel == 'lang3'">മലയാളം</span>
                   <span class="drop_arrow_lng"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
 
                </button>
@@ -69,7 +69,7 @@
                               <span class="" style="font-size:16px;">{{lang.wardtitle}} <sup
                                     style="color:red">*</sup></span>
                               <span class="has-float-label">
-                                 <select class="form-control" ng-model="feedback.ward" ng-change="change_ward()">
+                                 <select class="form-control" ng-model="feedback.ward" >
                                     <option value="">{{lang.wardtitle}}</option>
                                     <option ng-repeat="x in wardlist.ward"
                                        ng-show="x.title != 'ALL'" value="{{x.title}}">
@@ -80,7 +80,7 @@
                            </div>
                         </div>
 
-                        <div class="col-xs-12 col-sm-12 col-md-12	">
+                        <!-- <div class="col-xs-12 col-sm-12 col-md-12	">
                            <div class="form-group">
                               <span class="" style="font-size:16px;">{{lang.bedno}} <sup
                                     style="color:red">*</sup></span>
@@ -91,6 +91,20 @@
                                        {{x}}</option>
                                  </select>
 
+                              </span>
+                           </div>
+                        </div> -->
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                           <div class="form-group">
+                              <span class="addon" style="    font-size: 16px;">{{lang.bedno}}<sup
+                                    style="color:red">*</sup></span>
+                              <span class="has-float-label">
+                                 <input class="form-control" 
+                                    type="text" id="bednumber" ng-required="true"
+                                    ng-model="feedback.bedno" autocomplete="off" placeholder="{{lang.bedno_placeholder}}"
+                                    style="padding-top:0px;" />
+
+                                 <label for="contactnumber"></label>
                               </span>
                            </div>
                         </div>

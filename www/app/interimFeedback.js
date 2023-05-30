@@ -115,7 +115,7 @@ app.controller('interimFeedback', function($rootScope, $scope, $http, $location)
     //     );
 		
 	// }
-	$scope.bed_no = [];
+	// $scope.bed_no = [];
 	$scope.setupapplication = function(){
 		var question_set_INT = JSON.parse(localStorage.getItem("wardINT"));
 
@@ -124,15 +124,15 @@ app.controller('interimFeedback', function($rootScope, $scope, $http, $location)
 		
 		
 	}
-	$scope.change_ward = function(){
-		console.log($scope.feedback.ward);
-		console.log($scope.wardlist);
-		var foundWard = $scope.wardlist.ward.find(function(ward) {
-			return ward.title === $scope.feedback.ward;
-		  });
-		$scope.bed_no = foundWard.bedno;
+	// $scope.change_ward = function(){
+	// 	console.log($scope.feedback.ward);
+	// 	console.log($scope.wardlist);
+	// 	var foundWard = $scope.wardlist.ward.find(function(ward) {
+	// 		return ward.title === $scope.feedback.ward;
+	// 	  });
+	// 	$scope.bed_no = foundWard.bedno;
 	
-	}
+	// }
 	$scope.setupapplication();
 	$scope.dropdownvalue = '';
 	$scope.feedback.parameter = [];
@@ -150,10 +150,10 @@ app.controller('interimFeedback', function($rootScope, $scope, $http, $location)
 	}
 	$scope.next1 = function() {
         console.log($scope.feedback.name);
-        if ($scope.feedback.name == '' ||  $scope.feedback.name == undefined) {
-            alert('Please enter valid Patient Name');
-			return false;
-        }
+        // if ($scope.feedback.name == '' ||  $scope.feedback.name == undefined) {
+        //     alert('Please enter valid Patient Name');
+		// 	return false;
+        // }
 		if ($scope.feedback.ward == '' ||  $scope.feedback.ward == undefined) {
             alert('Please select Ward');
 			return false;

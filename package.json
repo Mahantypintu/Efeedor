@@ -13,7 +13,6 @@
   "author": "Apache Cordova Team",
   "license": "Apache-2.0",
   "devDependencies": {
-    "cordova-browser": "^6.0.0",
     "cordova-plugin-backbutton": "^0.3.0",
     "cordova-plugin-inappbrowser": "^4.1.0",
     "cordova-plugin-network-information": "^3.0.0",
@@ -28,9 +27,7 @@
       "cordova-plugin-splashscreen": {},
       "cordova-plugin-statusbar": {}
     },
-    "platforms": [
-      "browser"
-    ]
+    "platforms": []
   },
   "dependencies": {
     "cordova": "^11.1.0"

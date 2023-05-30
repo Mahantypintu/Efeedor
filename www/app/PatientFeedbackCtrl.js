@@ -34,7 +34,7 @@ app.controller(
       $(window).scrollTop(0);
     }, 0);
 
-    $scope.bed_no = [];
+    // $scope.bed_no = [];
     $scope.setupapplication = function () {
       var question_set_IP = JSON.parse(localStorage.getItem("wardIP"));
 
@@ -44,14 +44,14 @@ app.controller(
     };
     $scope.setupapplication();
 
-    $scope.change_ward = function () {
-      console.log($scope.feedback.ward);
-      console.log($scope.wardlist);
-      var foundWard = $scope.wardlist.ward.find(function (ward) {
-        return ward.title === $scope.feedback.ward;
-      });
-      $scope.bed_no = foundWard.bedno;
-    };
+    // $scope.change_ward = function () {
+    //   console.log($scope.feedback.ward);
+    //   console.log($scope.wardlist);
+    //   var foundWard = $scope.wardlist.ward.find(function (ward) {
+    //     return ward.title === $scope.feedback.ward;
+    //   });
+    //   $scope.bed_no = foundWard.bedno;
+    // };
 
     var promptScore = 0;
     var serviceEffScore = 0;
