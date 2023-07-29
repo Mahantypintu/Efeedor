@@ -17,7 +17,8 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 			return false;
         }
 		$http.get($rootScope.baseurl_main + '/mobile_inpatient.php?mobile='+$scope.feedback.contactnumber, {timeout:20000}).then(function(responsedata) {
-            	if(responsedata.data.pinfo == 'NO'){
+           
+			if(responsedata.data.pinfo == 'NO'){
 					$scope.step0 = false;
 					$scope.step1 = true;
 					$scope.feedback.name = '';
@@ -38,8 +39,14 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 					console.log($scope.feedback);
 				}
 			},
-            function myError(response) {
+            function myError(response) { 
 				$rootScope.loader = false;
+				//IN CASE INTERNET NOT THERE / SERVER DOWN
+				$scope.step0 = false;
+				$scope.step1 = true;
+				$scope.feedback.name = '';
+				$scope.feedback.section = 'INTERIM';
+				$scope.backtonumber = false;
                
             }
         );
