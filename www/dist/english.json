@@ -2,8 +2,8 @@
 
 
    "reg_mobile":"Registered Mobile Number",
-   "reg_mobile_message":"Please provide your 10 digit registered Mobile number to proceed",
-   "reg_mobile_message_placeholder":"Enter your Mobile Number",
+   "reg_mobile_message":"Please provide patient's 10 digit registered Mobile number to proceed",
+   "reg_mobile_message_placeholder":"Patient Mobile Number",
 
    "patient_info":"PATIENT INFORMATION",
    "patientname":"Patient Name",
@@ -19,9 +19,9 @@
    "bedno_placeholder": "Enter Bed no",
    "mailid_placeholder": "Enter Mail Id",
    
-   "pagetitle":"IP DISCHARGE FEEDBACK FORM",
-   "gustname":"Dear ",
-   "gustmessage":"Thank you for choosing our hospital for your healthcare needs. We work constantly to improve and meet your expectations. To serve our patients better, kindly spare a few minutes to fill this feedback form. Your opinion is of immense value to us.",
+   "pagetitle":"INPATIENT FEEDBACK FORM",
+   "guestname":"Dear ",
+   "guestmessage":"Thank you for choosing our hospital for your healthcare needs. We work constantly to improve and meet your expectations. To serve our patients better, kindly spare a few minutes to fill this feedback form. Your opinion is of immense value to us.",
    "excellent":"Excellent",
    "verygood":"Good",
    "good":"Average",
@@ -30,6 +30,8 @@
    "badreviewtitle":"Please help us with the reason for your negative rating in:",
    "previous":"Previous",
    "next":"Next",
+   "telluswrong" : "Tell us what went wrong:",
+   "optional" : "Please describe (Optional)",
 
    "recommendationmessage":"On a scale from 0-10, how likely are you to recommend this hospital to your friends or family members?",
    "yourreason":"Your reason for selecting our hospital",
@@ -42,13 +44,13 @@
    "companyreco":"Company Recommendation",
    "other":"Print/ Online Media",
    "stafrecognition":"Staff Recognition:",
-   "recognizeateam":"Please help us recognize a staff member of our hospital who may have performed services beyond your expectations.",
+   "recognizeateam":"Any Doctor/Nurse would you like to specially acknowledge?",
    "staffname":"Staff name",
-   "feedbacksuggestion": "Other feedbacks/ suggestions:",
+   "feedbacksuggestion": "Any other Complaints/ Suggestions:",
 
    "submit":"Submit",
    "thankyou":"Thank you for taking time out to provide the feedback.",
-   "happythankyoumessage":"Kindly rate us on our Google review page by clicking on the below link.",
+   "happythankyoumessage":"Kindly rate us on Google by clicking the link sent to you via SMS",
    "unhappythankyoumessage":"We sincerely apologize for not meeting your expectations. We would like to regain your trust. Our executive will get in touch with you."
    
    

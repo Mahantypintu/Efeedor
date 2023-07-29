@@ -1,26 +1,29 @@
 <div class="jumbotron" ng-controller="ApplicationCtrl">
   <div style="background: transparent;    margin-top:38px; bottom: 28px;    width: 100%;">
-    <img class="profile-user-img img-responsive" style="width: 150px;" src="{{setting_data.logo}}" alt="User profile picture">
-</div>
-  <h3 style="text-align:center; margin-top: 45px;font-weight: 700;" class="display-3">{{lang.thankyou}}</h3>
+    <img class="profile-user-img img-responsive" style="width: 150px;" src="{{setting_data.logo}}"
+      alt="User profile picture">
+  </div>
+  <p style="text-align:center; margin-top: 45px; margin: 26px; font-weight: 400;" class=" lead ">{{lang.thankyou}}</p>
   <div ng-show="positivefeedback == false">
-    <img style="display:table;margin:0 auto; margin-top: 6%;" src="dist/unhappy100x100.png"
-    class="img-responsive img-centre">
-    <p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">
-      <b>{{lang.unhappythankyoumessage}}</b></p>
+    <img style="display:table;margin:0 auto; margin-top: 6%;" src="dist/img/tick.png"
+      class="img-responsive img-centre">
+      <p style="text-align:center; margin-top: 45px;  margin:41px; font-weight: 400;" class="lead">
+        {{lang.unhappythankyoumessage}}</p>
   </div>
   <div ng-show="positivefeedback == true">
     <img style="display:table;margin:0 auto; margin-top: 6%;" src="dist/happy100x100.png"
-    class="img-responsive img-centre">
-    <p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">{{lang.happythankyoumessage}}</p>
+      class="img-responsive img-centre">
+      <p style="text-align:center; margin-top: 45px; margin: 33px; font-weight: 400;" class="lead">
+        {{lang.happythankyoumessage}}</p>
 
   </div>
-  <hr>
-
+  
   <p class="lead">
-    <a style="display:table;margin:0 auto;" class="btn btn-primary btn-sm" ng-click="goward()" role="button">Continue to
-      homepage</a>
+    <a style="display:table;margin:0 auto;" class="btn btn-primary btn-lg" href="#!/profile"
+    role="button">Continue to
+    homepage</a>
   </p>
+  <p>&nbsp;</p>
   <p>&nbsp;</p>
 
   <div style="background: transparent;    margin-top: 61px;    position: fixed;    bottom: 28px;    width: 100%;">

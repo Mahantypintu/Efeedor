@@ -22,6 +22,8 @@
   "badreviewtitle":"Please help us with the reason for your negative rating in:",
   "previous":"Previous",
   "next":"Next",
+  "telluswrong" : "Tell us what went wrong:",
+   "optional" : "Please describe (Optional)",
 
   "recommendationmessage":"On a scale from 0-10, how likely are you to recommend this hospital to your friends or family members?",
   "yourreason":"Your reason for selecting our hospital",
@@ -33,11 +35,11 @@
   "yourdoctor":"Insurance facilities",
   "companyreco":"Company Recommendation",
   "other":"Print/ Online Media",
-  "feedbacksuggestion": "Other feedbacks/ suggestions:",
+  "feedbacksuggestion": "Any other Complaints/ Suggestions:",
 
   "submit":"Submit",
   "thankyou":"Thank you for taking time out to provide the feedback.",
-  "happythankyoumessage":"Kindly rate us on our Google review page by clicking on the below link.",
+  "happythankyoumessage":"Kindly rate us on Google by clicking the link sent to you via SMS",
   "unhappythankyoumessage":"We sincerely apologize for not meeting your expectations. We would like to regain your trust. Our executive will get in touch with you."
   
   

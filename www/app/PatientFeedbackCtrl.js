@@ -1,7 +1,7 @@
 app.controller(
   "PatientFeedbackCtrl",
   function ($rootScope, $scope, $http, $location) {
-    window.setTimeout(function () {}, 0);
+    window.setTimeout(function () { }, 0);
     $scope.wardlist = JSON.parse(localStorage.getItem("wardIP"));
     $scope.typel = "english";
     $rootScope.language = function (type) {
@@ -34,7 +34,7 @@ app.controller(
       $(window).scrollTop(0);
     }, 0);
 
-    // $scope.bed_no = [];
+    $scope.bed_no = [];
     $scope.setupapplication = function () {
       var question_set_IP = JSON.parse(localStorage.getItem("wardIP"));
 
@@ -44,14 +44,16 @@ app.controller(
     };
     $scope.setupapplication();
 
-    // $scope.change_ward = function () {
-    //   console.log($scope.feedback.ward);
-    //   console.log($scope.wardlist);
-    //   var foundWard = $scope.wardlist.ward.find(function (ward) {
-    //     return ward.title === $scope.feedback.ward;
-    //   });
-    //   $scope.bed_no = foundWard.bedno;
-    // };
+    $scope.change_ward = function () {
+      console.log($scope.feedback.ward);
+      console.log($scope.wardlist);
+      var foundWard = $scope.wardlist.ward.find(function (ward) {
+        return ward.title === $scope.feedback.ward;
+      });
+      $scope.bed_no = foundWard.bedno;
+    };
+
+
 
     var promptScore = 0;
     var serviceEffScore = 0;
@@ -160,7 +162,7 @@ app.controller(
     $scope.prompt_neutral_grey = false;
     $scope.prompt_poor_grey = false;
     $scope.prompt_vpoor_grey = false;
-    $scope.feedback.contactnumber = parseFloat($rootScope.mobileno);
+    $scope.feedback.contactnumber = parseFloat($rootScope.contactnumber);
     $scope.feedback.emailid = $rootScope.email;
 
     $scope.consultant_definite_grey = false;
@@ -16941,11 +16943,11 @@ app.controller(
         return false;
       }
       /*if($scope.attendantValue == true){
-			if($scope.feedback.relationshipText == '' || $scope.feedback.relationshipText == undefined){
-				alert("Please provide relation with Attendant")
-				return false
-			}
-		}*/
+      if($scope.feedback.relationshipText == '' || $scope.feedback.relationshipText == undefined){
+        alert("Please provide relation with Attendant")
+        return false
+      }
+    }*/
 
       $rootScope.loader = true;
       $scope.feedback.patientType = "In-Patient";
@@ -16956,10 +16958,10 @@ app.controller(
       $http
         .post(
           $rootScope.baseurl_main +
-            "/savepatientfeedback.php?patient_id=" +
-            $rootScope.patientid +
-            "&administratorId=" +
-            $rootScope.adminId,
+          "/savepatientfeedback.php?patient_id=" +
+          $rootScope.patientid +
+          "&administratorId=" +
+          $rootScope.adminId,
           $scope.feedback
         )
         .then(
@@ -17000,23 +17002,23 @@ app.controller(
                 if ($scope.feedback.relationshipText == undefined) {
                     alert("Please select one value!!")
                 } else {
-					$rootScope.loader = true;
+          $rootScope.loader = true;
                     $scope.feedback.patientType = "In-Patient";
                     $http.post($rootScope.baseurl_main + '/savepatientfeedback.php?patient_id=' + $rootScope.patientid + '&administratorId=' + $rootScope.adminId, $scope.feedback).then(function(responsedata) {
-						if(responsedata.status = "success"){
-							$rootScope.loader = false;
+            if(responsedata.status = "success"){
+              $rootScope.loader = false;
                        
-						
-						if(window.overallSumScore >= 3){
-							$location.path('/googleLink');
-						}
-						else{
-			                $location.path('/thankyou');
-						}
-						}
-						else{
-							alert("Feedback already submitted for this patient!!")
-						}
+          	
+            if(window.overallSumScore >= 3){
+              $location.path('/googleLink');
+            }
+            else{
+                      $location.path('/thankyou');
+            }
+            }
+            else{
+              alert("Feedback already submitted for this patient!!")
+            }
                         
 
                     });
@@ -17024,22 +17026,22 @@ app.controller(
 
                 }
             } else {
-				$rootScope.loader = true;
+        $rootScope.loader = true;
                 $scope.feedback.patientType = "In-Patient";
                 $http.post($rootScope.baseurl_main + '/savepatientfeedback.php?patient_id=' + $rootScope.patientid + '&administratorId=' + $rootScope.adminId, $scope.feedback).then(function(responsedata) {
                    if(responsedata.status = "success"){
-							$rootScope.loader = false;
+              $rootScope.loader = false;
                         // navigator.showToast('Patient Feedback Submitted Successfully');
                         if(window.overallSumScore >= 3){
-							$location.path('/thankyou');
-						}
-						else{
-			                $location.path('/thankyou');
-						}
-						}
-						else{
-							alert("Feedback already submitted for this patient!!")
-						}
+              $location.path('/thankyou');
+            }
+            else{
+                      $location.path('/thankyou');
+            }
+            }
+            else{
+              alert("Feedback already submitted for this patient!!")
+            }
                         
 
                 });
@@ -17052,7 +17054,60 @@ app.controller(
 
     }*/
 
-    $scope.tab1 = true;
+    
+    $scope.tab0 = true;
+	$scope.tab1 = false;
+	$scope.next0 = function(){
+    if (
+      $scope.feedback.contactnumber === undefined ||
+      $scope.feedback.contactnumber === ""
+    ) {
+      alert("Please Enter Valid Mobile Number");
+      return false;
+    }
+
+    if (isNaN($scope.feedback.contactnumber)) {
+      alert("Please Enter Valid Mobile Number");
+      return false;
+    }
+
+    if (
+      $scope.feedback.contactnumber < 1111111111 ||
+      $scope.feedback.contactnumber > 9999999999
+    ) {
+      alert("Please Enter Valid Mobile Number");
+      return false;
+    }
+		$http.get($rootScope.baseurl_main + '/mobile_inpatient.php?mobile='+$scope.feedback.contactnumber, {timeout:20000}).then(function(responsedata) {
+            	if(responsedata.data.pinfo == 'NO'){
+					$scope.tab0 = false;
+					$scope.tab1 = true;
+					$scope.feedback.name = '';
+					$scope.feedback.section = 'IP';
+					$scope.backtonumber = false;
+				}else{
+					$scope.tab0 = false;
+					$scope.tab2 = true;
+					$scope.feedback.name = responsedata.data.pinfo.name;
+					$scope.feedback.admissiondate = responsedata.data.pinfo.admited_date;
+					$scope.feedback.email = responsedata.data.pinfo.email;
+					$scope.feedback.contactnumber = responsedata.data.pinfo.mobile;
+					$scope.feedback.bedno = responsedata.data.pinfo.bed_no;
+					$scope.feedback.ward = responsedata.data.pinfo.ward;
+					$scope.feedback.section = 'IP';
+					$scope.feedback.patientid = responsedata.data.pinfo.patient_id;
+					$scope.backtonumber = true;
+					console.log($scope.feedback);
+				}
+			},
+            function myError(response) {
+				$rootScope.loader = false;
+               
+            }
+        );
+		
+	}
+    $scope.tab1 = false;
     $scope.tab2 = false;
     $scope.tab3 = false;
     $scope.tab4 = false;
@@ -17078,9 +17133,11 @@ app.controller(
     };
     $scope.next1 = function () {
       if ($scope.feedback.name == "" || $scope.feedback.name == undefined) {
-        alert("Please enter valid Patient Name");
+        alert("Please Enter Patient Name");
         return false;
       }
+
+
       $scope.feedback.patientid = $scope.feedback.patientid.toString();
 
       if (
@@ -17089,39 +17146,26 @@ app.controller(
         $scope.feedback.patientid == "NaN"
       ) {
         $scope.feedback.patientid = "";
-        alert("Please enter valid Patient ID");
+        alert("Please Enter Patient ID");
 
         return false;
       }
       //alert($scope.feedback.ward);
       if ($scope.feedback.ward == "" || $scope.feedback.ward == undefined) {
-        alert("Please select Ward");
+        alert("Please Select Ward");
         return false;
       }
       if ($scope.feedback.bedno == "" || $scope.feedback.bedno == undefined) {
-        alert("Please enter valid Bed Number");
+        alert("Please Select Bed Number");
         return false;
       }
-      if (
-        isNaN($scope.feedback.contactnumber) ||
-        $scope.feedback.contactnumber == null
-      ) {
-        $scope.tab1 = false;
-        $scope.tab2 = true;
-        $(window).scrollTop(0);
-        return true;
-      }
-      if (
-        $scope.feedback.contactnumber < 1111111111 ||
-        $scope.feedback.contactnumber > 9999999999
-      ) {
-        alert("Please enter valid Mobile Number");
-        return false;
-      } else {
-        $scope.tab1 = false;
-        $scope.tab2 = true;
-        $(window).scrollTop(0);
-      }
+
+
+      // If all validations pass, proceed to the next page
+      $scope.tab1 = false;
+      $scope.tab2 = true;
+      $(window).scrollTop(0);
+
     };
 
     $scope.next2 = function () {
@@ -17340,6 +17384,7 @@ app.controller(
       }
     };
 
+
     $scope.questionvalueset = function (v, key, q) {
       $rootScope.positivefeedback = true;
       q.valuetext = v;
@@ -17353,19 +17398,23 @@ app.controller(
       });
       angular.forEach($scope.feedback, function (value, k) {
         angular.forEach($scope.questioset, function (questioncat, kcat) {
+
           angular.forEach(questioncat.question, function (questionset, kq) {
+            console.log(questionset.shortkey);
             if (k == questionset.shortkey) {
               if (value == 1 || value == 2) {
                 console.log(questioncat);
                 $scope.questioset[kcat].errortitle = true;
                 $scope.showerrorbox = true;
-                $rootScope.positivefeedback = false;
+                $rootScope.positivefeedback = false
                 //$scope.$apply();
               }
             }
-          });
-        });
+          })
+        })
       });
+
     };
+
   }
 );

@@ -97,7 +97,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
 
 
-    $scope.feedback.contactnumber = parseFloat($rootScope.mobileno);
+    $scope.feedback.contactnumber = parseFloat($rootScope.contactnumber);
     $scope.feedback.emailid = $rootScope.email;
 
 
@@ -946,38 +946,83 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
             });
         });
     }
-    $scope.next1 = function() {
-        //$scope.word = /^[a-z]+[a-z0-9._]+@[a-z]+\.[a-z.]{2,5}$/;
-		//alert($scope.feedback.patientid);
-		
-        if ($scope.feedback.name == '' ||  $scope.feedback.name == undefined) {
-            alert('Please enter valid Patient Name');
-			return false;
+    $scope.next1 = function () {
+        if ($scope.feedback.name == "" || $scope.feedback.name == undefined) {
+          alert("Please Enter Patient Name");
+          return false;
         }
-		if ($scope.feedback.ward == '' ||  $scope.feedback.ward == undefined) {
-            alert('Please select Department');
-			return false;
-        }
-		if(isNaN($scope.feedback.contactnumber) || $scope.feedback.contactnumber == null){
-			console.log($scope.feedback.contactnumber);
-		}else{
-			if ($scope.feedback.contactnumber < 1111111111 || $scope.feedback.contactnumber > 9999999999 ) {
-				alert('Please enter valid Mobile Number');
-				return false;
-			}
-		}
+        if ($scope.feedback.patientid == "" || $scope.feedback.patientid == undefined) {
+            alert("Please Enter Patient ID");
+            return false;
+          }
+  
+  
         $scope.feedback.patientid = $scope.feedback.patientid.toString();
-		if ($scope.feedback.patientid == '' || $scope.feedback.patientid == undefined || $scope.feedback.patientid == "NaN") {
-            $scope.feedback.patientid = '';
-			alert('Please enter valid Patient ID');
-			return false;
-        }else {
-             $scope.tab1 = false;
-            $scope.tab2 = true;
-
+  
+        if (
+          $scope.feedback.patientid == "" ||
+          $scope.feedback.patientid == undefined ||
+          $scope.feedback.patientid == "NaN"
+        ) {
+          $scope.feedback.patientid = "";
+          alert("Please Enter Patient ID");
+  
+          return false;
         }
-
-    }
+        //alert($scope.feedback.ward);
+        if ($scope.feedback.ward == "" || $scope.feedback.ward == undefined) {
+          alert("Please Select Department");
+          return false;
+        }
+   
+        // if (
+        //   isNaN($scope.feedback.contactnumber) ||
+        //   $scope.feedback.contactnumber == null
+        // ) {
+        //   $scope.tab1 = false;
+        //   $scope.tab2 = true;
+        //   $(window).scrollTop(0);
+        //   return true;
+        // }
+        // if (
+        //   $scope.feedback.contactnumber < 1111111111 ||
+        //   $scope.feedback.contactnumber > 9999999999
+        // ) {
+        //   alert("Please enter valid Mobile Number");
+        //   return false;
+        // } else {
+        //   $scope.tab1 = false;
+        //   $scope.tab2 = true;
+        //   $(window).scrollTop(0);
+        // }
+  
+        if (
+          $scope.feedback.contactnumber === undefined ||
+          $scope.feedback.contactnumber === ""
+        ) {
+          alert("Please Enter Valid Mobile Number");
+          return false;
+        }
+      
+        if (isNaN($scope.feedback.contactnumber)) {
+          alert("Please Enter Valid Mobile Number");
+          return false;
+        }
+      
+        if (
+          $scope.feedback.contactnumber < 1111111111 ||
+          $scope.feedback.contactnumber > 9999999999
+        ) {
+          alert("Please Enter Valid Mobile Number");
+          return false;
+        }
+      
+        // If all validations pass, proceed to the next page
+        $scope.tab1 = false;
+        $scope.tab2 = true;
+        $(window).scrollTop(0);
+      
+      };
 
     $scope.next2 = function() {
 		$(window).scrollTop(0);

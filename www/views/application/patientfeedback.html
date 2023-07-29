@@ -1,3 +1,4 @@
+<!-- ip -->
 <div class="container" ng-controller="PatientFeedbackCtrl" autoscroll="true">
    <div class="row">
       <div class="col-md-12">
@@ -11,25 +12,86 @@
                   aria-expanded="false">
                   <i class="fa fa-language" aria-hidden="true"></i>
                   <span ng-show="typel == 'english'">English</span>
-                   <span ng-show="typel == 'lang2'">ಕನ್ನಡ</span>
-                  <!-- <span ng-show="typel == 'lang3'">தமிழ்</span>-->
-                  <span ng-show="typel == 'lang3'">മലയാളം</span>
+                  <!-- <span ng-show="typel == 'lang2'">ಕನ್ನಡ</span> -->
+                  <span ng-show="typel == 'lang3'">தமிழ்</span>
+                  <!-- <span ng-show="typel == 'lang3'">മലയാളം</span> -->
                   <span class="drop_arrow_lng"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
 
                </button>
                <div class="dropdown-menu">
 
                   <a ng-click="language('english')" class="solid">English</a>
-                  <a ng-click="language('lang2')" class="solid">ಕನ್ನಡ</a> 
-                  <!-- <a ng-click="language('lang3')" class="solid">தமிழ்</a> -->
-                   <a ng-click="language('lang3')" class="solid">മലയാളം</a> 
+                  <!-- <a ng-click="language('lang2')" class="solid">ಕನ್ನಡ</a> -->
+                  <a ng-click="language('lang3')" class="solid">தமிழ்</a>
+                  <!-- <a ng-click="language('lang3')" class="solid">മലയാളം</a>  -->
                </div>
             </div>
          </div>
 
          <div class="well-block">
-
             <div class="box-body box-profile">
+               <!-- Registered Mobile Number page start-->
+
+               <div class="tab" ng-show="tab0">
+                  
+                  <div style="background: transparent;    margin-top:38px; bottom: 28px;    width: 100%;">
+                     <img class="profile-user-img img-responsive" style="width: 150px;" src="{{setting_data.logo}}"
+                        alt="User profile picture">
+                  </div><br>
+
+                  <!-- Registered Mobile Number -->
+
+                  <h3 class="sectiondivision"
+                     style="background-color: #bcc3bd;    color: #000;    padding: 6px; text-align: center;    border-radius: 11px; font-size:20px;">
+                     {{lang.reg_mobile}}</h3>
+                  <br>
+
+
+
+                  <!-- Please provide your 10 digit registered Mobile number to proceed -->
+
+                  <div class="form-card">
+
+                     <div class="row">
+
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+
+                           <div class="form-group">
+
+                              <span class="addon" style="font-size: 18px;"> {{lang.reg_mobile_message}} <sup
+                                    style="color:red;font-size:17px;">*</sup></span>
+
+                              <span class="has-float-label">
+
+                                 <br><br>
+
+                                 <input class="form-control" placeholder="{{lang.reg_mobile_message_placeholder}}"
+                                    name="contactnumber" type="tel" maxlength="10" id="contactnumber"
+                                    ng-model="feedback.contactnumber" autocomplete="on" pattern="[0-9]{10}"
+                                    style=" padding-top:0px;" step="1" />
+
+                                 <label for="emailid"></label>
+
+                              </span>
+
+                           </div>
+
+                        </div>
+
+                        <p>&nbsp;</p>
+
+                     </div>
+
+                  </div>
+
+                  <!-- next button  -->
+                  <button type="button" style="padding: 12px 22px;font-size:18px;margin-top: 3%;"
+                     class="btn btn-primary pull-right" id="nextBtn1" ng-click="next0()">{{lang.next}}</button>
+
+               </div>
+
+               <!-- Registered Mobile Number page end-->
+
                <div class="tab" ng-show="tab1">
                   <h3 class="sectiondivision"
                      style="background-color: #bcc3bd;    color: #000;    padding: 6px; text-align: center;    border-radius: 11px; font-size:20px;">
@@ -44,9 +106,9 @@
                                     style="color:red">*</sup></span>
                               <span class="has-float-label">
                                  <input class="form-control" placeholder="{{lang.patient_name_placeholder}}" name="name"
-                                    maxlength="20" type="text" id="emailid" ng-model="feedback.name"
-                                    onblur="this.value = this.value.toUpperCase();" autocomplete="off"
-                                    style=" padding-top:0px;" />
+                                    oninput="restrictToAlphabets(event)" maxlength="20" type="text" id="emailid"
+                                    ng-model="feedback.name" onblur="this.value = this.value.toUpperCase();"
+                                    autocomplete="off" style=" padding-top:0px;" />
 
                                  <label for="emailid"></label>
                               </span>
@@ -57,9 +119,10 @@
                               <span class="addon" style="    font-size: 16px;">{{lang.patientid}}<sup
                                     style="color:red">*</sup></span>
                               <span class="has-float-label">
-                                 <input class="form-control" placeholder="{{lang.enter_placeholder}}" maxlength="20"
-                                    type="text" id="contactnumber" ng-required="true" ng-model="feedback.patientid"
-                                    autocomplete="off" placeholder="Numerical digits only" style="padding-top:0px;" />
+                                 <input class="form-control" placeholder="{{lang.enter_placeholder}}" maxlength="6"
+                                    oninput="restrictToNumerals(event)" type="text" id="contactnumber"
+                                    ng-required="true" ng-model="feedback.patientid" autocomplete="off"
+                                    placeholder="Numerical digits only" style="padding-top:0px;" />
                                  <label for="contactnumber"></label>
                               </span>
                            </div>
@@ -69,10 +132,10 @@
                               <span class="" style="font-size:16px;">{{lang.wardtitle}} <sup
                                     style="color:red">*</sup></span>
                               <span class="has-float-label">
-                                 <select class="form-control" ng-model="feedback.ward" >
+                                 <select class="form-control" ng-model="feedback.ward" ng-change="change_ward()">
                                     <option value="">{{lang.wardtitle}}</option>
-                                    <option ng-repeat="x in wardlist.ward"
-                                       ng-show="x.title != 'ALL'" value="{{x.title}}">
+                                    <option ng-repeat="x in wardlist.ward" ng-show="x.title != 'ALL'"
+                                       value="{{x.title}}">
                                        {{x.title}}</option>
                                  </select>
 
@@ -80,12 +143,12 @@
                            </div>
                         </div>
 
-                        <!-- <div class="col-xs-12 col-sm-12 col-md-12	">
+                        <div class="col-xs-12 col-sm-12 col-md-12	">
                            <div class="form-group">
                               <span class="" style="font-size:16px;">{{lang.bedno}} <sup
                                     style="color:red">*</sup></span>
                               <span class="has-float-label">
-                                 <select class="form-control" ng-model="feedback.bedno" >
+                                 <select class="form-control" ng-model="feedback.bedno">
                                     <option value="">{{lang.bedno}}</option>
                                     <option ng-repeat="x in bed_no" value="{{x}}">
                                        {{x}}</option>
@@ -93,39 +156,41 @@
 
                               </span>
                            </div>
-                        </div> -->
-                        <div class="col-xs-12 col-sm-12 col-md-12">
+                        </div>
+                        <!-- <div class="col-xs-12 col-sm-12 col-md-12">
                            <div class="form-group">
                               <span class="addon" style="    font-size: 16px;">{{lang.bedno}}<sup
                                     style="color:red">*</sup></span>
                               <span class="has-float-label">
                                  <input class="form-control" 
                                     type="text" id="bednumber" ng-required="true"
-                                    ng-model="feedback.bedno" autocomplete="off" placeholder="{{lang.bedno_placeholder}}"
+                                    ng-model="feedback.bednumber" autocomplete="off" placeholder="{{lang.bedno_placeholder}}"
                                     style="padding-top:0px;" />
 
                                  <label for="contactnumber"></label>
                               </span>
                            </div>
-                        </div>
-                        <div class="col-xs-12 col-sm-12 col-md-12">
+                        </div> -->
+                        <div class="col-xs-12 col-sm-12 col-md-12" style="display: none;">
                            <div class="form-group">
                               <span class="addon" style="    font-size: 16px;">{{lang.mobileno}}</span>
                               <span class="has-float-label">
-                                 <input class="form-control" placeholder="{{lang.reg_mobile_message_placeholder}}"
-                                    name="contactnumber" type="tel" maxlength="10" id="emailid"
-                                    ng-model="feedback.contactnumber" autocomplete="off" pattern="/d*"
+                                 <input class="form-control" placeholder="{{lang.mobile_placeholder}}"
+                                    name="contactnumber" step="1" id="contactnumber" type="tel" maxlength="10"
+                                    oninput="restrictToNumerals(event)" id="contactnumber"
+                                    ng-model="feedback.contactnumber" autocomplete="off" pattern="[0-9]{10}"
                                     style=" padding-top:0px;">
                                  <label for="contactnumber"></label>
                               </span>
                            </div>
                         </div>
-                        <div class="col-xs-12 col-sm-12 col-md-12">
+                        <!-- <div class="col-xs-12 col-sm-12 col-md-12">
                            <div class="form-group">
                               <span class="addon" style="    font-size: 16px;">{{lang.emailid}}</span>
                               <span class="has-float-label">
                                  <input class="form-control" type="text" id="emailid" ng-model="feedback.email"
-                                    autocomplete="off" placeholder="{{lang.mailid_placeholder}}" style="padding-top:0px;" />
+                                    autocomplete="off" placeholder="{{lang.mailid_placeholder}}"
+                                    style="padding-top:0px;" />
                                  <label for="emailid"></label>
                               </span>
                            </div>
@@ -136,11 +201,11 @@
                               <span class="addon" style="    font-size: 16px;">{{lang.admissiondate}}</span>
                               <span class="has-float-label">
                                  <input class="form-control" type="date" id="admissiondate"
-                                    ng-model="feedback.admissiondate"  style="padding-top:0px;" autocomplete="off" />
+                                    ng-model="feedback.admissiondate" style="padding-top:0px;" autocomplete="off" />
                                  <label for="admissiondate"></label>
                               </span>
                            </div>
-                        </div>
+                        </div> -->
 
                      </div>
                   </form>
@@ -151,116 +216,218 @@
                      </div>
                   </div>
                </div>
+               <!-- form over  -->
                <div class="tab" ng-show="tab2">
                   <h3 class="sectiondivision" style="background-color: #bcc3bd;    color: #000;    padding: 6px;
-    text-align: center;    border-radius: 11px;  font-size:20px;">{{lang.pagetitle}}</h3>
-                  <p style="margin:0px;font-size: 18px;"><b>{{lang.gustname}} {{feedback.name}},</b></p>
-                  <p style="margin:0px;font-size: 18px;">{{lang.gustmessage}} </p>
-                  <p style="margin-top:20px;font-size: 18px;">{{lang.feedbacktopmessage}}</p>
+                              text-align: center;    border-radius: 11px;  font-size:20px; ">{{lang.pagetitle}}</h3>
+                  <p style="margin:0px;font-size: 18px;"><b>{{lang.guestname}} {{feedback.name}},</b></p>
+                  <p style="margin:0px;font-size: 17px;">{{lang.guestmessage}}</p>
+                  <p style="margin-top:20px;font-size: 17px;">{{lang.guestmessagesec}}</p>
+
                   <div ng-repeat="x in questioset">
+
                      <div class="setsection">
 
-                        <!-- "Admission Experience" in three language start -->
+
+
+                        <!--"Admission Experience" in three language start -->
+
                         <h3 class="sectiondivision" ng-show="typel != 'lang2' && typel != 'lang3'"
-                           style="text-align: center;     margin-top: 10px;font-weight:bold;">{{x.category}}</h3>
+                           style="text-align: center;   margin-bottom: 0px; padding-top: 0px;  margin-top: 10px;font-weight:bold;">
+                           {{x.category}}</h3>
+
                         <h3 class="sectiondivision" ng-show="typel == 'lang2'"
-                           style="text-align: center;     margin-top: 10px;font-weight:bold;">{{x.categoryk}}</h3>
+                           style="text-align: center; margin-bottom: 0px; padding-top: 0px;    margin-top: 10px;font-weight:bold;">
+                           {{x.categoryk}}</h3>
+
                         <h3 class="sectiondivision" ng-show="typel == 'lang3'"
-                           style="text-align: center;     margin-top: 10px;font-weight:bold;">{{x.categorym}}</h3>
-                        <!-- "Admission Experience" in three language end -->
+                           style="text-align: center;  margin-bottom: 0px; padding-top: 0px;   margin-top: 10px;font-weight:bold;">
+                           {{x.categorym}}</h3>
+
+                        <!--"Admission Experience" in three language end -->
+
+
+
+
 
                         <div class="questionset" ng-repeat="q in x.question">
+
+
+
+                           <!--this div contain one question but in three languages---- start-->
+
                            <div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
+
                               <p style="font-size:18px;margin-top:12px;" ng-show="typel != 'lang2' && typel != 'lang3'">
-                                 {{q.question}}</p>
+
+                                 {{q.question}}
+                              </p>
+
                               <p style="font-size:18px;margin-top:12px;" ng-show="typel == 'lang2'">{{q.questionk}}</p>
+
                               <p style="font-size:18px;margin-top:12px;" ng-show="typel == 'lang3'">{{q.questionm}}</p>
+
                            </div>
+
+                           <!--this div contain one question but in three languages---- end-->
+
+
+
+
+
+                           <!--emoji section start -->
+
                            <div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
+
                               <ul class="modulelist">
+
                                  <li ng-click="questionvalueset(1,q.shortkey,q)"
                                     ng-show="q.valuetext == 0  || q.valuetext != 1" class="text-center"
                                     style="width:20%;font-size: 14px;">
+
                                     <img src="dist/img/unhappy_plus_grey.png" class="img-responsive img-centre">
+
                                     <p style=" margin-top: 5px;">{{lang.poor}}</p>
+
                                  </li>
+
                                  <li ng-click="questionvalueset(0,q.shortkey,q)" ng-show="q.valuetext == 1"
                                     ng-show="prompt_vpoor_grey == true" class="text-center"
                                     style="width:20%;font-size: 14px;">
+
                                     <img src="dist/img/Rating1.png" class="img-responsive img-centre">
+
                                     <p style=" margin-top: 5px;">{{lang.poor}}</p>
+
                                  </li>
+
+
+
                                  <li ng-click="questionvalueset(2,q.shortkey,q)"
                                     ng-show="q.valuetext == 0  || q.valuetext != 2" class="text-center"
                                     style="width:20%;font-size: 14px;">
+
                                     <img src="dist/img/unhappy_grey.png" class="img-responsive img-centre">
+
                                     <p style="margin-top:4px;">{{lang.average}}
+
                                     </p>
+
                                  </li>
+
                                  <li ng-click="questionvalueset(0,q.shortkey,q)" ng-show="q.valuetext == 2"
                                     class="text-center" style="width:20%;font-size: 14px;">
+
                                     <img src="dist/img/Rating2.png" class="img-responsive img-centre">
+
                                     <p style="margin-top:4px;">{{lang.average}}
+
                                     </p>
+
                                  </li>
+
+
+
                                  <li ng-click="questionvalueset(3,q.shortkey,q)"
                                     ng-show="q.valuetext == 0  || q.valuetext != 3" class="text-center"
                                     style="width:20%;font-size: 14px;">
+
                                     <img src="dist/img/medium_happy_grey.png" class="img-responsive img-centre">
+
                                     <p style="margin-top:4px;">{{lang.good}}</p>
+
                                  </li>
+
                                  <li ng-click="questionvalueset(0,q.shortkey,q)" ng-show="q.valuetext == 3"
                                     ng-show="prompt_neutral_grey == true" class="text-center"
                                     style="width:20%;font-size: 14px;">
+
                                     <img src="dist/img/Rating3.png" class="img-responsive img-centre">
+
                                     <p style="margin-top:4px;">{{lang.good}}</p>
+
                                  </li>
+
+
+
+
 
                                  <li ng-click="questionvalueset(4,q.shortkey,q)"
                                     ng-show="q.valuetext == 0 || q.valuetext != 4" class="text-center"
                                     style="width:20%;font-size: 14px;">
+
                                     <img src="dist/img/happy_grey.png" class="img-responsive img-centre">
+
                                     <p style="margin-top:4px;">{{lang.verygood}}</p>
+
                                  </li>
+
                                  <li ng-click="questionvalueset(0,q.shortkey,q)" ng-show="q.valuetext == 4"
                                     ng-show="prompt_excellent_grey == true" class="text-center"
                                     style="width:20%;font-size: 14px;">
+
                                     <img src="dist/img/Rating4.png" class="img-responsive img-centre">
+
                                     <p style="margin-top:4px;">{{lang.verygood}}</p>
+
                                  </li>
+
+
+
                                  <li ng-click="questionvalueset(5,q.shortkey,q)"
                                     ng-show="q.valuetext == 0 || q.valuetext != 5" class="text-center"
                                     style="width:20%;font-size: 14px;">
+
                                     <img src="dist/img/happy_plus_grey.png" class="img-responsive img-centre">
+
                                     <p style="margin-top:4px;">{{lang.excellent}}</p>
+
                                  </li>
+
                                  <li ng-click="questionvalueset(0,q.shortkey,q)" ng-show="q.valuetext == 5"
                                     ng-show="prompt_definite_grey == true" class="text-center"
                                     style="width:20%;font-size: 14px;">
+
                                     <img src="dist/img/Rating5.png" class="img-responsive img-centre">
+
                                     <p style="margin-top:4px;">{{lang.excellent}}</p>
+
                                  </li>
+
                               </ul>
+
+                           </div>
+
+                           <!--emoji section ends -->
+
+
+                           <div class="col-xs-12 col-sm-12 col-md-12  text-left">
+                              <br>
+                              <span class="has-float-label" ng-show="x.errortitle == true" style="text-align: left">
+                                 <p style="font-weight:bold; font-size: 16px;" class="sectionpagere">
+                                    {{lang.telluswrong}}</p>
+                                 <div class="form-check" ng-repeat="z in q.negative">
+                                    <input class="form-check-input" style="width:20px; height:20px; margin: 0px 0 0"
+                                       type="checkbox" ng-model="feedback.reason[z.shortkey]">
+                                    <span class="form-check-label" for="flexCheckChecked{{z.id}}"
+                                       style="  margin-left:2px; font-size:16px; vertical-align: super;">
+                                       <span ng-show="typel != 'lang2' && typel != 'lang3'"> {{z.question}} </span>
+                                       <span ng-show="typel == 'lang2'">{{z.questionk}}</span>
+                                       <span ng-show="typel == 'lang3'">{{z.questionm}}</span>
+                                    </span>
+                                 </div>
+                                 <br>
+                                 <p style="font-weight:bold;  font-size: 16px;" class="sectionpagere">{{lang.optional}}
+                                 </p>
+                                 <input class="form-control " placeholder="{{lang.optional}}" id="diagnosticComment"
+                                    ng-model="feedback.comment[q.type]"
+                                    ng-change="setthevaluefeedback(x.question,this.value)"
+                                    style="display: table;margin:0 auto;"></br>
+                              </span>
                            </div>
                         </div>
                      </div>
                   </div>
-
-                  <div class="col-xs-12 col-sm-12 col-md-12 errorsection text-left" ng-show="showerrorbox == true">
-                     <p style="font-weight:bold;" class="sectionpagere">{{lang.badreviewtitle}}</p>
-                     <div ng-repeat="y in questioset" style="text-align: left;">
-                        <span class="has-float-label" ng-show="y.errortitle == true">
-                           <span ng-show="typel != 'lang2' && typel != 'lang3'">{{y.category}}</span>
-                           <span ng-show="typel == 'lang2'">{{y.categoryk}}</span>
-                           <span ng-show="typel == 'lang3'">{{y.categorym}}</span>
-                           <input class="form-control " placeholder="Type Here" id="diagnosticComment"
-                              ng-model="feedback.comment[y.settitle]"
-                              ng-change="setthevaluefeedback(x.settitle,this.value)"
-                              style="display: table;margin:0 auto;"></br>
-                        </span>
-                     </div>
-                  </div>
-
 
                   <div>
                      <div>
@@ -272,6 +439,7 @@
                            ng-click="next2()">{{lang.next}}</button>
                      </div>
                   </div>
+
                </div>
             </div>
             <div class="tab" ng-show="tab3">
@@ -327,6 +495,9 @@
                            </ul>
                         </div>
                      </div>
+
+
+
 
                   </div>
                </div>
@@ -440,6 +611,32 @@
 </div>
 
 <style>
+   /* .form-check-input {
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .form-check-label {
+        display: inline-block;
+        vertical-align: middle;
+    } */
+
+   #text-box input {
+      background: none;
+      border-radius: 0px;
+      width: 100%;
+      border-bottom: 1px solid;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      border-color: #6c757d;
+      box-sizing: border-box;
+   }
+
+   .hidden {
+      display: none;
+   }
+
    .navbar-custom-menu {
       display: none;
    }
@@ -462,8 +659,36 @@
       font-weight: bold;
       margin-top: 4px;
    }
+
+   #text-box input {
+      background: none;
+      border-radius: 0px;
+      width: 100%;
+      border-bottom: 1px solid;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      border-color: #6c757d;
+      box-sizing: border-box;
+   }
+
+   ::placeholder {
+      font-size: 15px;
+   }
 </style>
 <script>
+
+   var textBoxContainer = document.getElementById("textBoxContainer");
+
+   function showTextbox() {
+      textBoxContainer.classList.remove("hidden");
+   }
+
+   function hideTextbox() {
+      textBoxContainer.classList.add("hidden");
+   }
+
+
    $(function () {
       var dtToday = new Date();
 
@@ -479,4 +704,22 @@
       //alert(maxDate);
       $('#txtDate').attr('max', maxDate);
    });
+
+   function restrictToAlphabets(event) {
+      const inputElement = event.target;
+      const currentValue = inputElement.value;
+      const filteredValue = currentValue.replace(/[^A-Za-z ]/g, ''); // Remove all characters except A-Z, a-z, and spaces
+      if (currentValue !== filteredValue) {
+         inputElement.value = filteredValue;
+      }
+   }
+
+   function restrictToNumerals(event) {
+      const inputElement = event.target;
+      const currentValue = inputElement.value;
+      const filteredValue = currentValue.replace(/\D/g, ''); // Remove all non-digit characters
+      if (currentValue !== filteredValue) {
+         inputElement.value = filteredValue;
+      }
+   }
 </script>
