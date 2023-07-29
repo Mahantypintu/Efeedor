@@ -17169,7 +17169,80 @@ app.controller(
     };
 
     $scope.next2 = function () {
-      $(window).scrollTop(0);
+      // $(window).scrollTop(0);
+      // $scope.tab2 = false;
+      // $scope.tab3 = true;
+      var resonSet = [];
+      if($scope.feedback.reason){
+        console.log($scope.feedback.reason);
+        angular.forEach($scope.feedback.reason, function(value, key) {
+          if(value === true){
+             resonSet.push(key);
+          }
+        })
+   
+      }
+
+      var commentSet = [];
+      if($scope.feedback.comment){
+        console.log($scope.feedback.comment);
+        angular.forEach($scope.feedback.comment, function(value, key) {
+          if(value.length > 0){
+            commentSet.push(key);
+          }
+        })
+   
+      }
+      // console.log(commentSet);
+
+
+      // console.log(resonSet);
+      // console.log($scope.feedback);
+      // console.log($scope.question_set);
+      // console.log($scope.questioset);
+      var isValid = false;
+
+        angular.forEach($scope.questioset, function(value, key) {
+          var question = value.question;
+          angular.forEach(question, function(qvalue, qkey) {
+            if(qvalue.valuetext > 0){
+              isValid = true;
+            }
+          })
+        })
+        //CHECK FOR ANY Question selected or not
+        if(isValid == false){
+          alert('Please select any question.');
+          return false;
+        }
+        //CHECK for Value where 1 / 2
+        angular.forEach($scope.questioset, function(value, key) {
+          var question = value.question;
+          angular.forEach(question, function(qvalue, qkey) {
+            if(qvalue.valuetext == 1 || qvalue.valuetext == 2){
+              var isvalid_negative = false;
+              angular.forEach(qvalue.negative, function(nvalue, nkey) {
+                console.log(nvalue.shortkey);
+                if(resonSet.indexOf(nvalue.shortkey) != -1){
+                   isvalid_negative = true;
+                   if(nvalue.question == 'Other'){
+                      if(commentSet.indexOf(qvalue.type) == -1){
+                        alert('You have selected Other In '+qvalue.question+'Please write your Comment');
+                        return false;
+                      }
+                  }
+                }
+                
+              })
+              if(isvalid_negative == false){
+                alert('Please select your reson for '+qvalue.question);
+                return false;
+              }
+            }
+          })
+        })
+
+       $(window).scrollTop(0);
       $scope.tab2 = false;
       $scope.tab3 = true;
     };
