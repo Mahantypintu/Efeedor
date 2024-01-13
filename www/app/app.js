@@ -17,7 +17,7 @@ app.config(['$routeProvider', function($routeProvider) {
     $routeProvider
         // Home
         .when("/", {
-            templateUrl: "views/application/login.html",
+            templateUrl: "views/users/login.html",
 			controller: "ProfileCtrl"
         })
         .when("/forgot_password", {
@@ -216,7 +216,7 @@ app.config(['$routeProvider', function($routeProvider) {
     //localStorage.removeItem('ehandor');
     $rootScope.baseurl_main = 'https://development.efeedor.com/api';
 	$rootScope.weblink = 'http://development.efeedor.com/ipfeedback'; 
-    $location.path('/profile');
+    //$location.path('/');
     $rootScope.loginactive = true;
     $rootScope.activesubmenu = false;
     $rootScope.loader = false;
@@ -351,7 +351,7 @@ app.config(['$routeProvider', function($routeProvider) {
 		// 	$location.path('/setuppage');
 		// }
         $rootScope.loginactive = true;
-        $location.path('/profile');
+        //$location.path('/profile');
         if(localStorage.getItem("ehandor")){
             $rootScope.loginactive = true;
             if (localStorage.getItem("setting_data")) {
@@ -362,7 +362,7 @@ app.config(['$routeProvider', function($routeProvider) {
            
 
         }else{
-            $location.path('/profile');
+            $location.path('/login');
         }
     }
 	

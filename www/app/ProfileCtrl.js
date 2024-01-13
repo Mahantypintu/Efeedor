@@ -123,9 +123,9 @@ app.controller('ProfileCtrl', function($rootScope, $scope, $http, $location, $wi
         });
         //$scope.actiavetecode = false;
     }
-	 $scope.goward = function() {
-        $location.path('/profile');
-    }
+	//  $scope.goward = function() {
+    //     $location.path('/profile');
+    // }
 
 
 
