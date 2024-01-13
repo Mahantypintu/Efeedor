@@ -2,28 +2,85 @@
 <div class="container" ng-controller="PatientFeedbackCtrl" autoscroll="true">
    <div class="row">
       <div class="col-md-12">
-         <div class="btn-group" style="    position: fixed;
+         <div class="btn-group" style="    position: fixed; 
       z-index: 9999;
       right: 0px;
       top: 10px;">
             <!--<button type="button" class="btn btn-success">{{typel}}</button>-->
             <div class="btn-group">
-               <button type="button" class="languagedropdown dropdown-toggle dropdown-icon" data-toggle="dropdown"
-                  aria-expanded="false">
+               <button type="button" class="languagedropdown" data-toggle="modal" data-target="#languageModal">
                   <i class="fa fa-language" aria-hidden="true"></i>
-                  <span ng-show="typel == 'english'">English</span>
-                  <!-- <span ng-show="typel == 'lang2'">ಕನ್ನಡ</span> -->
-                  <span ng-show="typel == 'lang3'">தமிழ்</span>
-                  <!-- <span ng-show="typel == 'lang3'">മലയാളം</span> -->
-                  <span class="drop_arrow_lng"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                  <span style="margin: 5px;">{{type2}}</span>
+
 
                </button>
-               <div class="dropdown-menu">
 
-                  <a ng-click="language('english')" class="solid">English</a>
-                  <!-- <a ng-click="language('lang2')" class="solid">ಕನ್ನಡ</a> -->
-                  <a ng-click="language('lang3')" class="solid">தமிழ்</a>
-                  <!-- <a ng-click="language('lang3')" class="solid">മലയാളം</a>  -->
+            </div>
+         </div>
+
+         <div class="modal fade" id="languageModal" tabindex="-1" role="dialog" aria-labelledby="languageModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+               <div class="modal-content">
+                  <div class="modal-header">
+                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                     </button>
+                     <h5 class="modal-title" id="languageModalLabel">Select Language</h5>
+
+
+                     <div class="modal-body">
+                        <!-- Place your language selection options here -->
+                        <div class=" col-lg-12 col-11 col-sm-9 col-md-7 col-lg-6 text-center p-0 mt-2 mb-2"
+                           style="width: 100%;">
+                           <div class=" px-0 pt-2 pb-0">
+                              <div class="">
+                                 <div class="box-body box-profile" style="display: inline-block;">
+
+                                    <div class="card" style=" border: 2px solid #000;">
+                                       <div class="card-body" ng-click="language('english')"
+                                          style="padding: 5px; height:100px; width:200px; " data-dismiss="modal">
+                                          <span style="margin-left: -133px; color: black;">
+                                             English
+                                          </span><br>
+                                          <span style="font-size: 34px; color: black; font-weight: bold;">
+                                             A
+                                          </span>
+                                       </div>
+                                    </div>
+                                    <br>
+
+                                    <div class="card" style=" border: 2px solid #000;">
+                                       <div class="card-body" ng-click="language('lang2')"
+                                          style="padding: 5px; height:100px; width:200px; " data-dismiss="modal">
+                                          <span style="margin-left: -133px; color:black;">
+                                             ಕನ್ನಡ
+                                          </span><br>
+                                          <span style="font-size: 34px; color: black; font-weight: bold;">
+                                             ಕ
+                                          </span>
+                                       </div>
+                                    </div>
+                                    <br>
+
+                                    <div class="card" style=" border: 2px solid #000;">
+                                       <div class="card-body" ng-click="language('lang3')"
+                                          style="padding: 5px; height:100px; width:200px; " data-dismiss="modal">
+                                          <span style="margin-left: -100px; color: black;">
+                                             മലയാളം
+                                          </span><br>
+                                          <span style="font-size: 34px; color: black; font-weight: bold;">
+                                             അ
+                                          </span>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+
                </div>
             </div>
          </div>
@@ -33,7 +90,7 @@
                <!-- Registered Mobile Number page start-->
 
                <div class="tab" ng-show="tab0">
-                  
+
                   <div style="background: transparent;    margin-top:38px; bottom: 28px;    width: 100%;">
                      <img class="profile-user-img img-responsive" style="width: 150px;" src="{{setting_data.logo}}"
                         alt="User profile picture">
@@ -66,9 +123,9 @@
                                  <br><br>
 
                                  <input class="form-control" placeholder="{{lang.reg_mobile_message_placeholder}}"
-                                    name="contactnumber" type="tel" maxlength="10" id="contactnumber"
-                                    ng-model="feedback.contactnumber" autocomplete="on" pattern="[0-9]{10}"
-                                    style=" padding-top:0px;" step="1" />
+                                    oninput="restrictToNumerals(event)" name="contactnumber" type="tel" maxlength="10"
+                                    id="contactnumber" ng-model="feedback.contactnumber" autocomplete="on"
+                                    pattern="[0-9]{10}" style="padding-top: 0px !important;" step="1" />
 
                                  <label for="emailid"></label>
 
@@ -85,7 +142,7 @@
                   </div>
 
                   <!-- next button  -->
-                  <button type="button" style="padding: 12px 22px;font-size:18px;margin-top: 3%;"
+                  <button type="button" style="width: 120px; height: 40px; font-size:18px ; margin-top: 3%;"
                      class="btn btn-primary pull-right" id="nextBtn1" ng-click="next0()">{{lang.next}}</button>
 
                </div>
@@ -119,10 +176,9 @@
                               <span class="addon" style="    font-size: 16px;">{{lang.patientid}}<sup
                                     style="color:red">*</sup></span>
                               <span class="has-float-label">
-                                 <input class="form-control" placeholder="{{lang.enter_placeholder}}" maxlength="6"
-                                    oninput="restrictToNumerals(event)" type="text" id="contactnumber"
-                                    ng-required="true" ng-model="feedback.patientid" autocomplete="off"
-                                    placeholder="Numerical digits only" style="padding-top:0px;" />
+                                 <input class="form-control" placeholder="{{lang.enter_placeholder}}" maxlength="15"
+                                    type="text" id="contactnumber" ng-required="true" ng-model="feedback.patientid"
+                                    autocomplete="off" placeholder="Numerical digits only" style="padding-top:0px;" />
                                  <label for="contactnumber"></label>
                               </span>
                            </div>
@@ -143,7 +199,7 @@
                            </div>
                         </div>
 
-                        <div class="col-xs-12 col-sm-12 col-md-12	">
+                        <!-- <div class="col-xs-12 col-sm-12 col-md-12	">
                            <div class="form-group">
                               <span class="" style="font-size:16px;">{{lang.bedno}} <sup
                                     style="color:red">*</sup></span>
@@ -156,21 +212,21 @@
 
                               </span>
                            </div>
-                        </div>
-                        <!-- <div class="col-xs-12 col-sm-12 col-md-12">
+                        </div> -->
+
+                        <div class="col-xs-12 col-sm-12 col-md-12">
                            <div class="form-group">
                               <span class="addon" style="    font-size: 16px;">{{lang.bedno}}<sup
                                     style="color:red">*</sup></span>
                               <span class="has-float-label">
-                                 <input class="form-control" 
-                                    type="text" id="bednumber" ng-required="true"
-                                    ng-model="feedback.bednumber" autocomplete="off" placeholder="{{lang.bedno_placeholder}}"
-                                    style="padding-top:0px;" />
+                                 <input class="form-control" type="text" id="bednumber" ng-required="true"
+                                    ng-model="feedback.bedno" autocomplete="off"
+                                    placeholder="{{lang.bedno_placeholder}}" style="padding-top:0px;" />
 
                                  <label for="contactnumber"></label>
                               </span>
                            </div>
-                        </div> -->
+                        </div>
                         <div class="col-xs-12 col-sm-12 col-md-12" style="display: none;">
                            <div class="form-group">
                               <span class="addon" style="    font-size: 16px;">{{lang.mobileno}}</span>
@@ -211,7 +267,11 @@
                   </form>
                   <div style="overflow:auto;">
                      <div>
-                        <button type="button" style="padding: 12px 22px;font-size:18px;margin-top: 3%;"
+                        <button
+                           style="width: 120px; height: 40px; font-size:18px ;margin-top: 3%; background-color: white;"
+                           class="btn btn-default pull-left" type="button" id="prev0"
+                           ng-click="prev0()">{{lang.previous}}</button>
+                        <button type="button" style="width: 120px; height: 40px; font-size:15px ;margin-top: 3%;"
                            class="btn btn-primary pull-right" id="nextBtn1" ng-click="next1()">{{lang.next}}</button>
                      </div>
                   </div>
@@ -408,7 +468,7 @@
                                     {{lang.telluswrong}}</p>
                                  <div class="form-check" ng-repeat="z in q.negative">
                                     <input class="form-check-input" style="width:20px; height:20px; margin: 0px 0 0"
-                                       type="checkbox" ng-model="feedback.reason[z.shortkey]">
+                                       type="checkbox" ng-model="feedback.reasonSet[q.type][z.shortkey]">
                                     <span class="form-check-label" for="flexCheckChecked{{z.id}}"
                                        style="  margin-left:2px; font-size:16px; vertical-align: super;">
                                        <span ng-show="typel != 'lang2' && typel != 'lang3'"> {{z.question}} </span>
@@ -420,9 +480,10 @@
                                  <p style="font-weight:bold;  font-size: 16px;" class="sectionpagere">{{lang.optional}}
                                  </p>
                                  <input class="form-control " placeholder="{{lang.optional}}" id="diagnosticComment"
-                                    ng-model="feedback.comment[q.type]"
+                                    ng-model="feedback.commentSet[q.type][q.type]"
                                     ng-change="setthevaluefeedback(x.question,this.value)"
-                                    style="display: table;margin:0 auto;"></br>
+                                    style="display: table;margin:0 auto;">
+                                 </br>
                               </span>
                            </div>
                         </div>
@@ -431,10 +492,11 @@
 
                   <div>
                      <div>
-                        <button style="padding: 12px 22px;font-size:18px;margin-top: 3%;"
+                        <button
+                           style="width: 120px; height: 40px; font-size:18px ;margin-top: 3%; background-color: white;"
                            class="btn btn-default pull-left" type="button" id="prev1"
                            ng-click="prev1()">{{lang.previous}}</button>
-                        <button style="padding: 12px 22px;font-size:18px;margin-top: 3%;"
+                        <button style="width: 120px; height: 40px; font-size:18px ;margin-top: 3%;"
                            class="btn btn-primary pull-right" type="button" id="next2"
                            ng-click="next2()">{{lang.next}}</button>
                      </div>
@@ -501,117 +563,178 @@
 
                   </div>
                </div>
+               <div style="text-align: left;">
 
-               <h3 class="sectiondivision" style="text-align: center;margin-top:0px; padding-top:36px;"><b>
-                     {{lang.yourreason}} </b></h3>
-               <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:3%;   margin-bottom: 4%;">
-                  <div class="col-xs-12 col-md-6 col-sm-6">
-                     <input ng-model="feedback.location" id="location" type="checkbox"
-                        style="width: 18px;height: 18px;" />
-                     <span style="font-size:18px;margin-left:2%;" for="location"> {{lang.location}}</span>
-                  </div>
-                  <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
-                     <input ng-model="feedback.specificservice" id="spec_service" type="checkbox"
-                        style="width: 18px;height: 18px;" />
-                     <span style="font-size:18px;margin-left:2%;" for="spec_service">{{lang.specificservices}} </span>
-                  </div>
-                  <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
-                     <input ng-model="feedback.referred" id="referred" type="checkbox"
-                        style="width: 18px;height: 18px;" />
-                     <span style="font-size:18px;margin-left:2%;" for="referred">{{lang.referredbydoc}} </span>
-                  </div>
-                  <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
-                     <input ng-model="feedback.friend" id="friend" type="checkbox" style="width: 18px;height: 18px;" />
-                     <span style="font-size:18px;margin-left:2%;" for="friend"> {{lang.friendfamily}}</span>
-                  </div>
-                  <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
-                     <input ng-model="feedback.previous" id="previous" type="checkbox"
-                        style="width: 18px;height: 18px;" />
-                     <span style="font-size:18px;margin-left:2%;" for="previous"> {{lang.previousexp}} </span>
-                  </div>
-                  <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
-                     <input ng-model="feedback.docAvailability" id="doctor" type="checkbox"
-                        style="width: 18px;height: 18px;" />
-                     <span style="font-size:18px;margin-left:2%;" for="doctor"> {{lang.yourdoctor}} </span>
-                  </div>
-                  <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
-                     <input ng-model="feedback.companyRecommend" id="company" type="checkbox"
-                        style="width: 18px;height: 18px;" />
-                     <span style="font-size:18px;margin-left:2%;" for="company">{{lang.companyreco}}</span>
-                  </div>
-                  <div class="col-xs-12 col-md-6 col-sm-6" style=" margin-top:6%;">
-                     <input ng-model="feedback.otherReason" id="company" type="checkbox"
-                        style="width: 18px;height: 18px;" />
-                     <span style="font-size:18px;margin-left:2%;" for="company">{{lang.other}} </span>
-                  </div>
-               </div>
+                  <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:3%;   margin-bottom: 4%;">
+                     <!-- <h3 class="sectiondivision" style="margin-top:0px; padding-top:15px; font-size: 18px;"><b>
+                           {{lang.discharge_reason}} </b></h3>
+                     <div style="margin-left: -15px;">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                           <input ng-model="feedback.reason_for_discharge" value="On advice by doctor" id="location"
+                              type="radio" style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;" for="location"> {{lang.doc_advice}}</span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:1%;">
+                           <input ng-model="feedback.reason_for_discharge" id="spec_service"
+                              value="Permanent cure impossible" id="spec_service" type="radio"
+                              style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;"
+                              for="spec_service">{{lang.permanent_cure}}</span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:1%;">
+                           <input ng-model="feedback.reason_for_discharge" value="Financial Reason" id="referred"
+                              type="radio" style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;" for="referred">{{lang.financial_reason}}</span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:1%;">
+                           <input ng-model="feedback.reason_for_discharge" id="friend" value="Need Higher Centre"
+                              type="radio" style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;" for="friend"> {{lang.higher_center}}</span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:1%;">
+                           <input ng-model="feedback.reason_for_discharge"
+                              value="Not satisfied with the treatment received" id="previous" type="radio"
+                              style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;"
+                              for="previous">{{lang.treatment_recieved}}</span>
+                        </div>
+                     </div> -->
 
-               <div ng-show="recommendationsReview" class="col-xs-12 col-sm-12 col-md-12">
-                  <p class="sectionpagere"> {{lang.feedbacksuggestion}}</p>
-                  <div style="margin-top:2%;">
-                     <span class="has-float-label">
-                        <textarea class="form-control" rows="4" id="recommendationsComment"
-                           ng-model="feedback.recommendationsComment"
-                           style="display: table;margin:0 auto;"></textarea></br>
-                     </span>
-                  </div>
-               </div>
+                     <h3 class="sectiondivision"
+                        style="margin-top:0px; padding-top:25px; font-size: 18px;"><b>
+                           {{lang.yourreason}} </b></h3>
+                     <div class="col-xs-12 col-sm-12 col-md-12"
+                        style="margin-bottom: 4%; margin-left:-27px">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                           <input ng-model="feedback.location" id="location" type="checkbox"
+                              style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;" for="location"> {{lang.location}}</span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:1%;">
+                           <input ng-model="feedback.specificservice" id="spec_service" type="checkbox"
+                              style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;" for="spec_service">{{lang.specificservices}}
+                           </span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:1%;">
+                           <input ng-model="feedback.referred" id="referred" type="checkbox"
+                              style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;" for="referred">{{lang.referredbydoc}} </span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:1%;">
+                           <input ng-model="feedback.friend" id="friend" type="checkbox"
+                              style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;" for="friend"> {{lang.friendfamily}}</span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:1%;">
+                           <input ng-model="feedback.previous" id="previous" type="checkbox"
+                              style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;" for="previous"> {{lang.previousexp}} </span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:1%;">
+                           <input ng-model="feedback.docAvailability" id="doctor" type="checkbox"
+                              style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;" for="doctor"> {{lang.yourdoctor}} </span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:1%;">
+                           <input ng-model="feedback.companyRecommend" id="company" type="checkbox"
+                              style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;" for="company">{{lang.companyreco}}</span>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12" style=" margin-top:1%;">
+                           <input ng-model="feedback.otherReason" id="company" type="checkbox"
+                              style="width: 18px;height: 18px;" />
+                           <span style="font-size:18px;margin-left:2%;" for="company">{{lang.other}} </span>
+                        </div>
+                     </div>
 
-               <h3 class="sectiondivision" style="text-align: center;margin-top:0px; padding-top:0px;">
-                  {{lang.stafrecognition}}</h3>
-               <p style="font-size:18px;margin-top:3%;margin-bottom:5%;"> {{lang.recognizeateam}}</p>
-               <form>
-                  <div class="row">
-                     <div class="col-xs-12 col-sm-6 col-md-6">
-                        <div class="form-group input-group">
-                           <span class="input-group-addon">{{lang.staffname}}</span>
+                     <div ng-show="recommendationsReview" class="col-xs-12 col-sm-12 col-md-12">
+                        <p class="sectionpagere" style="font-size: 18px;"> {{lang.feedbacksuggestion}}</p>
+                        <div style="margin-top:2%;">
                            <span class="has-float-label">
-                              <textarea class="form-control" type="text" id="staffname" ng-model="feedback.staffname"
-                                 onblur="this.value = this.value.toUpperCase();"
-                                 style=" height: 42px; font-size: 18px;" /></textarea>
-                              <label for="staffname"></label>
+                              <textarea class="form-control" rows="4" id="recommendationsComment"
+                                 ng-model="feedback.recommendationsComment"
+                                 style="display: table;margin:0 auto;"></textarea></br>
                            </span>
                         </div>
                      </div>
 
-                  </div>
-               </form>
-               <div class="col-xs-12 col-sm-12 col-md-12" style="padding-right:0px;padding-left:0px;">
-                  <div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
-                     <p style="font-size:18px;margin-top:12px;"><b>{{lang.feedbacksuggestion}}</b></p>
-                  </div>
-                  <div class="col-xs-12 col-sm-12 col-md-12">
-                     <div style="margin-top:2%;">
-                        <span class="has-float-label">
-                           <textarea class="form-control" style="    font-size: 18px;" rows="6" id="reason"
-                              ng-model="feedback.suggestionText" style="display: table;margin:0 auto;"></textarea>
-                        </span>
+                     <h3 class="sectiondivision"
+                        style="text-align: left;margin-top:0px; padding-top:0px; font-size: 18px;">
+                        {{lang.stafrecognition}}</h3>
+                     <p style="font-size:18px;margin-top:3%;margin-bottom:5%;"> {{lang.recognizeateam}}</p>
+                     <form>
+                        <div class="row">
+                           <div class="col-xs-12 col-sm-6 col-md-6">
+                              <div class="form-group input-group">
+                                 <span class="input-group-addon" style="font-size:18px;">{{lang.staffname}}</span>
+                                 <span class="has-float-label">
+                                    <input class="form-control input-box" type="text" id="staffname"
+                                       placeholder="Enter Staff Name" ng-model="feedback.staffname"
+                                       style="height: 35px; font-size: 20px;   margin-left: 9px;">
+
+                                    <label for="staffname"></label>
+                                 </span>
+                              </div>
+                           </div>
+
+                        </div>
+                     </form>
+
+
+                     <form>
+
+                        <div id="otherDepartmentDiv" style="display: none;">
+                           <div class="form-group input-group">
+                              <span class="input-group-addon" style="font-size: 18px;">Other Department</span>
+                              <span class="has-float-label">
+                                 <input type="text" class="form-control input-box" id="otherDepartment"
+                                    name="staffdepartment" ng-model="feedback.otherdepartment"
+                                    style="margin-left: 11px; margin-top: -4px; font-size: 20px; height: 35px;"
+                                    placeholder="Enter the Department">
+                                 <label for="otherDepartment"></label>
+                              </span>
+                           </div>
+                        </div>
+                     </form>
+                     <div class="col-xs-12 col-sm-12 col-md-12" style="padding-right:0px;padding-left:0px;">
+                        <div class="col-xs-12 col-sm-12  col-md-12" style="padding-right:0px;padding-left:0px;">
+                           <p style="font-size:18px;margin-top:12px;"><b>{{lang.feedbacksuggestion}}</b></p>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                           <div style="margin-top:2%; margin-left: -15px;">
+                              <span class="has-float-label">
+                                 <textarea class="form-control" style="    font-size: 18px;" rows="6" id="reason"
+                                    ng-model="feedback.suggestionText" style="display: table;margin:0 auto;"></textarea>
+                              </span>
+                           </div>
+                        </div>
                      </div>
                   </div>
-               </div>
 
 
 
-               <div class="col-xs-12 col-sm-12 col-md-12" style="margin-bottom:15px;">
-                  <div>
-                     <button style="padding: 12px 22px;font-size:18px;margin-top: 3%;"
-                        style="padding: 12px 20px;font-size:18px;" class="btn btn-default pull-left" type="button"
-                        id="prev15" ng-click="prev2()">{{lang.previous}}</button>
-                     <button style="padding: 12px 22px;font-size:18px;margin-top: 3%;" ng-show="loader ==  false"
-                        class="btn btn-primary pull-right" type="button" id="next16"
-                        ng-click="savefeedback()">{{lang.submit}}</button>
+                  <div class="col-xs-12 col-sm-12 col-md-12" style="margin-bottom:20px; margin-top: 20px;">
+                     <div>
+                        <button
+                           style="width: 120px; height: 40px; font-size:18px ;margin-top: 3%; background-color: white;"
+                           class="btn btn-default pull-left" type="button" id="prev15"
+                           ng-click="prev2()">{{lang.previous}}</button>
+                        <button style="width: 120px; height: 40px; font-size:18px ;margin-top: 3%;"
+                           ng-show="loader ==  false" class="btn btn-primary pull-right" type="button" id="next16"
+                           ng-click="savefeedback()">{{lang.submit}}</button>
+                     </div>
                   </div>
-               </div>
 
+               </div>
             </div>
          </div>
+         <input type="button" style="display:none" id="ongoback" ng-click="gobackfeedback()">
       </div>
-      <input type="button" style="display:none" id="ongoback" ng-click="gobackfeedback()">
    </div>
-</div>
 
-<style>
-   /* .form-check-input {
+   <style>
+      /* .form-check-input {
         display: inline-block;
         vertical-align: middle;
     }
@@ -621,105 +744,118 @@
         vertical-align: middle;
     } */
 
-   #text-box input {
-      background: none;
-      border-radius: 0px;
-      width: 100%;
-      border-bottom: 1px solid;
-      border-top: none;
-      border-left: none;
-      border-right: none;
-      border-color: #6c757d;
-      box-sizing: border-box;
-   }
-
-   .hidden {
-      display: none;
-   }
-
-   .navbar-custom-menu {
-      display: none;
-   }
-
-   .dropdown-menu a.solid {
-      display: block;
-      padding: 5px;
-      border-bottom: 1px solid #ccc;
-   }
-
-   .well-block {
-      margin-top: 37px;
-   }
-
-   .languagedropdown {
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-size: 15px;
-      font-weight: bold;
-      margin-top: 4px;
-   }
-
-   #text-box input {
-      background: none;
-      border-radius: 0px;
-      width: 100%;
-      border-bottom: 1px solid;
-      border-top: none;
-      border-left: none;
-      border-right: none;
-      border-color: #6c757d;
-      box-sizing: border-box;
-   }
-
-   ::placeholder {
-      font-size: 15px;
-   }
-</style>
-<script>
-
-   var textBoxContainer = document.getElementById("textBoxContainer");
-
-   function showTextbox() {
-      textBoxContainer.classList.remove("hidden");
-   }
-
-   function hideTextbox() {
-      textBoxContainer.classList.add("hidden");
-   }
-
-
-   $(function () {
-      var dtToday = new Date();
-
-      var month = dtToday.getMonth() + 1;
-      var day = dtToday.getDate();
-      var year = dtToday.getFullYear();
-      if (month < 10)
-         month = '0' + month.toString();
-      if (day < 10)
-         day = '0' + day.toString();
-
-      var maxDate = year + '-' + month + '-' + day;
-      //alert(maxDate);
-      $('#txtDate').attr('max', maxDate);
-   });
-
-   function restrictToAlphabets(event) {
-      const inputElement = event.target;
-      const currentValue = inputElement.value;
-      const filteredValue = currentValue.replace(/[^A-Za-z ]/g, ''); // Remove all characters except A-Z, a-z, and spaces
-      if (currentValue !== filteredValue) {
-         inputElement.value = filteredValue;
+      #text-box input {
+         background: none;
+         border-radius: 0px;
+         width: 100%;
+         border-bottom: 1px solid;
+         border-top: none;
+         border-left: none;
+         border-right: none;
+         border-color: #6c757d;
+         box-sizing: border-box;
       }
-   }
 
-   function restrictToNumerals(event) {
-      const inputElement = event.target;
-      const currentValue = inputElement.value;
-      const filteredValue = currentValue.replace(/\D/g, ''); // Remove all non-digit characters
-      if (currentValue !== filteredValue) {
-         inputElement.value = filteredValue;
+      .hidden {
+         display: none;
       }
-   }
-</script>
+
+      .navbar-custom-menu {
+         display: none;
+      }
+
+      .dropdown-menu a.solid {
+         display: block;
+         padding: 5px;
+         border-bottom: 1px solid #ccc;
+      }
+
+      .well-block {
+         margin-top: 37px;
+      }
+
+      .languagedropdown {
+         background: transparent;
+         border: none;
+         color: #fff;
+         font-size: 15px;
+         font-weight: bold;
+         margin-top: 4px;
+      }
+
+      #text-box input {
+         background: none;
+         border-radius: 0px;
+         width: 100%;
+         border-bottom: 1px solid;
+         border-top: none;
+         border-left: none;
+         border-right: none;
+         border-color: #6c757d;
+         box-sizing: border-box;
+      }
+
+      ::placeholder {
+         font-size: 15px;
+      }
+   </style>
+   <script>
+
+      var textBoxContainer = document.getElementById("textBoxContainer");
+
+      function showTextbox() {
+         textBoxContainer.classList.remove("hidden");
+      }
+
+      function hideTextbox() {
+         textBoxContainer.classList.add("hidden");
+      }
+
+
+      $(function () {
+         var dtToday = new Date();
+
+         var month = dtToday.getMonth() + 1;
+         var day = dtToday.getDate();
+         var year = dtToday.getFullYear();
+         if (month < 10)
+            month = '0' + month.toString();
+         if (day < 10)
+            day = '0' + day.toString();
+
+         var maxDate = year + '-' + month + '-' + day;
+         //alert(maxDate);
+         $('#txtDate').attr('max', maxDate);
+      });
+
+      function restrictToAlphabets(event) {
+         const inputElement = event.target;
+         const currentValue = inputElement.value;
+         const filteredValue = currentValue.replace(/[^A-Za-z ]/g, ''); // Remove all characters except A-Z, a-z, and spaces
+         if (currentValue !== filteredValue) {
+            inputElement.value = filteredValue;
+         }
+      }
+
+      function restrictToNumerals(event) {
+         const inputElement = event.target;
+         const currentValue = inputElement.value;
+         const filteredValue = currentValue.replace(/\D/g, ''); // Remove all non-digit characters
+         if (currentValue !== filteredValue) {
+            inputElement.value = filteredValue;
+         }
+      }
+
+      function toggleOtherTextbox(selectElement) {
+         var otherDepartmentDiv = document.getElementById("otherDepartmentDiv");
+         var otherDepartmentInput = document.getElementById("otherDepartment");
+
+         if (selectElement.value === "Other") {
+            otherDepartmentDiv.style.display = "block";
+            otherDepartmentInput.required = true; // Make the input required if "Other" is selected
+         } else {
+            otherDepartmentDiv.style.display = "none";
+            otherDepartmentInput.required = false; // Remove the required attribute if "Other" is not selected
+         }
+      }
+   </script>

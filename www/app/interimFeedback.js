@@ -1,45 +1,46 @@
 const d = new Date();
 app.controller('interimFeedback', function ($rootScope, $scope, $http, $location) {
 	$scope.typel = 'english';
+	$scope.type2 = 'English';
 	$scope.feedback = {};
 
 	$rootScope.overallScore = [];
 
 	$scope.step0 = true;
 	$scope.step1 = false;
-	$scope.next0 = function(){
-		if($scope.feedback.contactnumber == undefined){
-			alert('Please enter valid Mobile Name');
+	$scope.next0 = function () {
+		if ($scope.feedback.contactnumber == undefined) {
+			alert('Please enter valid Mobile Number');
 			return false;
 		}
 		if ($scope.feedback.contactnumber < 1111111111 || $scope.feedback.contactnumber > 9999999999) {
-            alert('Please enter valid Mobile Name');
+			alert('Please enter valid Mobile Number');
 			return false;
-        }
-		$http.get($rootScope.baseurl_main + '/mobile_inpatient.php?mobile='+$scope.feedback.contactnumber, {timeout:20000}).then(function(responsedata) {
-           
-			if(responsedata.data.pinfo == 'NO'){
-					$scope.step0 = false;
-					$scope.step1 = true;
-					$scope.feedback.name = '';
-					$scope.feedback.section = 'INTERIM';
-					$scope.backtonumber = false;
-				}else{
-					$scope.step0 = false;
-					$scope.step2 = true;
-					$scope.feedback.name = responsedata.data.pinfo.name;
-					$scope.feedback.admissiondate = responsedata.data.pinfo.admited_date;
-					$scope.feedback.email = responsedata.data.pinfo.email;
-					$scope.feedback.contactnumber = responsedata.data.pinfo.mobile;
-					$scope.feedback.bedno = responsedata.data.pinfo.bed_no;
-					$scope.feedback.ward = responsedata.data.pinfo.ward;
-					$scope.feedback.section = 'INTERIM';
-					$scope.feedback.patientid = responsedata.data.pinfo.patient_id;
-					$scope.backtonumber = true;
-					console.log($scope.feedback);
-				}
-			},
-            function myError(response) { 
+		}
+		$http.get($rootScope.baseurl_main + '/mobile_inpatient.php?mobile=' + $scope.feedback.contactnumber, { timeout: 20000 }).then(function (responsedata) {
+
+			if (responsedata.data.pinfo == 'NO') {
+				$scope.step0 = false;
+				$scope.step1 = true;
+				$scope.feedback.name = '';
+				$scope.feedback.section = 'INTERIM';
+				$scope.backtonumber = false;
+			} else {
+				$scope.step0 = false;
+				$scope.step2 = true;
+				$scope.feedback.name = responsedata.data.pinfo.name;
+				$scope.feedback.admissiondate = responsedata.data.pinfo.admited_date;
+				$scope.feedback.email = responsedata.data.pinfo.email;
+				$scope.feedback.contactnumber = responsedata.data.pinfo.mobile;
+				$scope.feedback.bedno = responsedata.data.pinfo.bed_no;
+				$scope.feedback.ward = responsedata.data.pinfo.ward;
+				$scope.feedback.section = 'INTERIM';
+				$scope.feedback.patientid = responsedata.data.pinfo.patient_id;
+				$scope.backtonumber = true;
+				console.log($scope.feedback);
+			}
+		},
+			function myError(response) {
 				$rootScope.loader = false;
 				//IN CASE INTERNET NOT THERE / SERVER DOWN
 				$scope.step0 = false;
@@ -47,10 +48,10 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 				$scope.feedback.name = '';
 				$scope.feedback.section = 'INTERIM';
 				$scope.backtonumber = false;
-               
-            }
-        );
-		
+
+			}
+		);
+
 	}
 
 
@@ -65,6 +66,8 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 
 				$scope.lang = responsedata.data;
 				$('#englishid').addClass('btn-primary');
+				$scope.type2 = 'English';
+
 
 			});
 		}
@@ -73,6 +76,8 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 
 				$scope.lang = responsedata.data;
 				$('#kanadaid').addClass('btn-primary');
+				$scope.type2 = 'ಕನ್ನಡ';
+
 
 			});
 		}
@@ -81,52 +86,22 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 
 				$scope.lang = responsedata.data;
 				$('#malayalamid').addClass('btn-primary');
+				$scope.type2 = 'മലയാളം';
+				//	$scope.type2 = 'தமிழ்';
 			});
 		}
+		$scope.feedback.langsub = type;
+
 	}
 	$scope.language('english');
-	/*$scope.questionset = function(){
-		
-			 $http.get('dist/questionset.json').then(function(responsedata) {
-			    
-				$scope.questioset = responsedata.data;
-				console.log($scope.questioset);
-			    
-			});
-		
-	}*/
-	//$scope.questionset();
+
 	window.setTimeout(function () {
 		$(window).scrollTop(0);
 	}, 0);
 
-	// $scope.checkstatus = function() {
-	// 	$scope.showoption = false;
-	// 	var ischeck = false; // Initialize the ischeck variable inside the function
 
-	// 	angular.forEach($scope.feedback.parameter.question, function(row, key) {
-	// 		if (row.valuetext) { // No need to compare with true, as valuetext is already a boolean
-	// 			ischeck = true; // Update the ischeck variable if any option is selected
-	// 		}
-	// 	});
-
-	// 	$scope.showoption = ischeck; // Assign the updated value to $scope.showoption
-	// };
-
-	// $scope.showoption = false;
-	// $scope.checkstatus = function() {
-	// 	console.log($scope.feedback.parameter.question);
-	// 	$scope.showoption = false;
-	// 	angular.forEach($scope.feedback.parameter.question, function (row, key) {
-	// 		if (row.valuetext === "true") {
-	// 			row.valuetext = true;
-
-	// 		}
-	// 	});
-	// }
 
 	$scope.lastSelected = null;
-
 	$scope.setLastSelected = function (selectedOption) {
 		// Set p.valuetext of all options to false
 		angular.forEach($scope.feedback.parameter.question, function (option) {
@@ -138,6 +113,104 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 		$scope.lastSelected = selectedOption;
 	};
 
+	$scope.selectedCategory = null;
+	$scope.selectedQuestion = null;
+	$scope.isSearchActive = false;
+	$scope.searchChanged = function () {
+		if ($scope.searchTextmain && $scope.searchTextmain.length >= 3) {
+			$scope.isSearchActive = true; // Set the search active flag
+			let foundCategory = null;
+			let foundQuestion = null;
+
+			// Loop through each category to find the question.
+			for (let category of $scope.questioset) {
+				foundQuestion = category.question_set.find(
+					(q) =>
+						q.question
+							.toLowerCase()
+							.includes($scope.searchTextmain.toLowerCase()) ||
+						q.questionk
+							.toLowerCase()
+							.includes($scope.searchTextmain.toLowerCase()) ||
+						q.questionm
+							.toLowerCase()
+							.includes($scope.searchTextmain.toLowerCase())
+				);
+				if (foundQuestion) {
+					foundCategory = category;
+					$scope.selectedCategory = foundCategory;
+					$scope.selectedQuestion = foundQuestion;
+					$scope.feedback.comment = {
+						settitle: $scope.searchTextmain,
+					};
+					$scope.step3 = true;
+					$scope.step2 = false;
+					break; // Exit the loop once a match is found
+				}
+			}
+
+			if (foundQuestion) {
+				$scope.selectedCategory = foundCategory;
+				$scope.selectedQuestion = foundQuestion;
+				$scope.step3 = true;
+				$scope.step2 = false;
+				$scope.activateCard(foundCategory);
+			} else {
+				$scope.feedback.other = $scope.searchTextmain;
+				$scope.feedback.comment = {
+					settitle: $scope.searchTextmain,
+				};
+				$scope.step3 = true;
+				$scope.step2 = false;
+			}
+		}
+	};
+
+	//for radio button
+	$scope.selected = undefined;
+
+	$scope.checkstatus = function (clickedQuestion) {
+		angular.forEach($scope.feedback.parameter.question, function (question) {
+			if (question === clickedQuestion) {
+				question.showQuestion = true; // Show the clicked question
+			} else {
+				question.showQuestion = false; // Hide other questions
+
+				question.valuetext = false; // Uncheck other checkboxes
+			}
+		});
+	};
+
+	$scope.checkstatus2s = function (z) {
+		if (z.Others) {
+			// Search for the question in the questioset.
+			let foundQuestion = $scope.questioset.find(
+				(set) => set.settitle == z.Others
+			);
+
+			if (foundQuestion) {
+				// If found, activate the card for this question set.
+				$scope.activateCard(foundQuestion);
+
+				// Set step3 to true to show the selected question and category.
+				$scope.step3 = true;
+				$scope.step2 = false;
+			} else {
+				// If the "Others" option is selected and no corresponding question set is found.
+				$scope.feedback.other = z.Others;
+				$scope.feedback.comment = {
+					settitle: z.Others,
+				};
+				$scope.step3 = true;
+				$scope.step2 = false;
+			}
+		} else {
+			angular.forEach($scope.feedback.parameter.question, function (question) {
+				question.showQuestion = false; // Hide all questions
+				question.valuetext = false; // Uncheck all checkboxes
+			});
+		}
+	};
 
 
 	$scope.questionvalueset = function (v, key, q) {
@@ -170,25 +243,7 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 		});
 
 	}
-	// $scope.setupapplication = function(){
-	// 	//$rootScope.loader = true;
-	// 	var url = window.location.href;
-	// 	//console.log(url);
-	// 	var id = url.substring(url.lastIndexOf('=') + 1);
-	// 	//alert(id);
-	// 	$http.get($rootScope.baseurl_main + '/ward2.php?patientid='+id, {timeout:20000}).then(function(responsedata) {
 
-	// 			$scope.wardlist = responsedata.data;
-	// 			$scope.questioset = responsedata.data.question_set;
-
-	// 		},
-	//         function myError(response) {
-	// 			$rootScope.loader = false;
-
-	//         }
-	//     );
-
-	// }
 	$scope.bed_no = [];
 	$scope.setupapplication = function () {
 		var question_set_INT = JSON.parse(localStorage.getItem("wardINT"));
@@ -198,6 +253,7 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 
 
 	}
+	$scope.setupapplication();
 	$scope.change_ward = function () {
 		console.log($scope.feedback.ward);
 		console.log($scope.wardlist);
@@ -207,7 +263,7 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 		$scope.bed_no = foundWard.bedno;
 
 	}
-	$scope.setupapplication();
+
 	$scope.dropdownvalue = '';
 	$scope.feedback.parameter = [];
 	$scope.feedback.other = '';
@@ -222,85 +278,189 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 
 		//console.log($scope.feedback.parameter)
 	}
+	$scope.filterFunction = function (item) {
+		if (!$scope.searchText || $scope.searchText.length < 3) return true; // If no search text, don't filter.
+		var questionInCurrentLang;
+		switch ($scope.typel) {
+			case "english":
+				questionInCurrentLang = item.question;
+				break;
+			case "lang2":
+				questionInCurrentLang = item.questionk;
+				break;
+			case "lang3":
+				questionInCurrentLang = item.questionm;
+				break;
+		}
+		return questionInCurrentLang
+			.toLowerCase()
+			.includes($scope.searchText.toLowerCase());
+	};
+
+	$scope.filterQuestions = function (p) {
+		if (!$scope.searchTextmain || $scope.searchTextmain.length < 3) return true; // If no search text or less than 3 characters, show all questions.
+
+		let questionInCurrentLang;
+		switch ($scope.typel) {
+			case "english":
+				questionInCurrentLang = p.question;
+				break;
+			case "lang2":
+				questionInCurrentLang = p.questionk;
+				break;
+			case "lang3":
+				questionInCurrentLang = p.questionm;
+				break;
+		}
+		if (questionInCurrentLang) {
+			return questionInCurrentLang
+				.toLowerCase()
+				.includes($scope.searchTextmain.toLowerCase());
+		} else {
+			return false;
+		}
+	};
+	$scope.customTicket = function () {
+		$scope.submit_as_concern = false;
+		$scope.showBack = false;
+		$scope.selectedParameterObject = {};
+		$scope.feedback.other = $scope.searchTextmain;
+		$scope.step4 = true;
+		$scope.step2 = false;
+	};
+
+	$scope.selectQuestionCategory1 = function (Parameter, Question) {
+		$scope.showBack = false;
+		$scope.submit_as_concern = true;
+		//$scope.selectedQuestionObject = Question;
+		$scope.selectedQuestionObject = Question;
+		$scope.selectedParameterObject = Parameter;
+		$scope.step4 = true;
+		$scope.step2 = false;
+		$scope.step3 = false;
+	};
+
+	$scope.selectQuestionCategory = function (Parameter, Question) {
+		//$scope.selectedQuestionObject = Question;
+		$scope.submit_as_concern = true;
+		$scope.selectedQuestionObject = Question;
+		$scope.selectedParameterObject = Parameter;
+		$scope.step4 = true;
+		$scope.step2 = false;
+		$scope.step3 = false;
+	};
+
+	$scope.OtherCategorySelected = '';
+	// $scope.selectValuefromOption = function(){
+	//   console.log('12321312312');
+	//   console.log($scope.OtherCategorySelected);
+
+	// }
+
+	$scope.selectedQuestionObject = {};
+	$scope.selectedParameterObject = {};
+	$scope.showBack = false;
+	$scope.selectQuestion = function (Question) {
+		// Assign the value to category in the higher scope
+		$scope.category = Question.category;
+		$scope.showBack = true;
+		$scope.selectedQuestionObject = Question;
+		console.log($scope.category);
+
+		$scope.step3 = true;
+		$scope.step2 = false;
+	};
+
+	$scope.activateCard = function (selectedItem) {
+		$scope.step3 = true;
+		$scope.step2 = false;
+
+		$scope.condition2 = true;
+	};
+
+	$scope.dropdownvalue = "";
+
+	$scope.feedback.parameter = [];
+
+	$scope.feedback.other = "";
+
+	// $scope.feedback.source = 1;
+
+	$scope.activateselected = function () {
+		$scope.feedback.parameter = {};
+
+		angular.forEach($scope.questioset, function (value, key) {
+			if (value.settitle == $scope.dropdownvalue) {
+				$scope.feedback.parameter = value;
+			}
+		});
+	};
+
+
 	$scope.next1 = function () {
 		if ($scope.feedback.name == "" || $scope.feedback.name == undefined) {
-		  alert("Please Enter Patient Name");
-		  return false;
-		}
-  
-		if ($scope.feedback.patientid === undefined || $scope.feedback.patientid === "") {
-			alert("Please Enter Patient ID");
+			alert("Please Enter Patient Name");
 			return false;
-		  }
+		}
+
+		if ($scope.feedback.patientid === undefined || $scope.feedback.patientid === "") {
+			alert("Please enter your UHID");
+			return false;
+		}
 		$scope.feedback.patientid = $scope.feedback.patientid.toString();
-  
+
 		if (
-		  $scope.feedback.patientid == "" ||
-		  $scope.feedback.patientid == undefined ||
-		  $scope.feedback.patientid == "NaN"
+			$scope.feedback.patientid == "" ||
+			$scope.feedback.patientid == undefined ||
+			$scope.feedback.patientid == "NaN"
 		) {
-		  $scope.feedback.patientid = "";
-		  alert("Please Enter Patient ID");
-  
-		  return false;
+			$scope.feedback.patientid = "";
+			alert("Please enter your UHID");
+
+			return false;
 		}
 		//alert($scope.feedback.ward);
 		if ($scope.feedback.ward == "" || $scope.feedback.ward == undefined) {
-		  alert("Please Select Ward");
-		  return false;
+			alert("Please Select Ward");
+			return false;
 		}
 		if ($scope.feedback.bedno == "" || $scope.feedback.bedno == undefined) {
-		  alert("Please Select Bed Number");
-		  return false;
+			alert("Please Select Bed Number");
+			return false;
 		}
-		// if (
-		//   isNaN($scope.feedback.contactnumber) ||
-		//   $scope.feedback.contactnumber == null
-		// ) {
-		//   $scope.tab1 = false;
-		//   $scope.tab2 = true;
-		//   $(window).scrollTop(0);
-		//   return true;
-		// }
-		// if (
-		//   $scope.feedback.contactnumber < 1111111111 ||
-		//   $scope.feedback.contactnumber > 9999999999
-		// ) {
-		//   alert("Please enter valid Mobile Number");
-		//   return false;
-		// } else {
-		//   $scope.tab1 = false;
-		//   $scope.tab2 = true;
-		//   $(window).scrollTop(0);
-		// }
-  
+
 		if (
-		  $scope.feedback.contactnumber === undefined ||
-		  $scope.feedback.contactnumber === ""
+			$scope.feedback.contactnumber === undefined ||
+			$scope.feedback.contactnumber === ""
 		) {
-		  alert("Please Enter Valid Mobile Number");
-		  return false;
+			alert("Please Enter Valid Mobile Number");
+			return false;
 		}
-	  
+
 		if (isNaN($scope.feedback.contactnumber)) {
-		  alert("Please Enter Valid Mobile Number");
-		  return false;
+			alert("Please Enter Valid Mobile Number");
+			return false;
 		}
-	  
+
 		if (
-		  $scope.feedback.contactnumber < 1111111111 ||
-		  $scope.feedback.contactnumber > 9999999999
+			$scope.feedback.contactnumber < 1111111111 ||
+			$scope.feedback.contactnumber > 9999999999
 		) {
-		  alert("Please Enter  Valid Mobile Number");
-		  return false;
+			alert("Please Enter  Valid Mobile Number");
+			return false;
 		}
-	  
+
 		// If all validations pass, proceed to the next page
 		$scope.step1 = false;
 		$scope.step2 = true;
 		$(window).scrollTop(0);
-	  
-	  };
+
+	};
+	$scope.prev0 = function () {
+		$(window).scrollTop(0);
+		$scope.step0 = true;
+		$scope.step1 = false;
+	};
 	$scope.prev1 = function () {
 		$scope.step1 = true;
 		$scope.step2 = false;
@@ -312,6 +472,30 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 		$scope.step3 = false;
 		$(window).scrollTop(0);
 	}
+	$scope.prev3 = function () {
+		if ($scope.showBack) {
+			$scope.step2 = false;
+			$scope.step3 = true;
+			$scope.step4 = false;
+			$(window).scrollTop(0);
+		} else {
+			$scope.step2 = true;
+			$scope.step3 = false;
+			$scope.step4 = false;
+
+			$(window).scrollTop(0);
+		}
+	}
+	var hour = new Date().getHours();
+
+	if (hour < 12) {
+		$scope.greeting = 'Good morning';
+	} else if (hour < 18) {
+		$scope.greeting = 'Good afternoon';
+	} else {
+		$scope.greeting = 'Good evening';
+	}
+
 
 	$scope.next2 = function () {
 		$scope.step2 = false;
@@ -347,52 +531,86 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 	}
 
 	$scope.recommend1_definite_grey = -1;
+	var d = new Date();
+	$scope.feedback.datetime = d.getTime();
 
 	$scope.savefeedback = function () {
-		//console.log($scope.feedback.parameter.question);
 
-		var ischeck = false;
-		angular.forEach($scope.feedback.parameter.question, function (value, k) {
-			if (value.valuetext == true) {
-				ischeck = true;
+		if (!$scope.selectedParameterObject.question) {
+			angular.forEach($scope.questioset, function (value, key) {
+				if (value.settitle == $scope.OtherCategorySelected) {
+					$scope.selectedQuestionObject = value;
+
+					angular.forEach($scope.selectedQuestionObject.question, function (v, k) {
+						if (v.question == 'Others') {
+							$scope.selectedParameterObject = v;
+							$scope.selectedQuestionObject.question[k].valuetext = true;
+						}
+					})
+
+				}
+
+			});
+
+			if (!$scope.selectedParameterObject.question) {
+				let lastQuestion = $scope.questioset.slice(-1);
+				lastQuestion[0].question[0].valuetext = true;
+				$scope.selectedQuestionObject = lastQuestion[0];
+				$scope.selectedParameterObject = lastQuestion[0].question[0];
 			}
-		});
 
-		if (ischeck == false) {
-			alert('Please select any one option to submit');
-			return false;
+		}
+		if ($scope.selectedParameterObject.shortname == 'Other' || $scope.selectedParameterObject.question == 'Others') {
+			if ($scope.feedback.other == '' || $scope.feedback.other == undefined) {
+				alert("Please Provide a comment because you have selected Other.");
+				return false;
+			}
 		}
 
 
-
 		$rootScope.loader = true;
+
 		$scope.feedback.patientType = "INTERIM";
+
 		$scope.feedback.administratorId = $rootScope.adminId;
+
 		$scope.feedback.wardid = $rootScope.wardid;
+
 		$scope.feedback.recommend1Score = $scope.recommend1_definite_grey / 2;
-		$http.post($rootScope.baseurl_main + '/savepatientfeedback_int.php?patient_id=' + $scope.feedback.patientid + '&administratorId=' + $rootScope.adminId, $scope.feedback).then(function (responsedata) {
-			if (responsedata.status = "success") {
-				$rootScope.loader = false;
-				// navigator.showToast('Patient Feedback Submitted Successfully');
-				//$location.path('/thankyou');
-				$scope.step2 = false;
-				$scope.step3 = false;
-				$scope.step4 = true;
-				$(window).scrollTop(0);
-			}
-			else {
-				alert("Feeback already submitted for this patient!!")
-			}
 
+		$scope.feedback.reason = {};
+		$scope.feedback.comment = {};
+		$scope.feedback.comment[$scope.selectedParameterObject.type] = $scope.feedback.other;
+		$scope.feedback.reason[$scope.selectedParameterObject.shortkey] = true;
+		$scope.feedback.parameter = $scope.selectedQuestionObject;
+		// console.log( $scope.feedback);
+		// return false;
+		$http
+			.post(
+				$rootScope.baseurl_main +
+				"/savepatientfeedback_int.php?patient_id=" +
+				$scope.feedback.patientid +
+				"&administratorId=" +
+				$rootScope.adminId,
+				$scope.feedback
+			)
+			.then(
+				function (responsedata) {
+					if ((responsedata.status = "success")) {
+						$rootScope.loader = false;
+						$scope.step5 = true;
+						$scope.step4 = false;
+					} else {
+						alert("Feeback already submitted for this patient!!");
+					}
+				},
+				function myError(response) {
+					$rootScope.loader = false;
 
-		}, function myError(response) {
-			$rootScope.loader = false;
-
-			alert("Please check your internet and try again!!")
-		});
-
-
-	}
+					alert("Please check your internet and try again!!");
+				}
+			);
+	};
 
 
 })

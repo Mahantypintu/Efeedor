@@ -75,7 +75,15 @@ app.controller('ApplicationCtrl', function($rootScope, $scope, $http, $location,
         $location.path('/patientlist');
     }
 
+    $scope.showSuccessMessage = function () {
+        var successMessage = document.querySelector('.success-message');
+        successMessage.style.display = 'block';
 
+        // You can also add a delay to hide the success message after a few seconds
+        setTimeout(function () {
+            successMessage.style.display = 'none';
+        }, 2000); // Hide the message after 3 seconds (adjust the delay as needed)
+    }
     
 	 $scope.getpatientlist = function() {
         //$rootScope.headerPage = $rootScope.wardtitle + '-' + 'Patient List';

@@ -214,8 +214,8 @@ app.config(['$routeProvider', function($routeProvider) {
 }]).run(['$rootScope', '$http', '$browser', '$timeout', "$route", "$location", "$window", function($rootScope, $http, $browser, $timeout, $route, $location, $window) {
     $rootScope.youimage = 'dist/img/maleavatar.png';
     //localStorage.removeItem('ehandor');
-    $rootScope.baseurl_main = 'https://krr.efeedor.com/api';
-	$rootScope.weblink = 'http://krr.efeedor.com/ipfeedback'; 
+    $rootScope.baseurl_main = 'https://development.efeedor.com/api';
+	$rootScope.weblink = 'http://development.efeedor.com/ipfeedback'; 
     $location.path('/profile');
     $rootScope.loginactive = true;
     $rootScope.activesubmenu = false;
@@ -340,6 +340,11 @@ app.config(['$routeProvider', function($routeProvider) {
     }
     $rootScope.profilen = {};
     $rootScope.setinit = function() {
+
+         //VISHNU: ADDED FOR LOGO OFLINE
+         if (localStorage.getItem("setting_data")) {
+            $rootScope.setting_data = JSON.parse(localStorage.getItem("setting_data"));
+        }
         // if (localStorage.getItem("setting_data")) {
         //     console.log('SETTING IS THERE');
         // }else{

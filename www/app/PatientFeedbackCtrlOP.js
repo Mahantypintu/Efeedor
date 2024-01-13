@@ -28,29 +28,34 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $(window).scrollTop(0);
     }, 0);
 	$scope.typel = 'english';
+	$scope.type2 = 'English';
+    $scope.feedback = {};
 	 $rootScope.language = function(type){
 		 $scope.typel = type;
 		if(type =='english'){
 			 $http.get('dist/op/english.json').then(function(responsedata) {
                 
                 $rootScope.lang = responsedata.data;
-                
+                $scope.type2 = 'English';
             });
 		}
 		if(type =='lang2'){
 			 $http.get('dist/op/lang2.json').then(function(responsedata) {
                 
                 $rootScope.lang = responsedata.data;
-                
+                $scope.type2 = 'ಕನ್ನಡ';
 			 });
 		}
 		if(type =='lang3'){
 			 $http.get('dist/op/lang3.json').then(function(responsedata) {
                 
                 $rootScope.lang = responsedata.data;
-                
+                $scope.type2 = 'മലയാളം';
+                //	$scope.type2 = 'தமிழ்';
 			 });
 		}
+        $scope.feedback.langsub = type;
+
 	}
 	$rootScope.language('english');
 	//console.log($rootScope);
@@ -69,7 +74,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
     var recommend2Score = 0;
     var overallScore = 0;
     $rootScope.overallScore = [];
-    $scope.feedback = {};
+
 	var d = new Date();
 	$scope.feedback.datetime = d.getTime();
 	$scope.feedback.name = $rootScope.patientName;
@@ -853,7 +858,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 		if ($scope.recommend1_definite_grey == 0 || $scope.recommend1_definite_grey > 0) {
 				console.log('ok');
         }else{
-			alert('Please select recommendations');
+			alert('Please select any value between 0 to 10 for how  likely you are to recommend this hospital to others');
 				return false;
 		}
 		
@@ -952,7 +957,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
           return false;
         }
         if ($scope.feedback.patientid == "" || $scope.feedback.patientid == undefined) {
-            alert("Please Enter Patient ID");
+            alert("Please enter your UHID");
             return false;
           }
   
@@ -965,7 +970,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
           $scope.feedback.patientid == "NaN"
         ) {
           $scope.feedback.patientid = "";
-          alert("Please Enter Patient ID");
+          alert("Please enter your UHID");
   
           return false;
         }
@@ -1024,12 +1029,147 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
       
       };
 
-    $scope.next2 = function() {
-		$(window).scrollTop(0);
-        $scope.tab2 = false;
-        $scope.tab3 = true;
+      $scope.next2 = function () {
+		// $(window).scrollTop(0);
+		// $scope.tab2 = false;
+		// $scope.tab3 = true;
+		//wrong
+		var resonSet = [];
+		if ($scope.feedback.reason) {
+			console.log($scope.feedback.reason);
+			angular.forEach($scope.feedback.reason, function (value, key) {
+				if (value === true) {
+					resonSet.push(key);
+				}
+			})
 
-    }
+		}
+		angular.forEach(
+			$scope.feedback.reasonSet,
+			function (reasonValue, reasonKey) {
+			  for (let key in reasonValue) {
+				$scope.feedback.reason[key] = reasonValue[key];
+			  }
+			}
+		  );
+
+		var commentSet = [];
+		if ($scope.feedback.comment) {
+			console.log($scope.feedback.comment);
+			angular.forEach($scope.feedback.comment, function (value, key) {
+				if (value.length > 0) {
+					commentSet.push(key);
+				}
+			})
+
+		}
+
+        angular.forEach(
+			$scope.feedback.commentSet,
+			function (reasonValue, reasonKey) {
+				for (let key in reasonValue) {
+					$scope.feedback.comment[key] = reasonValue[key];
+				}
+			}
+		);
+		// console.log(commentSet);
+
+
+		// console.log(resonSet);
+		// console.log($scope.feedback);
+		// console.log($scope.question_set);
+		// console.log($scope.questioset);
+		var isValid = false;
+		var isValid_form = true;
+
+		angular.forEach($scope.questioset, function (value, key) {
+			var question = value.question;
+			angular.forEach(question, function (qvalue, qkey) {
+				if (qvalue.valuetext > 0) {
+					isValid = true;
+				}
+			})
+		})
+		//CHECK FOR ANY Question selected or not
+		if (isValid == false) {
+			alert('Please rate the questions to proceed.');
+			isValid_form = false;
+			return false;
+		}
+		//CHECK for Value where 1 / 2
+		angular.forEach($scope.questioset, function (value, key) {
+			var question = value.question;
+			angular.forEach(question, function (qvalue, qkey) {
+				if (qvalue.valuetext == 1 || qvalue.valuetext == 2) {
+
+					var isvalid_negative = false;
+		
+					// angular.forEach($scope.feedback.comment, function (crow, cKey) {
+					//   if (cKey == qvalue.type && (crow != "" || crow != null)) {
+					// 	isvalid_negative = true;
+					//   }
+					// });
+		
+					angular.forEach(qvalue.negative, function (row, rowKey) {
+					  angular.forEach($scope.feedback.reason, function (r, rk) {
+						if (row.shortkey === rk && r === true) {
+						  isvalid_negative = true;
+						}
+					  });
+					});
+		
+					// angular.forEach(qvalue.average, function (row, rowKey) {
+					//   angular.forEach($scope.feedback.reason, function (r, rk) {
+					// 	if (row.shortkey === rk && r === true) {
+					// 	  isvalid_negative = true;
+					// 	}
+					//   });
+					// });
+		
+					// angular.forEach(qvalue.poor, function (row, rowKey) {
+					//   angular.forEach($scope.feedback.reason, function (r, rk) {
+					// 	if (row.shortkey === rk && r === true) {
+					// 	  isvalid_negative = true;
+					// 	}
+					//   });
+					// });
+		
+					// angular.forEach(qvalue.good, function (row, rowKey) {
+					//   angular.forEach($scope.feedback.reason, function (r, rk) {
+					//     if (row.shortkey === rk && r === true) {
+					//       isvalid_negative = true;
+					//     }
+					//   });
+					// });
+		
+					// angular.forEach(qvalue.excellent, function (row, rowKey) {
+					//   angular.forEach($scope.feedback.reason, function (r, rk) {
+					//     if (row.shortkey === rk && r === true) {
+					//       isvalid_negative = true;
+					//     }
+					//   });
+					// });
+		
+					if (isvalid_negative == false) {
+					  alert(
+						"Please select your reason for giving a negative rating in " +
+						  qvalue.question
+					  );
+					  isValid_form = false;
+					  return false; 
+					}
+				  }
+			})
+		})
+		if (isValid_form == true) {
+			$(window).scrollTop(0);
+			$scope.tab2 = false;
+			$scope.tab3 = true;
+		}
+
+	};
+
+    
     $scope.prev1 = function() {
         $scope.tab1 = true;
         $scope.tab2 = false;
@@ -1301,34 +1441,62 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
     }
 	
 	
-	$scope.questionvalueset = function(v,key,q){
+	$scope.feedback.reasonSet = {};
+    $scope.feedback.reason = {};
+
+    $scope.feedback.commentSet = {};
+	$scope.feedback.comment = {};
+
+
+	$scope.questionvalueset = function (v, key, q) {
 		$rootScope.positivefeedback = true;
 		q.valuetext = v;
+		//wrong
+		if ($scope.feedback[key] != v) {
+			if ($scope.feedback.reasonSet[q.type]) {
+			  $scope.feedback.reasonSet[q.type] = {};
+			} else {
+			  $scope.feedback.reasonSet[q.type] = {};
+			}
+		  }
+
+          if ($scope.feedback[key] != v) {
+			if ($scope.feedback.commentSet[q.type]) {
+				$scope.feedback.commentSet[q.type] = {};
+				
+			} else {
+				$scope.feedback.commentSet[q.type] = {};
+				
+			}
+		}
+
 		$scope.feedback[key] = v;
 		console.log($scope.feedback);
 		$rootScope.overallScore[key] = v;
 		$scope.overallSum($rootScope.overallScore);
 		$scope.showerrorbox = false;
+
 		angular.forEach($scope.questioset, function (questioncat, kcat) {
-			   $scope.questioset[kcat].errortitle = false;
+			$scope.questioset[kcat].errortitle = false;
 		});
-		angular.forEach($scope.feedback, function (value, k) { 
-           angular.forEach($scope.questioset, function (questioncat, kcat) {
-			  
-			   angular.forEach(questioncat.question, function (questionset, kq) {
-				   if(k == questionset.shortkey){
-					   if(value == 1 || value == 2){
-						   console.log(questioncat);
-						   $scope.questioset[kcat].errortitle = true;
-						   $scope.showerrorbox = true;
-						   $rootScope.positivefeedback = false
-						   //$scope.$apply();
-					   }
-				   }
-			   })	
-		   })			   
-        });
-		
+		angular.forEach($scope.feedback, function (value, k) {
+			angular.forEach($scope.questioset, function (questioncat, kcat) {
+
+				angular.forEach(questioncat.question, function (questionset, kq) {
+					console.log(questionset.shortkey);
+					if (k == questionset.shortkey) {
+						if (value == 1 || value == 2) {
+							console.log(questioncat);
+							$scope.questioset[kcat].errortitle = true;
+							$scope.showerrorbox = true;
+							$rootScope.positivefeedback = false
+							//$scope.$apply();
+						}
+					}
+				})
+			})
+		});
+
 	}
 	
 	$scope.questionset = function(){
