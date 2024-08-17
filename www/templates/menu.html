@@ -1,35 +1,57 @@
- <div class="user-panel">
-        <div class="pull-left image">
-          <img src="dist/img/user.png" class="img-circle" alt="User Image">
-        </div>
-        <div class="pull-left info">
-          <p>{{profile.username}}</p>
-          <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
-        </div>
-      </div>
+<div class="user-panel">
+    <div style="padding-top: 15px; padding-bottom: 15px; " class="pull-left image">
+        <img  src="dist/img/user5.png" class="img-circle" alt="User Image">
+    </div>
+    <div style="padding: 10px 0px 0px 10px;" class="pull-left info">
+   <p style="font-size: 12px;">{{profilen.data.name}}</p>
+  <p style="font-size: 12px;">{{profilen.data.email}}</p>
+ 
+    </div>
+</div>
 <ul class="sidebar-menu" data-widgetr="tree">
-        <li class="header">MAIN NAVIGATION</li>
-        <li class="active treeview" >
-            <a href="#!/about" ng-click="hidemenu()"><i class="fa fa-circle-o"></i> About Us</a>
-        </li>
-		<li class="active treeview" >
-            <a href="#!/setuppage" ng-click="hidemenu()" class="setup"><i class="fa fa-circle-o"></i>Refresh Data</a>
-        </li>
-		<li class="active treeview" >
-            <a href="#!/updateapk" ng-click="hidemenu()" class="updateapk"><i class="fa fa-circle-o"></i>Update App</a>
-        </li>
-	
-		<li class="active treeview">
-            <a href="#!/support" ng-click="hidemenu()"><i class="fa fa-circle-o"></i> QR code </a>
-        </li>
-		<li class="active treeview">
-				<a href="#!/term_condition" ng-click="hidemenu()"><i class="fa fa-circle-o"></i> Terms & Condition</a>
-		</li>
-		<li class="active treeview">
-            <a href="#!/contact_us" ng-click="hidemenu()"><i class="fa fa-circle-o"></i> Contact Us</a>
-        </li>
-		
-		<li class="active treeview">
+    <li></li>
+    <li class="active treeview">
+        <a href="#!/home" ng-click="hidemenu()" ><i class="fa fa-home"></i>Home</a>
+    </li>
+    <li class="active treeview">
+        <a href="#!/dash_insights" ng-click="hidemenu()"><i class="fa fa-dashboard"></i>Dashboard Insights</a>
+    </li>
+    <li class="active treeview">
+        <a href="#!/setuppage" ng-click="hidemenu()"><i class="fa fa-refresh"></i>Refresh Data</a>
+    </li>
+    <li class="active treeview">
+        <a href="#!/updateapk" ng-click="hidemenu()"><i class="fa fa-download"></i>Update App</a>
+    </li>
+    <li class="active treeview">
+        <a href="#!/support" ng-click="hidemenu()"><i class="fa fa-life-ring"></i> Support</a>
+    </li>
+    <!-- <li class="active treeview">
+        <a href="#!/faq" ng-click="hidemenu()"><i class="fa fa-question-circle"></i> FAQ</a>
+    </li> -->
+    <!-- <li class="active treeview">
+        <a href="#!/feedbackS" ng-click="hidemenu()"><i class="fa fa-comment"></i> Feedback</a>
+    </li> -->
+    <li class="active treeview">
+        <!-- <a href="#!/knowledge_article" ng-click="hidemenu()"><i class="fa fa-book"></i> Knowledge Articles</a> -->
+    </li>
+    <li class="active treeview">
+        <!-- <a href="#!/share_apk" ng-click="hidemenu()"> <i class="fa fa-info-circle"></i> Share App</a> -->
+    </li>
+    <li class="active treeview">
+        <a href="#!/about" ng-click="hidemenu()"> <i class="fa fa-info-circle"></i> About</a>
+    </li>
+    <li class="active treeview">
+        <!-- <a href="#!/term_condition" ng-click="hidemenu()"><i class="fa fa-file"></i>Terms & Condition</a> -->
+    </li>
+    <!-- <li class="active treeview">
+        <a href="https://www.efeedor.com/privacy.html" ng-click="hidemenu()"> <i class="fa fa-shield"></i> Privacy Policy</a>
+    </li> -->
+
+    <!-- <li class="active treeview">
+        <a href="#!/contact_us" ng-click="hidemenu()"><i class="fa fa-circle-o"></i> Contact Us</a>
+    </li> -->
+
+    <li class="active treeview">
             <a ng-click="logout()"><i class="fa fa-circle-o"></i> Logout</a>
         </li>
 </ul>

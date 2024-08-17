@@ -84,6 +84,9 @@ app.config(['$routeProvider', function($routeProvider) {
     when("/support", {
         templateUrl: "views/pages/support.html"
     }).
+    when("/qrscan", {
+        templateUrl: "views/pages/qrscan.html"
+    }).
 	when("/sharepage", {
         templateUrl: "views/pages/sharepage.html"
     }).
@@ -134,9 +137,24 @@ app.config(['$routeProvider', function($routeProvider) {
             controller: "interimFeedback"
 
         }).
-        when("/psr", {
-            templateUrl: "views/application/psr.html",
-            controller: "psr"
+        when("/isr", {
+            templateUrl: "views/application/isr.html",
+            controller: "isr"
+
+        }).
+        when("/adf", {
+            templateUrl: "views/application/adf.html",
+            controller: "adf"
+
+        }).
+        when("/incident", {
+            templateUrl: "views/application/incident.html",
+            controller: "incident"
+
+        }).
+        when("/grievance", {
+            templateUrl: "views/application/grievance.html",
+            controller: "grievance"
 
         }).
 	when("/patientfeedbackOp", {
@@ -201,6 +219,12 @@ app.config(['$routeProvider', function($routeProvider) {
         controller: "ApplicationCtrl"
 
     }).
+  
+    when("/dash_insights", {
+        templateUrl: "views/application/dash_insights.html",
+        controller: "ApplicationCtrl"
+
+    }).
 
     when("/credits", {
             templateUrl: "views/pages/credits.html",
@@ -214,14 +238,15 @@ app.config(['$routeProvider', function($routeProvider) {
 }]).run(['$rootScope', '$http', '$browser', '$timeout', "$route", "$location", "$window", function($rootScope, $http, $browser, $timeout, $route, $location, $window) {
     $rootScope.youimage = 'dist/img/maleavatar.png';
     //localStorage.removeItem('ehandor');
-    $rootScope.baseurl_main = 'https://development.efeedor.com/api';
-	$rootScope.weblink = 'http://development.efeedor.com/ipfeedback'; 
+    $rootScope.baseurl_main = 'https://demo.efeedor.com/api';
+    $rootScope.baseurl = 'https://demo.efeedor.com';
+	$rootScope.weblink = 'http://demo.efeedor.com/ipfeedback'; 
     //$location.path('/');
     $rootScope.loginactive = true;
     $rootScope.activesubmenu = false;
     $rootScope.loader = false;
 	$rootScope.gotoqrpage = function(){
-		$location.path('/support');
+		$location.path('/qrscan');
 	}
 	$rootScope.gotosharepage = function(){
 		$location.path('/sharepage');
@@ -339,6 +364,11 @@ app.config(['$routeProvider', function($routeProvider) {
 
     }
     $rootScope.profilen = {};
+    if(localStorage.getItem("ehandor")){
+        $rootScope.profilen = JSON.parse(localStorage.getItem('ehandor'));
+        // console.log($rootScope.profilen);
+    }
+   
     $rootScope.setinit = function() {
 
          //VISHNU: ADDED FOR LOGO OFLINE
@@ -350,9 +380,11 @@ app.config(['$routeProvider', function($routeProvider) {
         // }else{
 		// 	$location.path('/setuppage');
 		// }
-        $rootScope.loginactive = true;
+        $rootScope.loginactive = false;
         //$location.path('/profile');
         if(localStorage.getItem("ehandor")){
+            // $rootScope.profilen = JSON.parse(localStorage.getItemget('ehandor'));
+            // console.log($rootScope.profilen);
             $rootScope.loginactive = true;
             if (localStorage.getItem("setting_data")) {
                 $location.path('/profile');
@@ -412,6 +444,7 @@ app.config(['$routeProvider', function($routeProvider) {
                 //$scope.wardlist = responsedata.data;
 				localStorage.setItem("wardINT", JSON.stringify(responsedata.data));
 				$rootScope.loader = false;
+				$rootScope.setupapplicationIsr();
 				
             },
             function myError(response) {
@@ -421,6 +454,77 @@ app.config(['$routeProvider', function($routeProvider) {
         );
 		
 	}
+
+    $rootScope.setupapplicationIsr = function(){
+		//$rootScope.loader = true;
+		$http.get($rootScope.baseurl_main + '/esr_wards.php', {timeout:20000}).then(function(responsedata) {
+                //$rootScope.loader = false;
+                //$scope.wardlist = responsedata.data;
+				localStorage.setItem("wardISR", JSON.stringify(responsedata.data));
+				$rootScope.loader = false;
+				$rootScope.setupapplicationIncident();
+				
+            },
+            function myError(response) {
+				$rootScope.loader = false;
+                // alert('Internal server error');
+            }
+        );
+		
+	}
+
+    $rootScope.setupapplicationIncident = function(){
+		//$rootScope.loader = true;
+		$http.get($rootScope.baseurl_main + '/incident_wards.php', {timeout:20000}).then(function(responsedata) {
+                //$rootScope.loader = false;
+                //$scope.wardlist = responsedata.data;
+				localStorage.setItem("wardINCIDENT", JSON.stringify(responsedata.data));
+				$rootScope.loader = false;
+				$rootScope.setupapplicationGrievance();
+				
+            },
+            function myError(response) {
+				$rootScope.loader = false;
+                // alert('Internal server error');
+            }
+        );
+		
+	}
+
+    $rootScope.setupapplicationGrievance = function(){
+		//$rootScope.loader = true;
+		$http.get($rootScope.baseurl_main + '/grievance_wards.php', {timeout:20000}).then(function(responsedata) {
+                //$rootScope.loader = false;
+                //$scope.wardlist = responsedata.data;
+				localStorage.setItem("wardGRIEVANCE", JSON.stringify(responsedata.data));
+				$rootScope.loader = false;
+				
+            },
+            function myError(response) {
+				$rootScope.loader = false;
+                // alert('Internal server error');
+            }
+        );
+		
+	}
+    $rootScope.setupapplicationAdf = function(){
+		//$rootScope.loader = true;
+		$http.get($rootScope.baseurl_main + '/adf.php', {timeout:20000}).then(function(responsedata) {
+                //$rootScope.loader = false;
+                //$scope.wardlist = responsedata.data;
+				localStorage.setItem("wardADF", JSON.stringify(responsedata.data));
+				$rootScope.loader = false;
+				
+            },
+            function myError(response) {
+				$rootScope.loader = false;
+                // alert('Internal server error');
+            }
+        );
+		
+	}
+
+
     $rootScope.logo = function(){
 		//$rootScope.loader = true;
 		$http.get($rootScope.baseurl_main + '/ward.php', {timeout:20000}).then(function(responsedata) {

@@ -1,4 +1,4 @@
-const d = new Date();
+
 app.controller('interimFeedback', function ($rootScope, $scope, $http, $location) {
 	$scope.typel = 'english';
 	$scope.type2 = 'English';
@@ -56,6 +56,8 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 
 
 
+
+
 	$scope.language = function (type) {
 		$scope.typel = type;
 		$('#englishid').removeClass('btn-primary');
@@ -100,6 +102,31 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 	}, 0);
 
 
+	$scope.gobackfeedback = function () {
+		if ($scope.step0 == true) {
+			$location.path("/profile");
+		}
+		if ($scope.step1 == true) {
+			$scope.step0 = true;
+			$scope.step1 = false;
+		}
+		if ($scope.step2 == true) {
+			$scope.step1 = true;
+			$scope.step2 = false;
+		}
+		if ($scope.step3 == true) {
+			$scope.step2 = true;
+			$scope.step3 = false;
+		}
+		if ($scope.step4 == true) {
+			$scope.step3 = true;
+			$scope.step4 = false;
+		}
+		if ($scope.step5 == true) {
+			$location.path("/profile");
+		}
+
+	}
 
 	$scope.lastSelected = null;
 	$scope.setLastSelected = function (selectedOption) {

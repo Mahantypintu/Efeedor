@@ -17468,8 +17468,12 @@ app.controller(
     };
 
     $scope.gobackfeedback = function () {
-      if ($scope.tab1 == true) {
+      if ($scope.tab0 == true) {
         $location.path("/profile");
+      }
+      if ($scope.tab1 == true) {
+        $scope.tab0 = true;
+        $scope.tab1 = false;
       }
       if ($scope.tab2 == true) {
         $scope.tab1 = true;

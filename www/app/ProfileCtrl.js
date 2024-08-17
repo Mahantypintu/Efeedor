@@ -7,7 +7,10 @@ app.controller('ProfileCtrl', function($rootScope, $scope, $http, $location, $wi
     $scope.loginvar.userid = '';
     $scope.loginvar.password = '';
     $scope.profiled = {};
-	
+	if(localStorage.getItem("ehandor")){
+        $rootScope.profilen = JSON.parse(localStorage.getItem('ehandor'));
+        // console.log($rootScope.profilen);
+    }
 	$('#userid').on('focus', function() {
 		document.body.scrollTop = $(this).offset().top - 120;
 	});
@@ -31,6 +34,7 @@ app.controller('ProfileCtrl', function($rootScope, $scope, $http, $location, $wi
         $rootScope.loader = true;
 		
         $http.post($rootScope.baseurl_main + '/login.php', $scope.loginvar, {timeout:20000}).then(function(responsedata) {
+            console.log(responsedata.data);
             if (responsedata.status == 200) {
                 var response = responsedata.data;
                 $rootScope.loader = false;
@@ -63,7 +67,6 @@ app.controller('ProfileCtrl', function($rootScope, $scope, $http, $location, $wi
 								//	alert(2);
 									value.userid =$scope.loginvar.userid; 
 									$rootScope.profilen = value;
-									
 									$rootScope.adminId = $rootScope.profilen.userid;
 									$scope.profiled = $rootScope.profilen;
 									localStorage.setItem("ehandor", JSON.stringify(value));
