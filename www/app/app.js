@@ -182,9 +182,29 @@ app.config(['$routeProvider', function($routeProvider) {
         controller: "ApplicationCtrl"
 
     }).
-    when("/nursenotes", {
-        templateUrl: "views/application/nursenote/list.html",
-        controller: "NurseNotesCtrl"
+    when("/ticket_dashboard", {
+        templateUrl: "views/application/dashboard/ticket_dashboard.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/allticket_list", {
+        templateUrl: "views/application/dashboard/allticket_list.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/openticket_list", {
+        templateUrl: "views/application/dashboard/openticket_list.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/closeticket_list", {
+        templateUrl: "views/application/dashboard/closeticket_list.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/ticket_detail", {
+        templateUrl: "views/application/dashboard/ticket_detail.html",
+        controller: "ApplicationCtrl"
 
     }).
     when("/nursenotel1", {

@@ -1,0 +1,82 @@
+<div class="container">
+    <h2 class="mt-4">Ticket Detail</h2>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Patient Details</th>
+            <td>NANJEAH (T12345)</td>
+        </tr>
+        <tr>
+            <th>Ticket Details</th>
+            <td>Rated Poor for Insurance</td>
+        </tr>
+        <tr>
+            <th>Concern</th>
+            <td>Other insurance issues</td>
+        </tr>
+        <tr>
+            <th>Created On</th>
+            <td>12:42 PM, 26-09-24</td>
+        </tr>
+        <tr>
+            <th>Ticket Status</th>
+            <td>
+                <select id="ticketStatus" class="form-control" onchange="showTextbox()">
+                    <option value="Open">Open</option>
+                    <option value="Address">Address</option>
+                    <option value="Close">Close</option>
+                </select>
+                <div id="statusTextbox" style="display: none; margin-top: 10px;">
+                    <h5>Additional Details</h5>
+                    <textarea class="form-control" placeholder="Enter additional details..." rows="3"></textarea>
+                    <button type="button" class="btn btn-primary mt-2" onclick="submitDetails()">Submit</button>
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<script>
+    function showTextbox() {
+        const status = document.getElementById('ticketStatus').value;
+        const textbox = document.getElementById('statusTextbox');
+        
+        // Show or hide the textbox based on the selected status
+        if (status !== 'Open') {
+            textbox.style.display = 'block';
+        } else {
+            textbox.style.display = 'none';
+        }
+    }
+
+    function submitDetails() {
+        const textareaValue = document.querySelector('#statusTextbox textarea').value;
+        // Handle the submission logic here (e.g., send to the server)
+        alert('Submitted: ' + textareaValue); // Replace with actual submission logic
+    }
+</script>
+
+<style>
+    /* Simple styling for the table with borders */
+    .table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse; /* Collapses borders to create a single border */
+    }
+
+    th, td {
+        border: 1px solid black; /* Adds a black border to table cells */
+        padding: 8px; /* Adds padding for better spacing */
+        text-align: left; /* Aligns text to the left */
+    }
+
+    th {
+        background-color: transparent; /* Removes background color from header */
+        color: black; /* Changes text color to black */
+    }
+
+    /* Optional styling for the submit button */
+    .btn {
+        width: 100%; /* Makes the button full width */
+    }
+</style>
