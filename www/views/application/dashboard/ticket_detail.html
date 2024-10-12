@@ -1,60 +1,62 @@
-<div class="container">
+<div class="container" ng-controller="TicketCtrl" ng-init="getTicketDetail()">
     <h2 class="mt-4">Ticket Detail</h2>
 
     <table class="table table-bordered">
         <tr>
             <th>Patient Details</th>
-            <td>NANJEAH (T12345)</td>
+            <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
         </tr>
         <tr>
             <th>Ticket Details</th>
-            <td>Rated Poor for Insurance</td>
+            <td>Rated {{ ticketDetail.rating }} for {{ ticketDetail.department_name }}</td>
         </tr>
         <tr>
             <th>Concern</th>
-            <td>Other insurance issues</td>
+            <!-- Display the concern that is extracted from the datasetGroup -->
+            <td>{{ concern }}</td>
         </tr>
         <tr>
             <th>Created On</th>
-            <td>12:42 PM, 26-09-24</td>
+            <td>{{ ticketDetail.created_on | date:'hh:mm a, dd-MM-yy' }}</td>
         </tr>
         <tr>
             <th>Ticket Status</th>
             <td>
-                <select id="ticketStatus" class="form-control" onchange="showTextbox()">
-                    <option value="Open">Open</option>
-                    <option value="Address">Address</option>
-                    <option value="Close">Close</option>
-                </select>
-                <div id="statusTextbox" style="display: none; margin-top: 10px;">
-                    <h5>Additional Details</h5>
-                    <textarea class="form-control" placeholder="Enter additional details..." rows="3"></textarea>
-                    <button type="button" class="btn btn-primary mt-2" onclick="submitDetails()">Submit</button>
+                <!-- Conditionally display dropdown if status is not Closed -->
+                <div ng-if="ticketDetail.status !== 'Closed'">
+                    <select id="ticketStatus" class="form-control" ng-change="handleStatusChange()" ng-model="ticketDetail.status">
+                        <option value="Open" ng-selected="ticketDetail.status === 'Open'">Open</option>
+                        <option value="Address" ng-selected="ticketDetail.status === 'Address'">Address</option>
+                        <option value="Close" ng-selected="ticketDetail.status === 'Close'">Close</option>
+                    </select>
+
+                    <!-- Show Additional Details section for Address status -->
+                    <div style="margin-top: 10px;" ng-if="ticketDetail.status === 'Address'">
+                        <h5>Additional Details</h5>
+                        <textarea class="form-control" placeholder="Enter additional details..." rows="3" ng-model="form.additionalDetails"></textarea>
+                    </div>
+
+                    <!-- Show CAPA and Comment sections for Close status -->
+                    <div style="margin-top: 10px;" ng-if="ticketDetail.status === 'Close'">
+                        <h5>CAPA</h5>
+                        <textarea class="form-control" placeholder="Enter CAPA details..." rows="3" ng-model="form.capa"></textarea>
+
+                        <h5>Comment</h5>
+                        <textarea class="form-control" placeholder="Enter Comment..." rows="3" ng-model="form.comment"></textarea>
+                    </div>
+
+                    <button type="button" class="btn btn-primary mt-2" ng-click="submitForm()">Submit</button>
+                </div>
+
+                <!-- Display status directly if Closed -->
+                <div ng-if="ticketDetail.status === 'Closed'">
+                    Status: <strong>Closed</strong>
                 </div>
             </td>
         </tr>
     </table>
 </div>
 
-<script>
-    function showTextbox() {
-        const status = document.getElementById('ticketStatus').value;
-        const textbox = document.getElementById('statusTextbox');
-        
-        // Show or hide the textbox based on the selected status
-        if (status !== 'Open') {
-            textbox.style.display = 'block';
-        } else {
-            textbox.style.display = 'none';
-        }
-    }
-
-    function submitDetails() {
-        const textareaValue = document.querySelector('#statusTextbox textarea').value;
-        // Handle the submission logic here (e.g., send to the server)
-        alert('Submitted: ' + textareaValue); // Replace with actual submission logic
-    }
-</script>
 
 <style>
     /* Simple styling for the table with borders */

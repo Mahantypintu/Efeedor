@@ -1,9 +1,9 @@
-<div class="row">
+<div class="row" ng-controller="TicketCtrl" ng-init="ticketDashboard()" >
     <div class="col-lg-3 col-6">
 
         <div class="small-box bg-info" style="margin-top: 80px;">
             <div class="inner">
-                <h3>150</h3>
+                <h3>{{totalTicket}}</h3>
                 <p>IP-TOTAL TICKETS</p>
             </div>
             <div class="icon">
@@ -18,7 +18,7 @@
 
         <div class="small-box bg-success">
             <div class="inner">
-                <h3>100</h3>
+                <h3>{{openTicket}}</h3>
                 <p>IP-OPEN TICKETS</p>
             </div>
             <div class="icon">
@@ -32,7 +32,7 @@
 
         <div class="small-box bg-warning">
             <div class="inner">
-                <h3>50</h3>
+                <h3>{{closedTicket}}</h3>
                 <p>IP-CLOSED TICKETS</p>
             </div>
             <div class="icon">

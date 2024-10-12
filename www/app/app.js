@@ -179,12 +179,12 @@ app.config(['$routeProvider', function($routeProvider) {
         }).
     when("/handoverReport", {
         templateUrl: "views/application/handoverReport.html",
-        controller: "ApplicationCtrl"
+        controller: "TicketCtrl"
 
     }).
     when("/ticket_dashboard", {
         templateUrl: "views/application/dashboard/ticket_dashboard.html",
-        controller: "ApplicationCtrl"
+        controller: "TicketCtrl"
 
     }).
     when("/allticket_list", {
@@ -194,17 +194,17 @@ app.config(['$routeProvider', function($routeProvider) {
     }).
     when("/openticket_list", {
         templateUrl: "views/application/dashboard/openticket_list.html",
-        controller: "ApplicationCtrl"
+        controller: "TicketCtrl"
 
     }).
     when("/closeticket_list", {
         templateUrl: "views/application/dashboard/closeticket_list.html",
-        controller: "ApplicationCtrl"
+        controller: "TicketCtrl"
 
     }).
     when("/ticket_detail", {
         templateUrl: "views/application/dashboard/ticket_detail.html",
-        controller: "ApplicationCtrl"
+        controller: "TicketCtrl"
 
     }).
     when("/nursenotel1", {

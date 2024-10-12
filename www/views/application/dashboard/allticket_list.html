@@ -1,36 +1,18 @@
-<div class="card-footer" style="margin-top: 50px;">
+<div class="card-footer" ng-controller="TicketCtrl" ng-init="getAllTickets('all')" style="margin-top: 50px;">
     <!-- Start of UL container -->
     <ul class="list-group" style="list-style-type: none; padding: 0; margin: 0;">
-        <!-- First Ticket Details (as li) -->
-        <li class="card-comment" style="padding: 0; margin: 0; border: none;">
-            <a href="#!/ticket_detail" style="text-decoration: none; color: inherit;">
+        <!-- Use ng-repeat to loop through the tickets and display each one -->
+        <li class="card-comment" style="padding: 0; margin: 0; border: none;" ng-repeat="ticket in allTickets">
+            <a href="#" ng-click="ticketDetail(ticket.id)" style="text-decoration: none; color: inherit;">
                 <div class="card" style="width: 100%;">
                     <div class="card-body" style="padding: 10px;">
                         <h5 class="card-title">Ticket Details</h5>
                         <p class="card-text">
-                            <b>Patient ID:</b> <span style="font-size: 14px;">344325</span><br>
-                            <b>Patient Name:</b> <span style="font-size: 14px;">Sagar KM</span><br>
-                            <b>Concern:</b> <span style="font-size: 14px;">Other insurance issue</span><br>
-                            <b>Department:</b> <span style="font-size: 14px;">Insurance</span><br>
-                            <b>Created on:</b> <span style="font-size: 14px;">26th July 2024, 12:12 PM</span>
-                        </p>
-                    </div>
-                </div>
-            </a>
-        </li>
-
-        <!-- Second Ticket Details (as li) -->
-        <li class="card-comment" style="padding: 0; margin: 0; border: none; margin-top: 10px;">
-            <a href="#!/ticket_detail" style="text-decoration: none; color: inherit;">
-                <div class="card" style="width: 100%;">
-                    <div class="card-body" style="padding: 10px;">
-                        <h5 class="card-title">Ticket Details</h5>
-                        <p class="card-text">
-                            <b>Patient ID:</b> <span style="font-size: 14px;">34412</span><br>
-                            <b>Patient Name:</b> <span style="font-size: 14px;">Pintu M</span><br>
-                            <b>Concern:</b> <span style="font-size: 14px;">Other admission issue</span><br>
-                            <b>Department:</b> <span style="font-size: 14px;">Admission</span><br>
-                            <b>Created on:</b> <span style="font-size: 14px;">26th July 2024, 10:12 AM</span>
+                            <b>Patient ID:</b> <span style="font-size: 14px;">{{ ticket.patientid }}</span><br>
+                            <b>Patient Name:</b> <span style="font-size: 14px;">{{ ticket.dataset.name || 'Unknown' }}</span><br>
+                            <b>Concern:</b> <span style="font-size: 14px;">{{ getConcern(ticket.dataset) }}</span><br>
+                            <b>Department:</b> <span style="font-size: 14px;">{{ ticket.departmentName }}</span><br>
+                            <b>Created on:</b> <span style="font-size: 14px;">{{ ticket.created_on | date:'dd MMMM yyyy, hh:mm a' }}</span>
                         </p>
                     </div>
                 </div>
