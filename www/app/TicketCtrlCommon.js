@@ -72,7 +72,7 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
 
 $scope.ticketDetail = function(ticketId){
     localStorage.setItem('ticketId',ticketId); 
-    $location.path('#!/ticket_detail');
+    
 }
 
     // Function to fetch the details of a ticket based on ticketId

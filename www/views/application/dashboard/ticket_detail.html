@@ -23,21 +23,21 @@
             <th>Ticket Status</th>
             <td>
                 <!-- Conditionally display dropdown if status is not Closed -->
-                <div ng-if="ticketDetail.status !== 'Closed'">
+                <div >
                     <select id="ticketStatus" class="form-control" ng-change="handleStatusChange()" ng-model="ticketDetail.status">
                         <option value="Open" ng-selected="ticketDetail.status === 'Open'">Open</option>
-                        <option value="Address" ng-selected="ticketDetail.status === 'Address'">Address</option>
-                        <option value="Close" ng-selected="ticketDetail.status === 'Close'">Close</option>
+                        <option value="Addressed" ng-selected="ticketDetail.status === 'Addressed'">Address</option>
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'">Close</option>
                     </select>
 
                     <!-- Show Additional Details section for Address status -->
-                    <div style="margin-top: 10px;" ng-if="ticketDetail.status === 'Address'">
+                    <div style="margin-top: 10px;" ng-if="ticketDetail.status === 'Addressed'">
                         <h5>Additional Details</h5>
                         <textarea class="form-control" placeholder="Enter additional details..." rows="3" ng-model="form.additionalDetails"></textarea>
                     </div>
 
                     <!-- Show CAPA and Comment sections for Close status -->
-                    <div style="margin-top: 10px;" ng-if="ticketDetail.status === 'Close'">
+                    <div style="margin-top: 10px;" ng-if="ticketDetail.status === 'Closed'">
                         <h5>CAPA</h5>
                         <textarea class="form-control" placeholder="Enter CAPA details..." rows="3" ng-model="form.capa"></textarea>
 
