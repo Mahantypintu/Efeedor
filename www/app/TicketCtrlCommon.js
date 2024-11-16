@@ -36,9 +36,10 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
     $scope.getAllTickets = function(section) {
         $rootScope.loader = true; // Start loader before sending the request
         console.log('Fetching tickets for section:', section); // Replaced alert with console log
-    
+        $scope.ticketType = localStorage.getItem('ticketType');
+        $rootScope.SectionStatus = localStorage.getItem('ticketType');
         // Make HTTP POST request to fetch tickets
-        $http.post($rootScope.baseurl_main + '/allTickets.php', {'module': 'IP', 'section': section})
+        $http.post($rootScope.baseurl_main + '/allTickets.php', {'module': 'IP', 'section': section,'status':$scope.ticketType})
             .then(function(response) {
                 // Check if the response contains expected data
                 if (response && response.data) {
@@ -75,6 +76,13 @@ $scope.ticketDetail = function(ticketId){
     
 }
 
+$scope.setTicketType = function(ticketType){
+    localStorage.setItem('ticketType',ticketType); 
+    
+}
+
+
+
     // Function to fetch the details of a ticket based on ticketId
 $scope.getTicketDetail = function() {
         $rootScope.loader = true; // Start loader
@@ -83,7 +91,9 @@ $scope.getTicketDetail = function() {
             .then(function(response) {
                 const data = response.data;
                 $scope.ticketDetail = data.ticketDetail; // Assuming 'ticketDetail' contains the detailed info
-
+                if($scope.ticketDetail.status == 'Closed'){
+                    $rootScope.SectionStatus == 'CLOSED';
+                }
                  // Extract concern from the datasetGroup (handling dynamic keys)
                 if ($scope.ticketDetail.datasetGroup && $scope.ticketDetail.datasetGroup.comment) {
                     // Loop through the keys in comment object and extract values dynamically
@@ -126,6 +136,7 @@ $scope.getTicketDetail = function() {
             .then(function(response) {
                 // Handle the success response
                 alert('Form submitted successfully');
+                $location.path("/ticket_list_ip");
             })
             .catch(function(error) {
                 // Handle error
