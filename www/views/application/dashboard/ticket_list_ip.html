@@ -14,7 +14,7 @@
                         <p class="card-text">
                             <b>Patient ID:</b> <span style="font-size: 14px;">{{ ticket.patientid }}</span><br>
                             <b>Patient Name:</b> <span style="font-size: 14px;">{{ ticket.dataset.name || 'Unknown' }}</span><br>
-                            <b>Concern:</b> <span style="font-size: 14px;">{{ getConcern(ticket.dataset) }}</span><br>
+                            <b>Concern:</b> <span style="font-size: 14px;">{{ ticket.reasonText }}</span><br>
                             <b>Department:</b> <span style="font-size: 14px;">{{ ticket.departmentName }}</span><br>
                             <b>Created on:</b> <span style="font-size: 14px;">{{ ticket.created_on | date:'dd MMMM yyyy, hh:mm a' }}</span>
                         </p>

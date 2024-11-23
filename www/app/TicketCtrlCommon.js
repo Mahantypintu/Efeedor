@@ -87,12 +87,13 @@ $scope.setTicketType = function(ticketType){
 $scope.getTicketDetail = function() {
         $rootScope.loader = true; // Start loader
         const ticketId = localStorage.getItem('ticketId'); 
+        $rootScope.SectionStatus = 'OPEN';
         $http.post($rootScope.baseurl_main + '/ticketDetail.php', {'module':'IP',ticketId: ticketId })
             .then(function(response) {
                 const data = response.data;
                 $scope.ticketDetail = data.ticketDetail; // Assuming 'ticketDetail' contains the detailed info
                 if($scope.ticketDetail.status == 'Closed'){
-                    $rootScope.SectionStatus == 'CLOSED';
+                    $rootScope.SectionStatus = 'CLOSED';
                 }
                  // Extract concern from the datasetGroup (handling dynamic keys)
                 if ($scope.ticketDetail.datasetGroup && $scope.ticketDetail.datasetGroup.comment) {
