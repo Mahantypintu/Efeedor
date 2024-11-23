@@ -1,0 +1,85 @@
+<div class="card-footer" ng-controller="TicketCtrl" ng-init="getAllTickets('all')" style="margin-top: 50px;">
+    <!-- Conditional rendering based on the allTickets array -->
+    <ul class="list-group" style="list-style-type: none; padding: 0; margin: 0;">
+        <!-- Show "No Ticket Found" when allTickets is empty -->
+        <li class="text-center" style="padding: 20px; color: #6c757d;" ng-if="!allTickets || allTickets.length === 0">
+            No Ticket Found
+        </li>
+        <!-- Loop through tickets if available -->
+        <li class="card-comment" style="padding: 0; margin: 0; border: none;" ng-repeat="ticket in allTickets">
+            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)" style="text-decoration: none; color: inherit;">
+                <div class="card" style="width: 100%;">
+                    <div class="card-body" style="padding: 10px;">
+                        <h5 class="card-title">Ticket Details</h5>
+                        <p class="card-text">
+                            <b>Patient ID:</b> <span style="font-size: 14px;">{{ ticket.patientid }}</span><br>
+                            <b>Patient Name:</b> <span style="font-size: 14px;">{{ ticket.dataset.name || 'Unknown' }}</span><br>
+                            <b>Concern:</b> <span style="font-size: 14px;">{{ getConcern(ticket.dataset) }}</span><br>
+                            <b>Department:</b> <span style="font-size: 14px;">{{ ticket.departmentName }}</span><br>
+                            <b>Created on:</b> <span style="font-size: 14px;">{{ ticket.created_on | date:'dd MMMM yyyy, hh:mm a' }}</span>
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<style>
+    .card-footer {
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+        border-radius: 0;
+    }
+
+    .list-group {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .card-comment {
+        padding: 0;
+        margin: 0;
+        border: none;
+        width: 100%;
+    }
+
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        width: 100%;
+    }
+
+    .card-body {
+        padding: 10px;
+    }
+
+    .card-title {
+        font-size: 18px;
+        color: #007bff;
+        margin-bottom: 10px;
+        text-align: left;
+    }
+
+    .card-text {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #343a40;
+        margin-bottom: 0;
+        text-align: left;
+    }
+
+    .card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .text-center {
+        text-align: center;
+        font-size: 16px;
+    }
+</style>

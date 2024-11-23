@@ -1,0 +1,51 @@
+<div class="row" ng-controller="TicketCtrl" ng-init="ticketDashboard()" >
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-info" style="margin-top: 80px;">
+            <div class="inner">
+                <h3>{{totalTicket}}</h3>
+                <p>IP-TOTAL TICKETS</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-bag"></i>
+            </div>
+            <a href="#!/ticket_list_isr" ng-click="setTicketType('ALL')" class="small-box-footer">Explore <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-success">
+            <div class="inner">
+                <h3>{{openTicket}}</h3>
+                <p>IP-OPEN TICKETS</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="#!/ticket_list_isr"  ng-click="setTicketType('OPEN')" class="small-box-footer">Explore<i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-warning">
+            <div class="inner">
+                <h3>{{closedTicket}}</h3>
+                <p>IP-CLOSED TICKETS</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-person-add"></i>
+            </div>
+            <a href="#!/ticket_list_isr" ng-click="setTicketType('CLOSED')" class="small-box-footer">Explore<i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+
+</div>
+
+<style>
+
+</style>

@@ -12,7 +12,6 @@
         </tr>
         <tr>
             <th>Concern</th>
-            <!-- Display the concern that is extracted from the datasetGroup -->
             <td>{{ concern }}</td>
         </tr>
         <tr>
@@ -22,64 +21,124 @@
         <tr>
             <th>Ticket Status</th>
             <td>
-                <!-- Conditionally display dropdown if status is not Closed -->
-                <div >
-                    <select ng-disabled="SectionStatus != 'CLOSED'" id="ticketStatus" class="form-control" ng-change="handleStatusChange()" ng-model="ticketDetail.status">
+                <div>
+                    <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
                         <option value="Open" ng-selected="ticketDetail.status === 'Open'">Open</option>
-                        <option value="Addressed" ng-selected="ticketDetail.status === 'Addressed'">Address</option>
-                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'">Close</option>
+                        <option value="Address" ng-selected="ticketDetail.status === 'Addressed'">Address</option>
+                        <option value="Close" ng-selected="ticketDetail.status === 'Closed'">Close</option>
                     </select>
-
-                    <!-- Show Additional Details section for Address status -->
-                    <div style="margin-top: 10px;" ng-if="ticketDetail.status === 'Addressed'">
-                        <h5>Additional Details</h5>
-                        <textarea class="form-control" placeholder="Enter additional details..." rows="3" ng-model="form.additionalDetails"></textarea>
-                    </div>
-                    <div ng-show="SectionStatus != 'CLOSED'">
-                    <!-- Show CAPA and Comment sections for Close status -->
-                    <div style="margin-top: 10px;" ng-if="ticketDetail.status === 'Closed'">
-                        <h5>CAPA</h5>
-                        <textarea class="form-control" placeholder="Enter CAPA details..." rows="3" ng-model="form.capa"></textarea>
-
-                        <h5>Comment</h5>
-                        <textarea class="form-control" placeholder="Enter Comment..." rows="3" ng-model="form.comment"></textarea>
-                    </div>
-
-                    <button type="button" class="btn btn-primary mt-2" ng-click="submitForm()">Submit</button>
-                    </div>
-                </div>
-
-                <!-- Display status directly if Closed -->
-                <div ng-if="ticketDetail.status === 'Closed'">
-                    Status: <strong>Closed</strong>
                 </div>
             </td>
         </tr>
     </table>
+
+    <!-- Address Section (When status is Addressed and not submitted) -->
+    <div class="status-section" ng-if="ticketDetail.status === 'Addressed'" style="margin-left:7px;">
+        <h5>Address this ticket</h5>
+        <textarea class="form-control" placeholder="Please enter your initial response message" rows="3" ng-model="form.addressDetails"></textarea>
+        <div style="text-align: center; margin-top: 15px;">
+            <button type="button" class="btn btn-success" ng-click="submitAddress()">Submit</button>
+        </div>
+    </div>
+
+    <!-- RCA and CAPA Section (When status is Closed and not submitted) -->
+    <div class="status-section" ng-if="ticketDetail.status === 'Closed'" style="margin-left:7px;">
+        <h5>Please submit an RCA and CAPA to close this ticket</h5>
+        <textarea class="form-control mb-3" placeholder="Enter an RCA (Root Cause Analysis)" rows="4" ng-model="form.rca"></textarea>
+        <textarea class="form-control mb-3" placeholder="Enter CAPA (Corrective Action and Preventive Action)" rows="4" ng-model="form.capa"></textarea>
+        <div style="text-align: center;">
+            <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+        </div>
+    </div>
+    <div ng-if="ticketDetail.status === 'Closed'">
+        Status: <strong>Closed</strong>
+    </div>
+    <div ng-if="ticketDetail.status === 'Addressed'">
+        Status: <strong>Addressed</strong>
+    </div>
 </div>
+
+<script>
+    
+    $scope.submitAddress = function () {
+        if ($scope.form.addressDetails) {
+            alert("Address submitted successfully!");
+            $scope.form.addressSubmitted = true;
+            $scope.form.addressDetails = ''; // Clear the input
+        } else {
+            alert("Please enter an address message.");
+        }
+    };
+
+    $scope.submitForm = function () {
+        if ($scope.form.rca && $scope.form.capa) {
+            alert("RCA and CAPA submitted successfully!");
+            $scope.form.closeSubmitted = true;
+            $scope.form.rca = '';
+            $scope.form.capa = '';
+        } else {
+            alert("Please enter both RCA and CAPA.");
+        }
+    };
+
+    
+</script>
 
 
 <style>
-    /* Simple styling for the table with borders */
     .table {
         width: 100%;
         margin-top: 20px;
-        border-collapse: collapse; /* Collapses borders to create a single border */
+        border-collapse: collapse;
     }
 
     th, td {
-        border: 1px solid black; /* Adds a black border to table cells */
-        padding: 8px; /* Adds padding for better spacing */
-        text-align: left; /* Aligns text to the left */
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
     }
 
     th {
-        background-color: transparent; /* Removes background color from header */
-        color: black; /* Changes text color to black */
+        background-color: transparent;
+        color: black;
     }
 
-    /* Optional styling for the submit button */
     .btn {
-        width: 100%; /* Makes the button full width */
+        width: 350px;
+    }
+
+    .btn-success {
+        width: auto;
+    }
+
+    .status-section {
+        margin-top: 20px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+        margin-left: 0;
+        margin-bottom: 0;
+    }
+
+    .status-section h5 {
+        margin: 0 0 15px;
+        text-align: left;
+        background-color: #d3d3d3;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .status-section textarea {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .status-section button {
+        display: block;
+        margin: 0 auto;
     }
 </style>
+
+
+

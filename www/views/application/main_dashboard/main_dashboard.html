@@ -1,0 +1,67 @@
+<div class="row" ng-controller="TicketCtrl" ng-init="ticketDashboard()" >
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-info" style="margin-top: 80px;">
+            <div class="inner">
+                
+                <p>IP DASHBOARD</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-bag"></i>
+            </div>
+            <a href="#!/ticket_dashboard" ng-click="setTicketType('ALL')" class="small-box-footer">Explore <i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-success">
+            <div class="inner">
+                
+                <p>OP DASHBOARD</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+            <a href="#!/op_ticket_dashboard"  ng-click="setTicketType('ALL')" class="small-box-footer">Explore<i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-warning">
+            <div class="inner">
+            
+                <p>PATIENT COMPLAINT DASHBOARD</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-person-add"></i>
+            </div>
+            <a href="#!/pcf_ticket_dashbaord" ng-click="setTicketType('ALL')" class="small-box-footer">Explore<i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-warning">
+            <div class="inner">
+            
+                <p>INTERNAL REQUEST DASHBOARD</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-person-add"></i>
+            </div>
+            <a href="#!/isr_ticket_dashbaord" ng-click="setTicketType('ALL')" class="small-box-footer">Explore<i
+                    class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+
+</div>
+
+<style>
+
+
+</style>
