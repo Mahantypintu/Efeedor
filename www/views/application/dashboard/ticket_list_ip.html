@@ -7,22 +7,37 @@
         </li>
         <!-- Loop through tickets if available -->
         <li class="card-comment" style="padding: 0; margin: 0; border: none;" ng-repeat="ticket in allTickets">
-            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)" style="text-decoration: none; color: inherit;">
+            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)"
+                style="text-decoration: none; color: inherit;">
                 <div class="card" style="width: 100%;">
                     <div class="card-body" style="padding: 10px;">
                         <h5 class="card-title">Ticket Details</h5>
                         <p class="card-text">
-                            <b>Patient ID:</b> <span style="font-size: 14px;">{{ ticket.patientid }}</span><br>
-                            <b>Patient Name:</b> <span style="font-size: 14px;">{{ ticket.dataset.name || 'Unknown' }}</span><br>
-                            <b>Concern:</b> <span style="font-size: 14px;">{{ ticket.reasonText }}</span><br>
-                            <b>Department:</b> <span style="font-size: 14px;">{{ ticket.departmentName }}</span><br>
-                            <b>Created on:</b> <span style="font-size: 14px;">{{ ticket.created_on | date:'dd MMMM yyyy, hh:mm a' }}</span>
+                            <i class="fa fa-user"></i> <b>Patient ID:</b> <span style="font-size: 14px;">{{
+                                ticket.patientid }}</span><br>
+                            <i class="fa fa-user-circle"></i> <b>Patient Name:</b> <span style="font-size: 14px;">{{
+                                ticket.dataset.name || 'Unknown'
+                                }}</span><br>
+                            <i class="fa fa-question-circle"></i> <b>Concern:</b> <span style="font-size: 14px;">{{
+                                ticket.reasonText }}</span><br>
+                            <i class="fa fa-building"></i> <b>Department:</b> <span style="font-size: 14px;">{{
+                                ticket.departmentName }}</span><br>
+                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span style="font-size: 14px;">{{
+                                ticket.created_on | date:'dd MMMM yyyy,
+                                hh:mm a' }}</span>
                         </p>
                     </div>
                 </div>
             </a>
         </li>
     </ul>
+
+    <div >
+        <a href="#!/ticket_dashboard">
+            <button class="btn btn-primary" style="text-align: left;width: 70px;margin-left: 10px; margin-top: 130px; font-size: 18px;">Back</button>
+        </a>
+    </div>
+
 </div>
 
 <style>
@@ -41,21 +56,30 @@
 
     .card-comment {
         padding: 0;
-        margin: 0;
+        margin: 10px 0;
+        /* Added margin for spacing between cards */
         border: none;
         width: 100%;
     }
 
     .card {
         border: 1px solid #dee2e6;
-        border-radius: 5px;
+        border-radius: 8px;
         overflow: hidden;
-        transition: transform 0.2s, box-shadow 0.2s;
         width: 100%;
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
     }
 
     .card-body {
         padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        /* Ensures content fills the space */
+        flex-grow: 1;
+        /* Makes sure content is adjustable */
     }
 
     .card-title {
@@ -75,11 +99,35 @@
 
     .card:hover {
         transform: scale(1.02);
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        /* Optional if you still want some hover effect */
+        box-shadow: none;
+        /* Removed box shadow */
     }
 
     .text-center {
         text-align: center;
         font-size: 16px;
+        color: #6c757d;
+    }
+
+    .card-text b {
+        font-weight: bold;
+    }
+
+    .card-text span {
+        font-size: 14px;
+    }
+
+    /* Style for Font Awesome 4 icons */
+    .card-text i {
+        margin-right: 5px;
+        /* Reduced space between icon and text */
+        color: #2d2e30;
+    }
+
+    .card-text .fa {
+        font-size: 16px;
+        /* Adjusted icon size */
+        vertical-align: middle;
     }
 </style>

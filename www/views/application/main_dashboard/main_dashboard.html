@@ -1,10 +1,10 @@
 <div class="row" ng-controller="TicketCtrl" ng-init="ticketDashboard()" >
     <div class="col-lg-3 col-6">
 
-        <div class="small-box bg-info" style="margin-top: 80px;">
+        <div class="small-box bg-info" style="margin-top: 80px;height: 120px;">
             <div class="inner">
                 
-                <p>IP DASHBOARD</p>
+                <p style="font-size: 16px;">IP DASHBOARD</p>
             </div>
             <div class="icon">
                 <i class="ion ion-bag"></i>
@@ -16,10 +16,10 @@
 
     <div class="col-lg-3 col-6">
 
-        <div class="small-box bg-success">
+        <div class="small-box bg-success" style="margin-top: -4px;height: 120px;">
             <div class="inner">
                 
-                <p>OP DASHBOARD</p>
+                <p style="font-size: 16px;">OP DASHBOARD</p>
             </div>
             <div class="icon">
                 <i class="ion ion-stats-bars"></i>
@@ -30,10 +30,10 @@
 
     <div class="col-lg-3 col-6">
 
-        <div class="small-box bg-warning">
+        <div class="small-box bg-warning" style="margin-top: -4px;height: 120px;">
             <div class="inner">
             
-                <p>PATIENT COMPLAINT DASHBOARD</p>
+                <p style="font-size: 16px;">PATIENT COMPLAINT DASHBOARD</p>
             </div>
             <div class="icon">
                 <i class="ion ion-person-add"></i>
@@ -45,10 +45,10 @@
 
     <div class="col-lg-3 col-6">
 
-        <div class="small-box bg-warning">
+        <div class="small-box bg-primary" style="margin-top: -4px;height: 120px;">
             <div class="inner">
             
-                <p>INTERNAL REQUEST DASHBOARD</p>
+                <p style="font-size: 16px;">INTERNAL REQUEST DASHBOARD</p>
             </div>
             <div class="icon">
                 <i class="ion ion-person-add"></i>
@@ -61,7 +61,119 @@
 
 </div>
 
+<div >
+    <a href="#!/profile">
+        <button class="btn btn-primary" style="text-align: left;width: 70px;margin-left: 12px; margin-top: 130px; font-size: 18px;">Back</button>
+    </a>
+</div>
+
 <style>
+    /* Ensure proper padding and margin for responsiveness */
+    .row {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
 
+    .col-6 {
+        padding: 10px;
+        flex: 0 0 48%; 
+        max-width: 48%;
+        box-sizing: border-box;
+    }
 
+    /* Small box styling */
+    .small-box {
+        position: relative;
+        display: flex;
+        flex-direction: column; /* Align items vertically */
+        justify-content: space-between; 
+        padding: 20px;
+        border-radius: 3px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        margin-bottom: 20px;
+        height: 200px; /* Set fixed height for consistency */
+    }
+
+    .small-box:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .small-box p {
+        font-size: 18px;
+        font-weight: bold;
+        color: #fff; /* White text */
+        margin: 0;
+        padding: 0;
+    }
+
+    .small-box .inner {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        flex-grow: 1; /* Allow the inner content to expand and push footer down */
+    }
+
+    .small-box .icon {
+        position: absolute;
+        top: -10px;
+        right: 10px;
+        font-size: 50px;
+        color: #fff; /* White icon color */
+    }
+
+    .small-box-footer {
+        display: block;
+        padding: 10px;
+        background: rgba(0, 0, 0, 0.1);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 0 0 10px 10px;
+        margin-top: 10px;
+        transition: background-color 0.3s ease;
+        text-align: center;
+    }
+
+    .small-box-footer:hover {
+        background-color: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Different background colors for each box */
+    .bg-info {
+        background-color: #095c77; /* Light Blue */
+    }
+
+    .bg-success {
+        background-color: #15b815; /* Light Green */
+    }
+
+    .bg-warning {
+        background-color: #e7d31c; /* Light Yellow */
+    }
+
+    .bg-primary {
+        background-color: #3434d3; /* Navy Blue */
+    }
+
+    /* Adjust layout for mobile screens */
+    @media screen and (max-width: 768px) {
+        .col-6 {
+            flex: 0 0 100%; /* Make each box take 100% width on small screens */
+            max-width: 100%;
+        }
+
+        .row {
+            justify-content: center; /* Centering the boxes */
+        }
+
+        .small-box {
+            margin-top: 20px; /* Ensure there is space between each box */
+        }
+    }
 </style>
+
