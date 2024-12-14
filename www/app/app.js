@@ -333,6 +333,7 @@ app.config(['$routeProvider', function($routeProvider) {
     $rootScope.loginactive = true;
     $rootScope.activesubmenu = false;
     $rootScope.loader = false;
+    $rootScope.TicketDepartment = 'IP';
 	$rootScope.gotoqrpage = function(){
 		$location.path('/qrscan');
 	}

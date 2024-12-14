@@ -8,12 +8,17 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
     }
 	
 	
-
+   
+    $scope.change_department = function(department) {
+        $rootScope.TicketDepartment = department;
+        $scope.ticketDashboard();
+        // Add your logic here based on the selected department
+    };
 
     $scope.ticketDashboard = function() {
         $rootScope.loader = true;
         
-        $http.post($rootScope.baseurl_main + '/ticketDashboard.php', {'module':'IP'})
+        $http.post($rootScope.baseurl_main + '/ticketDashboard.php', {'module':$rootScope.TicketDepartment})
             .then(function(response) {
                 // Assuming response contains an object with the keys: totalTicket, openTicket, closedTicket
                 const data = response.data;
@@ -39,7 +44,7 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
         $scope.ticketType = localStorage.getItem('ticketType');
         $rootScope.SectionStatus = localStorage.getItem('ticketType');
         // Make HTTP POST request to fetch tickets
-        $http.post($rootScope.baseurl_main + '/allTickets.php', {'module': 'IP', 'section': section,'status':$scope.ticketType})
+        $http.post($rootScope.baseurl_main + '/allTickets.php', {'module':$rootScope.TicketDepartment, 'section': section,'status':$scope.ticketType})
             .then(function(response) {
                 // Check if the response contains expected data
                 if (response && response.data) {
@@ -88,7 +93,7 @@ $scope.getTicketDetail = function() {
         $rootScope.loader = true; // Start loader
         const ticketId = localStorage.getItem('ticketId'); 
         $rootScope.SectionStatus = 'OPEN';
-        $http.post($rootScope.baseurl_main + '/ticketDetail.php', {'module':'IP',ticketId: ticketId })
+        $http.post($rootScope.baseurl_main + '/ticketDetail.php', {'module':$rootScope.TicketDepartment,ticketId: ticketId })
             .then(function(response) {
                 const data = response.data;
                 $scope.ticketDetail = data.ticketDetail; // Assuming 'ticketDetail' contains the detailed info

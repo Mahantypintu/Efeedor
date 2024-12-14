@@ -1,10 +1,14 @@
 <div class="row" ng-controller="TicketCtrl" ng-init="ticketDashboard()">
     <div class="col-lg-3 col-6">
-
+        <select ng-model="selectedDepartment" ng-change="change_department(selectedDepartment)" style="margin-top:100px; width:100%">
+            <option value="IP">IP</option>
+            <option value="OP">OP</option>
+            <option value="ISR">ISR</option>
+        </select>
         <div class="small-box bg-info" style="margin-top: 80px;height: 138px;">
             <div class="inner">
                 <h3>{{totalTicket}}</h3>
-                <p>IP-TOTAL TICKETS</p>
+                <p>{{TicketDepartment}}-TOTAL TICKETS</p>
             </div>
             <div class="icon">
                 <i class="ion ion-bag"></i>
@@ -19,7 +23,7 @@
         <div class="small-box bg-success" style="margin-top: 10px;height: 138px;">
             <div class="inner">
                 <h3>{{openTicket}}</h3>
-                <p>IP-OPEN TICKETS</p>
+                <p>{{TicketDepartment}}-OPEN TICKETS</p>
             </div>
             <div class="icon">
                 <i class="ion ion-stats-bars"></i>
@@ -34,7 +38,7 @@
         <div class="small-box bg-warning" style="margin-top: 10px;height: 138px;">
             <div class="inner">
                 <h3>{{closedTicket}}</h3>
-                <p>IP-CLOSED TICKETS</p>
+                <p>{{TicketDepartment}}-CLOSED TICKETS</p>
             </div>
             <div class="icon">
                 <i class="ion ion-person-add"></i>
