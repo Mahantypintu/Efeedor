@@ -227,19 +227,37 @@ app.config(['$routeProvider', function($routeProvider) {
     }).
 
     when("/user_activity", {
-        templateUrl: "views/application/user_activity.html",
+        templateUrl: "views/user_activity_page/user_activity.html",
         controller: "TicketCtrl"
 
     }).
 
     when("/ip_report_page", {
-        templateUrl: "views/application/ip_report_page.html",
+        templateUrl: "views/user_activity_page/ip_report_page.html",
         controller: "TicketCtrl"
 
     }).
 
     when("/op_report_page", {
-        templateUrl: "views/application/op_report_page.html",
+        templateUrl: "views/user_activity_page/op_report_page.html",
+        controller: "TicketCtrl"
+
+    }).
+
+    when("/pcf_report_page", {
+        templateUrl: "views/user_activity_page/pcf_report_page.html",
+        controller: "TicketCtrl"
+
+    }).
+
+    when("/isr_activity", {
+        templateUrl: "views/user_activity_page/isr_activity.html",
+        controller: "TicketCtrl"
+
+    }).
+
+    when("/incident_activity", {
+        templateUrl: "views/user_activity_page/incident_activity.html",
         controller: "TicketCtrl"
 
     }).

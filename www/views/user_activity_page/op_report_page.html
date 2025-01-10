@@ -1,0 +1,139 @@
+<div class="card-footer" ng-controller="TicketCtrl" style="margin-top: 50px;" ng-init="getAllFeedbacks('OP')">
+    <!-- Conditional rendering based on the allTickets array -->
+    <ul class="list-group" style="list-style-type: none; padding: 0; margin: 0;">
+        <!-- <h5 class="card-title">FEEDBACKS COLLECTED BY: </h5> -->
+        <!-- Show "No Ticket Found" when allTickets is empty -->
+        <!-- <li class="text-center" style="padding: 20px; color: #6c757d;" ng-if="!allOPFeedbacks || allOPFeedbacks.length === 0">
+            No Feedback Found
+        </li> -->
+        <!-- Loop through tickets if available -->
+        <!-- ng-repeat="feedback in allOPFeedbacks" -->
+        <li class="card-comment" style="padding: 0; margin: 0; border: none;">
+
+            <div class="card" style="width: 100%;">
+                <div class="card-body" style="padding: 10px;">
+                    <p class="card-text">
+                        <span class="icon-text">
+                            <i class="fa fa-id-badge"></i> <b>Patient ID:</b> <span
+                                style="margin-left: 5px;">3994</span>
+                        </span><br>
+                        <span class="icon-text">
+                            <i class="fa fa-user"></i> <b>Patient Name:</b> <span style="margin-left: 5px;">SUDHA</span>
+                        </span><br>
+                        <span class="icon-text">
+                            <i class="fa fa-user-md"></i> <b style="margin-left: -2px;">Speciality:</b> <span
+                                style="margin-left: 5px;">ENT</span>
+                        </span><br>
+                        <span class="icon-text">
+                            <i class="fa fa-calendar"></i> <b style="margin-left: -3px;">Date:</b> <span
+                                style="margin-left: 5px;">31-01-24, 3:57 PM</span>
+                        </span><br>
+                    </p>
+
+                </div>
+            </div>
+            </a>
+        </li>
+    </ul>
+
+    <div>
+        <a href="#!/user_activity">
+            <button class="btn btn-primary"
+                style="text-align: left;width: 70px;margin-left: 10px; margin-top: 130px; font-size: 18px;">Back</button>
+        </a>
+    </div>
+
+</div>
+
+<style>
+    .card-footer {
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+        border-radius: 0;
+    }
+
+    .list-group {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .card-comment {
+        padding: 0;
+        margin: 10px 0;
+        border: none;
+        width: 100%;
+    }
+
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        overflow: hidden;
+        width: 100%;
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-body {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex-grow: 1;
+    }
+
+    .card-title {
+        font-size: 18px;
+        color: #007bff;
+        margin-bottom: 10px;
+        text-align: left;
+    }
+
+    .card-text {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #343a40;
+        margin-bottom: 0;
+        text-align: left;
+    }
+
+    .card:hover {
+        transform: scale(1.02);
+    }
+
+    .text-center {
+        text-align: center;
+        font-size: 16px;
+        color: #6c757d;
+    }
+
+    .card-text b {
+        font-weight: bold;
+    }
+
+    .card-text span {
+        font-size: 14px;
+    }
+
+    .icon-text {
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .icon-text i {
+        margin-right: 8px;
+    }
+
+    .card-text i {
+        margin-right: 5px;
+        color: #2d2e30;
+    }
+
+    .card-text .fa {
+        font-size: 16px;
+        vertical-align: middle;
+    }
+</style>

@@ -12,7 +12,8 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
 
     $scope.feedbackDashboard = function() {
         $rootScope.loader = true;
-        
+        console.log($rootScope.baseurl_main);
+
         // Fetching IP Feedback Count
         $http.post($rootScope.baseurl_main + '/load_feedback_count.php', {'module': 'IP'})
             .then(function(response) {
@@ -22,10 +23,10 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
                 if (data.totalIPFeedback) {
                     // Assign IP Feedback data to scope variables
                     $scope.totalIPFeedback = data.totalIPFeedback;
+                    console.log($scope.totalIPFeedback);
                 } else {
-                    // Handle any errors or missing data
                     console.error('Error fetching IP feedback count:', data.message || 'No data');
-                    $scope.totalIPFeedback = 0; // Default value in case of error
+                    $scope.totalIPFeedback = 0;
                 }
                 
                 // Fetching OP Feedback Count

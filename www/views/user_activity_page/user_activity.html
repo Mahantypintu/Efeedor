@@ -8,7 +8,7 @@
                     <div class="panel-heading">
                         <a data-toggle="tooltip" data-placement="bottom"
                             title="Click here for detailed analysis of employee requests" style="color: inherit;"
-                            href="#">
+                            href="#!/isr_activity">
                             <span>
                                 <h5>INTERNAL SERVICE REQUEST</h5>
                             </span>
@@ -26,7 +26,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Requests Raised</div>
 
-                                        <a href="#"
+                                        <a href="#!/isr_activity"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -45,7 +45,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Requests Unaddressed</div>
 
-                                        <a href="#"
+                                        <a href="#!/isr_activity"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -64,7 +64,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Requests Assigned</div>
 
-                                        <a href="#"
+                                        <a href="#!/isr_activity"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -83,7 +83,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Requests Resolved</div>
 
-                                        <a href="#"
+                                        <a href="#!/isr_activity"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -102,7 +102,7 @@
                 <div class="panel panel-default" style="overflow:auto;">
                     <div class="panel-heading">
                         <a data-toggle="tooltip" data-placement="bottom"
-                            title="Click here for detailed analysis of incidents" style="color: inherit;" href="#">
+                            title="Click here for detailed analysis of incidents" style="color: inherit;" href="#!/incident_activity">
                             <span>
                                 <h5>INCIDENT</h5>
                             </span>
@@ -120,7 +120,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Incidents Reported</div>
 
-                                        <a href="#"
+                                        <a href="#!/incident_activity"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -139,7 +139,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Incidents Unaddressed</div>
 
-                                        <a href="#"
+                                        <a href="#!/incident_activity"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -158,7 +158,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Incidents Assigned</div>
 
-                                        <a href="#"
+                                        <a href="#!/incident_activity"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -177,7 +177,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Incidents Closed</div>
 
-                                        <a href="#"
+                                        <a href="#!/incident_activity"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -197,7 +197,7 @@
                     <div class="panel-heading">
                         <a data-toggle="tooltip" data-placement="bottom"
                             title="Click here for detailed analysis of IP Discharge feedback" style="color: inherit;"
-                            href="#">
+                            href="#!/ip_report_page">
                             <span>
                                 <h5>IP FEEDBACK</h5>
                             </span>
@@ -209,7 +209,7 @@
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
                                         <h2 style="color:black;">
-                                            <span id="totalIPFeedback" class="count-number">{{totalIPFeedback}}</span>
+                                            <span id="totalIPFeedback" class="count-number" ng-bind="totalIPFeedback">{{totalIPFeedback}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i>
@@ -237,7 +237,7 @@
                 <div class="panel panel-default" style="overflow:auto;">
                     <div class="panel-heading">
                         <a data-toggle="tooltip" data-placement="bottom"
-                            title="Click here for detailed analysis of OP feedback" style="color: inherit;" href="#">
+                            title="Click here for detailed analysis of OP feedback" style="color: inherit;" href="#!/op_report_page">
                             <span>
                                 <h5>OP FEEDBACK</h5>
                             </span>
@@ -249,7 +249,7 @@
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
                                         <h2 style="color:black;">
-                                            <span id="totalOPFeedback" class="count-number">{{totalOPFeedback}}</span>
+                                            <span id="totalOPFeedback" class="count-number" ng-bind="totalOPFeedback">{{totalOPFeedback}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i>
