@@ -360,77 +360,113 @@
                         <h4 class="sectiondivision" style="font-weight:bold; text-align: center;">
                             {{lang.chooseCategory}}</h4>
                         <br>
-                        <div class="" style="width: 94%; margin: 0px auto;">
-
-
-                            <!-- select department in english-->
-                            <select class="form-control" style="       width: 100%;    margin: 0px auto;"
-                                aria-label="Default select example" ng-model="dropdownvalue"
-                                ng-change="activateselected()" ng-show="typel == 'english'">
-                                <option value="" disabled>{{lang.department}}<sup style="color:red"> *</sup></option>
-                                <option ng-repeat="q in questioset" value="{{q.settitle}}" ng-show="typel == 'english'">
-                                    {{q.category}}</option>
-                            </select>
-
-                            <!-- select department in lang2-->
-                            <select class="form-control" style="       width: 100%;    margin: 0px auto;"
-                                aria-label="Default select example" ng-model="dropdownvalue"
-                                ng-change="activateselected()" ng-show="typel == 'lang2'">
-                                <option value="" disabled>{{lang.department}}<sup style="color:red"> *</sup></option>
-                                <option ng-repeat="q in questioset" value="{{q.settitle}}">{{q.categoryk}}</option>
-                            </select>
-
-                            <!-- select department in lang3-->
-                            <select class="form-control" style="       width: 100%;    margin: 0px auto;"
-                                aria-label="Default select example" ng-model="dropdownvalue"
-                                ng-change="activateselected()" ng-show="typel == 'lang3'">
-                                <option value="" disabled>{{lang.department}}<sup style="color:red"> *</sup></option>
-                                <option ng-repeat="q in questioset" value="{{q.settitle}}">{{q.categorym}}</option>
-                            </select>
-                            <br />
-                            <br />
-
-                            <!-- Tell us what went wrong -->
-                            <div class="text-left" style="width: 94%; margin: 0px auto;" ng-show="dept == true">
-                                <h4 style="font-size: 18px; margin-bottom: 22px;" ng-show="typel == 'english'">
-                                    <br><b>{{lang.telluswrong}} {{category}}</b>
-                                </h4>
-                                <h4 style="font-size: 18px; margin-bottom: 22px;" ng-show="typel == 'lang2'">
-                                    <br><b>{{categoryk}} {{lang.telluswrong}}</b>
-                                </h4>
-                                <h4 style="font-size: 18px; margin-bottom: 22px;" ng-show="typel == 'lang3'">
-                                    <br><b>{{categorym}} {{lang.telluswrong}}</b>
-                                </h4>
-
-                                <div ng-repeat="p in feedback.parameter.question">
-
-
-
-                                    <input class="form-check-input" type="radio" style="height: 20px; width: 20px;"
-                                        ng-click="selectQuestionCategory(p,selectedQuestionObject)"
-                                        ng-model="p.valuetext" value="true" name="mark">
-
-                                    <span ng-show="typel != 'lang2' && typel != 'lang3'"
-                                        style="font-size: 18px;">{{p.question}}</span>
-                                    <span ng-show="typel == 'lang2'" style="font-size: 18px;">{{p.questionk}}</span>
-                                    <span ng-show="typel == 'lang3'" style="font-size: 18px;">{{p.questionm}}</span>
-
-
+                        <div class="row">
+                            <div class="col-xs-6 col-6 col-sm-6 col-md-4 col-lg-3 " ng-repeat="q in questioset"
+                                ng-show="q.category != 'Other'">
+                                <div class="card" ng-click="selectQuestion(q)">
+                                    <div class="card product-card"
+                                        style=" border: 1px solid rgba(0, 0, 0, 0.2); box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); padding-top: 16px; padding-bottom: 10px; margin-bottom: 30px;">
+                                        <div class="card-body text ellipsis ">
+                                            <p class="text" ng-bind-html="q.icon"
+                                                style="color: #5c5959; font-size: 36px; text-align: center;"></p>
+                                            <p class="text" ng-show="typel == 'english'"
+                                                style="text-align: center; font-size: 18px; padding-bottom: 6px;">
+                                                {{q.category}}</p>
+                                            <p class="text" ng-show="typel == 'lang2'"
+                                                style="text-align: center; font-size: 18px; padding-bottom: 6px;">
+                                                {{q.categoryk}}</p>
+                                            <p class="text" ng-show="typel == 'lang3'"
+                                                style="text-align: center; font-size: 18px; padding-bottom: 6px;">
+                                                {{q.categorym}}</p>
+                                        </div>
+                                    </div>
                                 </div>
-                                <br>
                             </div>
-
-                            <!-- <div>
-                                <input type="button" name="previous" style="font-size:small;" class="previous action-button-previous" ng-click="activeStep('step0')" value="{{lang.previous}}" />
-                            </div> -->
                         </div>
-                        <br>
                     </fieldset>
 
                     <fieldset ng-show="step3 == true">
-                        <div class="form-card" style="margin-top: 20px;">
-                            <div class="form-group" style="margin-left: 13px; margin-right:13px;">
+                        <div class="text-left">
 
+
+                            <!-- <span>{{searchTextmain}}</span> -->
+                            <br />
+
+                            <!-- for radio button ........if u want old flow uncomment above code and in js file also uncomment the code -->
+
+
+                            <!-- <div class="text-left" style="width: 94%; margin: 0px auto;" ng-show="feedback.parameter.length != 0"> -->
+                            <div class="search-container1">
+                                <input type="text" placeholder="Search..." ng-model="searchText"
+                                    oninput="restrictToAlphabets(event)">
+                                <i class="fa fa-search search-icon" style="top: 15px;"></i>
+                            </div>
+
+
+
+                            <div class="col-xs-12 col-sm-12 col-md-12 text-left "
+                                ng-show="selectedQuestionObject.question.length != 0">
+                                <br>
+                                <span class="has-float-label" style="text-align: left">
+                                    <h4 style="font-size: 18px; margin-bottom: 22px;" ng-show="typel == 'english'">
+                                        <br><b>{{lang.telluswrong}} {{category}}</b>
+                                    </h4>
+                                    <h4 style="font-size: 18px; margin-bottom: 22px;" ng-show="typel == 'lang2'">
+                                        <br><b>{{categoryk}} {{lang.telluswrong}}</b>
+                                    </h4>
+                                    <h4 style="font-size: 18px; margin-bottom: 22px;" ng-show="typel == 'lang3'">
+                                        <br><b>{{categorym}} {{lang.telluswrong}}</b>
+                                    </h4>
+
+                                    <div class="form-check"
+                                        ng-repeat="p in selectedQuestionObject.question | filter:filterFunction">
+                                        <div style="padding-top: 7px;">
+
+                                            <input class="form-check-input" type="radio"
+                                                style="height: 20px; width: 20px;"
+                                                ng-click="selectQuestionCategory(p,selectedQuestionObject)"
+                                                ng-model="p.valuetext" value="true" name="mark">
+
+
+
+                                            <span ng-show="typel != 'lang2' && typel != 'lang3'"
+                                                style="font-size: 18px;">{{p.question}}</span>
+                                            <span ng-show="typel == 'lang2'"
+                                                style="font-size: 18px;">{{p.questionk}}</span>
+                                            <span ng-show="typel == 'lang3'"
+                                                style="font-size: 18px;">{{p.questionm}}</span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <br>
+                                    <!-- <div class="form-group" ng-show="feedback.parameter.length != 0">
+                                        <p style="font-weight:bold;  font-size: 16px;" class="sectionpagere">
+                                            {{lang.commentt}}
+                                        </p>
+
+                                        <textarea style="border: 2px solid #ccc;" class="form-control"
+                                            ng-model="feedback.other" rows="5" id="comment"></textarea>
+                                    </div> -->
+                                </span>
+                            </div>
+
+                            <br />
+                            <br />
+                            <div>
+                                <button
+                                    style="width: 120px; height: 40px; font-size:18px;margin-top: 3%; background: white;"
+                                    class="btn btn-default pull-left" type="button" id="prev1"
+                                    ng-click="prev2()">{{lang.previous}}</button>
+                            </div>
+
+
+                    </fieldset>
+                    <!-- card click -->
+                    <fieldset ng-show="step4 == true">
+                        <div class="form-card" style="margin-top: 10px;">
+                            <div class="form-group" style="margin-left: 13px; margin-right:13px;" ng-show="submit_as_concern == true">
                                 <label for="comment" ng-show="typel == 'english'">{{lang.u_select}} <br>
                                     <b> {{lang.incident_category}}</b>{{selectedParameterObject.title}} <br>
                                     <b> {{lang.incident_parameter}}</b> {{selectedParameterObject.question}}
@@ -447,7 +483,7 @@
 
 
                             <div class="form-group" style="margin-left: 13px; margin-right:13px;">
-                                <h4 style="font-size: 16px; margin-bottom: 22px;">
+                                <h4 style="font-size: 18px; margin-bottom: 22px;">
                                     <b>{{lang.add_details_to_incident}}</b>
                                 </h4>
                                 <label for="comment">{{lang.describe_incident}}<br></label>
@@ -517,25 +553,23 @@
                             </div>
                             <br>
                             <button type="button" class="btn btn-outline-dark" data-toggle="modal"
-                                data-target="#tagPatientModal" style="margin-left: 12px; border: 1px solid black;">
+                                data-target="#tagPatientModal" style="margin-left: 12px;">
                                 <i class="fa fa-plus" aria-hidden="true"></i>&nbsp;{{lang.tag_incident}}
                             </button>
                             <br>
                             <div class="form-group" style="margin-left: 13px; margin-right:13px;margin-top:30px;">
+
                                 <label for="imageInput" class="custom-file-upload" style="font-weight: bold;">
                                     {{lang.attach_img}}
                                 </label>
                                 <input style="border-bottom: 0px;" type="file" accept="image/jpeg, image/png, image/gif"
-                                    capture="camera" ng-model="feedback.image"
+                                    ng-model="feedback.image"
                                     onchange="angular.element(this).scope().encodeImage(this)" />
                                 <br>
-                                <img style="width: 100%;" ng-src="{{feedback.image}}" alt="Encoded Image"
-                                    ng-show="feedback.image" />
-                            </div>
+                                <img ng-src="{{feedback.image}}" alt="Encoded Image" ng-show="feedback.image" />
 
-                            <div class="form-group" style="margin-left: 13px; margin-right:13px;margin-top:10px;">
-                                <label for="fileInput" class="custom-file-upload"
-                                    style="font-weight: bold;">
+                                <br>
+                                <label for="fileInput" class="custom-file-upload" style="font-weight: bold;">
                                     {{lang.attach_file}}
                                 </label>
 
@@ -547,34 +581,30 @@
                                 <p ng-show="feedback.file">{{feedback.fileName}}</p>
                                 <!-- Display file name after upload -->
 
+
                             </div>
+                        </div>
 
 
-
-
-                            <div>
-                                <button
-                                    style="width: 120px; height: 40px; font-size:18px;margin-top: 3%; background: white;"
-                                    class="btn btn-default pull-left" type="button" id="prev1"
-                                    ng-click="prev5()">{{lang.previous}}</button>
-                            </div>
-                            <div>
-                                <button style="width: 120px; height: 40px; font-size:18px;margin-top: 3%;"
-                                    class="btn btn-primary pull-right" type="button" id="next16"
-                                    ng-click="next4()">{{lang.next}}</button>
-                            </div>
-
+                        <br><br>
+                        <button style="width: 120px; height: 40px; font-size: 18px; margin-top: 3%; background: white;"
+                            class="btn btn-default pull-left" type="button"
+                            ng-click="prev4()">{{lang.previous}}</button>
+                        <button style="width: 120px; height: 40px; font-size: 18px; margin-top: 3%;"
+                            class="btn btn-primary pull-right" id="nextBtn1" ng-click="next4()">{{lang.next}}</button>
 
                     </fieldset>
 
+                    <!-- INTERIM FEEDBACK FORM page end  -->
 
-                    <fieldset ng-show="step4 == true">
+
+                    <fieldset ng-show="step5 == true">
                         <div class="text-left details-section" style="padding-top: 30px; text-align: left;">
                             <div style="font-size: 14px;">
                                 <br>
                                 <label for="comment"><b
                                         style="font-size: 18px;">{{lang.submission_pat_details}}</b></label>
-
+                                 
                                 <table class="details-content"
                                     style="border-spacing: 10px; border-collapse: collapse; width: 100%; margin-bottom: 0px; border: 1px solid #dddddd;">
                                     <tr>
@@ -658,8 +688,7 @@
                                     <tr>
                                         <td class="details-label" style="border: 1px solid #dddddd; padding: 10px;">
                                             {{lang.employeename}}</td>
-                                        <td style="border: 1px solid #dddddd; padding: 10px;">{{profilen.data.name}}
-                                        </td>
+                                        <td style="border: 1px solid #dddddd; padding: 10px;">{{profilen.data.name}}</td>
                                     </tr>
                                     <tr>
                                         <td class="details-label" style="border: 1px solid #dddddd; padding: 10px;">
@@ -667,7 +696,7 @@
                                         <td style="border: 1px solid #dddddd; padding: 10px;">{{profilen.data.empid}}
                                         </td>
                                     </tr>
-
+                                  
                                     <tr>
                                         <td class="details-label" style="border: 1px solid #dddddd; padding: 10px;">
                                             {{lang.showmobileno}}</td>
@@ -677,8 +706,7 @@
                                     <tr>
                                         <td class="details-label" style="border: 1px solid #dddddd; padding: 10px;">
                                             {{lang.showemail}}</td>
-                                        <td style="border: 1px solid #dddddd; padding: 10px;">{{profilen.data.email}}
-                                        </td>
+                                        <td style="border: 1px solid #dddddd; padding: 10px;">{{profilen.data.email}}</td>
                                     </tr>
 
 
@@ -720,7 +748,7 @@
                                 <button
                                     style="width: 120px; height: 40px; font-size:18px;margin-top: 3%; background: white;"
                                     class="btn btn-default pull-left" type="button" id="prev1"
-                                    ng-click="prev3()">{{lang.previous}}</button>
+                                    ng-click="prev5()">{{lang.previous}}</button>
                             </div>
                             <div>
                                 <button style="width: 120px; height: 40px; font-size:18px;margin-top: 3%;"
@@ -730,37 +758,32 @@
                         </div>
                     </fieldset>
 
-                    <fieldset ng-show="step5 == true">
-                        <div class="jumbotron" ng-controller="ApplicationCtrl">
-                            <div style="background: transparent;    margin-top:38px; bottom: 28px;    width: 100%;">
-                                <img class="profile-user-img img-responsive" style="width: 150px;"
-                                    src="{{setting_data.logo}}" alt="User profile picture">
+
+
+                    <!-- Thank you page start -->
+                    <fieldset ng-show="step6 == true">
+                        <div class="form-card">
+                            <!-- logo  -->
+                            <div class="row justify-content-center">
+                                <!--<div class="col-3"> <img src="dist/tick.png" class="fit-image"> </div>-->
                             </div>
-                            <h3 style="text-align:center; margin-top: 45px;font-weight: 700;" class="display-3">
-                                {{lang.thankyou}}</h3>
-                            <div>
-                                <img style="display:table;margin:0 auto; margin-top: 6%;" src="dist/img/tick.png"
-                                    class="img-responsive img-centre">
-                                <p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">
-                                    {{lang.thankyoumessage}}</p>
-                            </div>
+                            <br><br>
+                            <!-- thank you  -->
+                            <h2 class="fs-title text-center" style="font-weight: 300;">{{lang.thankyou}}</h2> <br>
+                            <div class="row justify-content-center">
 
-                            <hr>
+                                <!-- Your issue is registered with us! One of our executive will get in touch with you shortly. -->
+                                <div class="col-12 text-center">
+                                    <img src="dist/tick.png"> <br>
+                                    <p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">
+                                        {{lang.thankyoumessage}}</p>
+                                    <br>
 
-                            <p class="lead">
-                                <a style="display:table;margin:0 auto;" class="btn btn-primary btn-lg" href="#!/profile"
-                                    role="button">Continue to
-                                    homepage</a>
-                            </p>
-                            <p>&nbsp;</p>
-
-                            <div
-                                style="background: transparent;  left:0px;  margin-top: 61px;    position: fixed;    bottom: 28px;    width: 100%;">
-                                <img class="profile-user-img img-responsive" style="width: 150px;"
-                                    src="dist/img/logo.png" alt="User profile picture">
+                                </div>
                             </div>
                         </div>
                     </fieldset>
+
                     </form>
                 </div>
             </div>
@@ -951,6 +974,48 @@
 
 
 <style>
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        /* This ensures all cards have the same height */
+    }
+
+    .product-card {
+        height: 100%;
+        /* Ensures the product card takes the full height */
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-body {
+        flex: 1;
+        /* Takes up all available space to make the card content equal in size */
+    }
+
+    .text {
+        font-size: 18px;
+        text-align: center;
+        padding-bottom: 6px;
+        color: #5c5959;
+    }
+
+    @media (max-width: 768px) {
+
+        .col-xs-6,
+        .col-sm-6,
+        .col-md-4,
+        .col-lg-3 {
+            flex: 1 1 100%;
+        }
+    }
+
     /* Style for radio buttons */
     .form-check-input[type="radio"] {
         width: 20px;

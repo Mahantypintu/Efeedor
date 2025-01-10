@@ -7,7 +7,7 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
     $rootScope.overallScore = [];
 
     $scope.step0 = false;
-	$scope.step2 = true;
+    $scope.step2 = true;
     $scope.next0 = function () {
         // Validation: Check if contact number is defined and in valid range
         if (
@@ -35,7 +35,7 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
                 // $scope.backtonumber = false;
             } else {
                 $scope.step0 = false;
-				$scope.step2 = true;
+                $scope.step2 = true;
                 $scope.feedback.name = responsedata.data.pinfo.name;
                 $scope.feedback.admissiondate = responsedata.data.pinfo.admited_date;
                 $scope.feedback.email = responsedata.data.pinfo.email;
@@ -65,49 +65,49 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
     }
 
     $scope.gobackfeedback = function () {
-		if ($scope.step2 == true) {
-			$location.path("/profile");
-		}
+        if ($scope.step2 == true) {
+            $location.path("/profile");
+        }
 
-		if ($scope.step3 == true) {
-			$scope.step2 = true;
-			$scope.step3 = false;
-		}
-		if ($scope.step4 == true) {
-			$scope.step3 = true;
-			$scope.step4 = false;
-		}
-		if ($scope.step5 == true) {
-			$location.path("/profile");
-		}
+        if ($scope.step3 == true) {
+            $scope.step2 = true;
+            $scope.step3 = false;
+        }
+        if ($scope.step4 == true) {
+            $scope.step3 = true;
+            $scope.step4 = false;
+        }
+        if ($scope.step5 == true) {
+            $location.path("/profile");
+        }
 
-	}
+    }
 
     $scope.encodeFile = function (element) {
         var file = element.files[0];  // Get the uploaded file
         var formData = new FormData();
         formData.append('file', file);  // Append the file to FormData
-    
+
         // Use $http to post the file to the server
         $http.post($rootScope.baseurl_main + '/upload_file.php', formData, {
-          transformRequest: angular.identity,
-          headers: { 'Content-Type': undefined }  // Let the browser set content type
+            transformRequest: angular.identity,
+            headers: { 'Content-Type': undefined }  // Let the browser set content type
         }).then(function (response) {
-          if (response.data.file_url) {
-            // Check if file_url is complete. If it's relative, prepend base URL
-            var fileUrl = response.data.file_url;
-            if (!fileUrl.startsWith('http')) {
-              fileUrl = $rootScope.baseurl_main + '/' + fileUrl;
+            if (response.data.file_url) {
+                // Check if file_url is complete. If it's relative, prepend base URL
+                var fileUrl = response.data.file_url;
+                if (!fileUrl.startsWith('http')) {
+                    fileUrl = $rootScope.baseurl_main + '/' + fileUrl;
+                }
+
+                // Store the file URL and name in the scope for display
+                $scope.feedback.file = fileUrl;  // Store the full file URL
+                $scope.feedback.fileName = file.name;  // Store the file name for display
             }
-    
-            // Store the file URL and name in the scope for display
-            $scope.feedback.file = fileUrl;  // Store the full file URL
-            $scope.feedback.fileName = file.name;  // Store the file name for display
-          }
         }).catch(function (error) {
-          console.error('Error uploading file:', error);
+            console.error('Error uploading file:', error);
         });
-      };
+    };
 
     $scope.encodeImage = function (input) {
         var file = input.files[0];
@@ -236,7 +236,7 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
                         settitle: $scope.searchTextmain,
                     };
                     $scope.step3 = true;
-					$scope.step2 = false;
+                    $scope.step2 = false;
                     break; // Exit the loop once a match is found
                 }
             }
@@ -245,7 +245,7 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
                 $scope.selectedCategory = foundCategory;
                 $scope.selectedQuestion = foundQuestion;
                 $scope.step3 = true;
-				$scope.step2 = false;
+                $scope.step2 = false;
                 $scope.activateCard(foundCategory);
             } else {
                 $scope.feedback.other = $scope.searchTextmain;
@@ -253,7 +253,7 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
                     settitle: $scope.searchTextmain,
                 };
                 $scope.step3 = true;
-				$scope.step2 = false;
+                $scope.step2 = false;
             }
         }
     };
@@ -287,7 +287,7 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
 
                 // Set step3 to true to show the selected question and category.
                 $scope.step3 = true;
-				$scope.step2 = false;
+                $scope.step2 = false;
             } else {
                 // If the "Others" option is selected and no corresponding question set is found.
                 $scope.feedback.other = z.Others;
@@ -295,7 +295,7 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
                     settitle: z.Others,
                 };
                 $scope.step3 = true;
-				$scope.step2 = false;
+                $scope.step2 = false;
             }
         } else {
             angular.forEach($scope.feedback.parameter.question, function (question) {
@@ -418,39 +418,39 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
     };
     $scope.customTicket = function () {
         $scope.showBack = false;
-    
-    
+
+
         $scope.selectedParameterObject = {};
         $scope.feedback.other = $scope.searchTextmain;
         $scope.step3 = true;
-		$scope.step2 = false;
-		$scope.step4 = false;
-      };
+        $scope.step2 = false;
+        $scope.step4 = false;
+    };
 
     $scope.selectQuestionCategory1 = function (Parameter, Question) {
         $scope.showBack = false;
-
+        $scope.submit_as_concern = true;
         //$scope.selectedQuestionObject = Question;
         $scope.selectedQuestionObject = Question;
         var category = Question.category; // Access the 'category' property
         console.log(category);
         $scope.selectedParameterObject = Parameter;
         $scope.step3 = true;
-		$scope.step2 = false;
-		$scope.step4 = false;
+        $scope.step2 = false;
+        $scope.step4 = false;
     };
 
     $scope.selectQuestionCategory = function (Parameter, Question) {
         $scope.showBack = true;
-
+        $scope.submit_as_concern = true;
         //$scope.selectedQuestionObject = Question;
         $scope.selectedQuestionObject = Question;
         var category = Question.category; // Access the 'category' property
         console.log(category);
         $scope.selectedParameterObject = Parameter;
-        $scope.step3 = true;
-		$scope.step2 = false;
-		$scope.step4 = false;
+        $scope.step3 = false;
+        $scope.step2 = false;
+        $scope.step4 = true;
     };
 
     $scope.OtherCategorySelected = '';
@@ -472,7 +472,15 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
         $scope.selectedQuestionObject = Question;
         console.log($scope.category);
         $scope.step3 = true;
-		$scope.step2 = false;
+        $scope.step2 = false;
+    };
+
+    $scope.activateStepBasedOnShowBack = function () {
+        if ($scope.showBack) {
+            $scope.step3 = true;
+        } else {
+            $scope.step2 = false;
+        }
     };
 
     $scope.activateCard = function (selectedItem) {
@@ -567,8 +575,13 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
         $(window).scrollTop(0);
     }
     $scope.prev5 = function () {
-        $scope.step2 = true;
-        $scope.step3 = false;
+        $scope.step4 = true;
+        $scope.step5 = false;
+        $(window).scrollTop(0);
+    }
+    $scope.prev4 = function () {
+        $scope.step3 = true;
+        $scope.step4 = false;
         $(window).scrollTop(0);
     }
     $scope.prev3 = function () {
@@ -598,32 +611,32 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
     $scope.next4 = function () {
 
         if ($scope.feedback.other == "" || $scope.feedback.other == undefined) {
-    
-          $scope.description = false;
-    
+
+            $scope.description = false;
+
         } else {
-          $scope.description = true;
+            $scope.description = true;
         }
-    
+
         if ($scope.feedback.incident_type == "" || $scope.feedback.incident_type == undefined) {
-          $scope.feedback.incident_type = 'No-harm';
+            $scope.feedback.incident_type = 'No-harm';
         }
         if ($scope.feedback.priority == "" || $scope.feedback.priority == undefined) {
-          $scope.feedback.priority = 'Low';
+            $scope.feedback.priority = 'Low';
         }
-    
+
         if ($scope.feedback.ward == "" || $scope.feedback.ward == undefined) {
-          $scope.feedback.ward = 'Others';
+            $scope.feedback.ward = 'Others';
         }
         if ($scope.feedback.bedno == "" || $scope.feedback.bedno == undefined) {
-          $scope.bed_no = ['Others'];
-          $scope.feedback.bedno = 'Others';
+            $scope.bed_no = ['Others'];
+            $scope.feedback.bedno = 'Others';
         }
-    
+
         // Proceed to the next step if all validations pass
-        $scope.step3 = false;
-        $scope.step4= true;
-      };
+        $scope.step4 = false;
+        $scope.step5 = true;
+    };
 
 
     $scope.next2 = function () {
@@ -788,8 +801,8 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
     $scope.recommend1_definite_grey = -1;
     var d = new Date();
     $scope.feedback.datetime = d.getTime();
-  
-    $scope.feedback.tag_name ="";
+
+    $scope.feedback.tag_name = "";
     $scope.feedback.tag_patientid = "";
     $scope.feedback.tag_patient_type = "";
     $scope.feedback.tag_consultant = "";
@@ -797,33 +810,33 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
     $scope.save_popup = function () {
 
         if ($scope.feedback.tag_name == "" || $scope.feedback.tag_name == undefined) {
-          alert("Please enter patient name");
-          return false;
-    
+            alert("Please enter patient name");
+            return false;
+
         }
         if ($scope.feedback.tag_patientid == "" || $scope.feedback.tag_patientid == undefined) {
-          alert("Please enter patient ID");
-          return false;
-    
+            alert("Please enter patient ID");
+            return false;
+
         }
         if ($scope.feedback.tag_patient_type == "" || $scope.feedback.tag_patient_type == undefined) {
-          alert("Please select patient type");
-          return false;
-    
+            alert("Please select patient type");
+            return false;
+
         }
         if ($scope.feedback.tag_consultant == "" || $scope.feedback.tag_consultant == undefined) {
-          alert("Please enter primary consultant");
-          return false;
-    
+            alert("Please enter primary consultant");
+            return false;
+
         }
-    
+
         $scope.tagpatient = true;
         console.log($scope.feedback.tag_name);
         console.log($scope.feedback.tag_patientid);
         console.log($scope.feedback.tag_patient_type);
         console.log($scope.feedback.tag_consultant);
         $('#tagPatientModal').modal('hide');
-      };
+    };
 
     $scope.savefeedback = function () {
         console.log($scope.feedback.tag_name);
@@ -862,11 +875,11 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
         }
 
         $scope.feedback.name = $rootScope.profilen.data.name;
-		$scope.feedback.email = $rootScope.profilen.data.email;
-		$scope.feedback.contactnumber = $rootScope.profilen.data.mobile;
-		$scope.feedback.role = $rootScope.profilen.data.emprole;
-		$scope.feedback.patientid = $rootScope.profilen.data.empid;
-        
+        $scope.feedback.email = $rootScope.profilen.data.email;
+        $scope.feedback.contactnumber = $rootScope.profilen.data.mobile;
+        $scope.feedback.role = $rootScope.profilen.data.emprole;
+        $scope.feedback.patientid = $rootScope.profilen.data.empid;
+
         $rootScope.loader = true;
 
         $scope.feedback.patientType = "INCIDENT";
@@ -897,7 +910,7 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
                 function (responsedata) {
                     if ((responsedata.status = "success")) {
                         $rootScope.loader = false;
-                        $scope.step5 = true;
+                        $scope.step6 = true;
                         $scope.step4 = false;
                     } else {
                         alert("Feeback already submitted for this patient!!");
