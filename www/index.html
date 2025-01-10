@@ -20,7 +20,7 @@
       <link rel="stylesheet" href="dist/css/custom.css">
    </head>
    <body class="hold-transition skin-blue sidebar-mini" ng-app="ehandorApp">
-      <div class="wrapper">
+      <div class="wrapper" style="background-color: whitesmoke;;">
          <header ng-include='"templates/header.html"' class="main-header" ng-show="loginactive == true"> </header>
          <div class="contentwrapper hidebeforeload"  ng-click="hidemenu()" ng-view></div>
          <aside ng-include='"templates/menu.html"' class="control-sidebar control-sidebar-dark"></aside>
@@ -53,7 +53,10 @@
       <script src="app/PatientFeedbackCtrl.js"></script>
       <script src="app/PatientFeedbackCtrlOP.js"></script>
       <script src="app/interimFeedback.js"></script>
-      <script src="app/psr.js"></script>
+      <script src="app/isr.js"></script>
+      <script src="app/adf.js"></script>
+      <script src="app/incident.js"></script>
+      <script src="app/grievance.js"></script>
 
 
       <div class="nointernet text-center" ng-click="hideinterneterror()" ng-show="internetstatus == true">

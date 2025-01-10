@@ -1,5 +1,5 @@
-app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $location) {
-	// $scope.wardlistdata = function() {
+app.controller('PatientFeedbackCtrlOP', function ($rootScope, $scope, $http, $location) {
+    // $scope.wardlistdata = function() {
     //     $rootScope.headerPage = 'Select Ward';
     //     /*var internet = $rootScope.internetcheck();
     //     if (internet == false) {
@@ -13,52 +13,53 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
     //             localStorage.setItem('wardOP',JSON.stringify($scope.wardlist));
     //         },
     //         function myError(response) {
-	// 			$rootScope.loader = false;
-	// 			if(localStorage.getItem('wardOP')){
-	// 				$scope.wardlist =  JSON.parse(localStorage.getItem('wardOP'));
-	// 			}else{
-	// 				alert('Internal server error');
-	// 			}
+    // 			$rootScope.loader = false;
+    // 			if(localStorage.getItem('wardOP')){
+    // 				$scope.wardlist =  JSON.parse(localStorage.getItem('wardOP'));
+    // 			}else{
+    // 				alert('Internal server error');
+    // 			}
     //         }
     //     );
     // }
-	// $scope.wardlist = {};
-	// $scope.wardlistdata();
-    window.setTimeout(function() {
+    // $scope.wardlist = {};
+    // $scope.wardlistdata();
+    window.setTimeout(function () {
         $(window).scrollTop(0);
     }, 0);
-	$scope.typel = 'english';
-	$scope.type2 = 'English';
+    $scope.typel = 'english';
+    $scope.type2 = 'English';
     $scope.feedback = {};
-	 $rootScope.language = function(type){
-		 $scope.typel = type;
-		if(type =='english'){
-			 $http.get('dist/op/english.json').then(function(responsedata) {
-                
+    $rootScope.language = function (type) {
+        $scope.typel = type;
+        if (type == 'english') {
+            $http.get('dist/op/english.json').then(function (responsedata) {
+
                 $rootScope.lang = responsedata.data;
                 $scope.type2 = 'English';
             });
-		}
-		if(type =='lang2'){
-			 $http.get('dist/op/lang2.json').then(function(responsedata) {
-                
+        }
+        if (type == 'lang2') {
+            $http.get('dist/op/lang2.json').then(function (responsedata) {
+
                 $rootScope.lang = responsedata.data;
                 $scope.type2 = 'ಕನ್ನಡ';
-			 });
-		}
-		if(type =='lang3'){
-			 $http.get('dist/op/lang3.json').then(function(responsedata) {
-                
+            });
+        }
+        if (type == 'lang3') {
+            $http.get('dist/op/lang3.json').then(function (responsedata) {
+
                 $rootScope.lang = responsedata.data;
+                //$scope.type2 = 'हिंदी';
                 $scope.type2 = 'മലയാളം';
                 //	$scope.type2 = 'தமிழ்';
-			 });
-		}
+            });
+        }
         $scope.feedback.langsub = type;
 
-	}
-	$rootScope.language('english');
-	//console.log($rootScope);
+    }
+    $rootScope.language('english');
+    //console.log($rootScope);
     $rootScope.headerPage = $rootScope.wardtitle;
     var staffHelpfullnessScore = 0;
     var courtesyGuestExecutiveScore = 0;
@@ -67,7 +68,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
     var consultationWaitingScore = 0;
     var docCommunicationScore = 0;
     var courtesyNursingScore = 0;
-    var radiologyScore = 0;  
+    var radiologyScore = 0;
     var labScore = 0;
     var pharmacyScore = 0;
     var recommend1Score = 0;
@@ -75,10 +76,10 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
     var overallScore = 0;
     $rootScope.overallScore = [];
 
-	var d = new Date();
-	$scope.feedback.datetime = d.getTime();
-	$scope.feedback.name = $rootScope.patientName;
-	$scope.feedback.patientid = $rootScope.patientid;
+    var d = new Date();
+    $scope.feedback.datetime = d.getTime();
+    $scope.feedback.name = $rootScope.patientName;
+    $scope.feedback.patientid = $rootScope.patientid;
     $rootScope.overallScore1 = 0;
     $rootScope.staffHelpfullnessScore1;
     $rootScope.promptScore1;
@@ -113,7 +114,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
     $scope.overall_poor_grey = false;
     $scope.overall_vpoor_grey = false;
 
-    $scope.feedback.relationDropDown = function() {
+    $scope.feedback.relationDropDown = function () {
         $scope.chk1 = $scope.feedback.relationshipText;
 
         if ($scope.chk1 === "Others") {
@@ -124,9 +125,9 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
         }
     }
-	//Helpfullness of staff? - Start
-	$rootScope.staffHelpfullnessScore = 0;
-    $scope.staffHelpfullness_definite = function(para) {
+    //Helpfullness of staff? - Start
+    $rootScope.staffHelpfullnessScore = 0;
+    $scope.staffHelpfullness_definite = function (para) {
         $rootScope.staffHelpfullnessScore = para;
         $scope.feedback.staffHelpfullnessScore = para;
         if (!('staffHelpfullnessScore' in $rootScope.overallScore)) {
@@ -135,11 +136,11 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
             $rootScope.overallScore['staffHelpfullnessScore'] = para;
         }
 
-		
+
         $scope.overallSum($rootScope.overallScore);
     }
 
-    $scope.not_staffHelpfullness_definite = function() {
+    $scope.not_staffHelpfullness_definite = function () {
         $rootScope.staffHelpfullnessScore = 0;
         $scope.feedback.staffHelpfullnessScore = 0;
         if (!('staffHelpfullnessScore' in $rootScope.overallScore)) {
@@ -148,15 +149,15 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
             $rootScope.overallScore['staffHelpfullnessScore'] = 0;
         }
         $scope.overallSum($rootScope.overallScore);
-        
+
     }
-	//Helpfullness of staff? -- END
+    //Helpfullness of staff? -- END
 
 
 
-// B. Courtesy and compassion of Guest Relations Executive -- Start
-	$rootScope.courtesyGuestExecutiveScore =0;
-    $scope.courtesyGuestExecutive_definite = function(para) {
+    // B. Courtesy and compassion of Guest Relations Executive -- Start
+    $rootScope.courtesyGuestExecutiveScore = 0;
+    $scope.courtesyGuestExecutive_definite = function (para) {
         $rootScope.courtesyGuestExecutiveScore = para;
         $scope.feedback.courtesyGuestExecutiveScore = para;
         if (!('courtesyGuestExecutiveScore' in $rootScope.overallScore)) {
@@ -167,9 +168,9 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
 
         $scope.overallSum($rootScope.overallScore);
-	}
+    }
 
-    $scope.not_courtesyGuestExecutive_definite = function() {
+    $scope.not_courtesyGuestExecutive_definite = function () {
         $rootScope.courtesyGuestExecutiveScore = 0;
         $scope.feedback.courtesyGuestExecutiveScore = 0;
         if (!('courtesyGuestExecutiveScore' in $rootScope.overallScore)) {
@@ -180,14 +181,14 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
 
         $scope.overallSum($rootScope.overallScore);
-        
-	}
-// B. Courtesy and compassion of Guest Relations Executive -- End
-    
 
-// Communication about your condition by the Doctor - Start
-	$rootScope.docCommunicationScore = 0;
-    $scope.docCommunication_definite = function(para) {
+    }
+    // B. Courtesy and compassion of Guest Relations Executive -- End
+
+
+    // Communication about your condition by the Doctor - Start
+    $rootScope.docCommunicationScore = 0;
+    $scope.docCommunication_definite = function (para) {
         $rootScope.docCommunicationScore = para;
         $scope.feedback.docCommunicationScore = para;
         if (!('docCommunicationScore' in $rootScope.overallScore)) {
@@ -201,7 +202,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
     }
 
-    $scope.not_docCommunication_definite = function() {
+    $scope.not_docCommunication_definite = function () {
         $rootScope.docCommunicationScore = 0;
         $scope.feedback.docCommunicationScore = 0;
         if (!('docCommunicationScore' in $rootScope.overallScore)) {
@@ -215,12 +216,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
     }
 
-// Communication about your condition by the Doctor - END 
- 
+    // Communication about your condition by the Doctor - END 
 
-//Waiting time for consultation  -- Start
-	 $rootScope.consultationWaitingScore = 0;
-    $scope.consultationWaiting_definite = function(para) {
+
+    //Waiting time for consultation  -- Start
+    $rootScope.consultationWaitingScore = 0;
+    $scope.consultationWaiting_definite = function (para) {
         $rootScope.consultationWaitingScore = para;
         $scope.feedback.consultationWaitingScore = para;
         if (!('consultationWaitingScore' in $rootScope.overallScore)) {
@@ -232,10 +233,10 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
         $scope.overallSum($rootScope.overallScore);
 
-   
+
     }
 
-    $scope.not_consultationWaiting_definite = function() {
+    $scope.not_consultationWaiting_definite = function () {
         $rootScope.consultationWaitingScore = 0;
         $scope.feedback.consultationWaitingScore = 0;
         if (!('consultationWaitingScore' in $rootScope.overallScore)) {
@@ -246,15 +247,15 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
 
         $scope.overallSum($rootScope.overallScore);
-   
+
     }
-//Waiting time for consultation  -- End
+    //Waiting time for consultation  -- End
 
 
 
-//Courtesy and Compassion by Guest Relations Executive - Start
+    //Courtesy and Compassion by Guest Relations Executive - Start
     $rootScope.compassionGuestRelativeScore = 0;
-    $scope.compassionGuestRelative_definite = function(para) {
+    $scope.compassionGuestRelative_definite = function (para) {
         $rootScope.compassionGuestRelativeScore = para;
         $scope.feedback.compassionGuestRelativeScore = para;
         if (!('compassionGuestRelativeScore' in $rootScope.overallScore)) {
@@ -266,11 +267,11 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
         $scope.overallSum($rootScope.overallScore);
 
-  
+
 
     }
 
-    $scope.not_compassionGuestRelative_definite = function() {
+    $scope.not_compassionGuestRelative_definite = function () {
         $rootScope.compassionGuestRelativeScore = 0;
         $scope.feedback.compassionGuestRelativeScore = 0;
         if (!('compassionGuestRelativeScore' in $rootScope.overallScore)) {
@@ -282,11 +283,11 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.overallSum($rootScope.overallScore);
 
     }
-//Courtesy and Compassion by Guest Relations Executive -- End
-	
-//Radiology Services -- Start 
-	$rootScope.radiologyScore = 0;
-    $scope.radiology_definite = function(para) {
+    //Courtesy and Compassion by Guest Relations Executive -- End
+
+    //Radiology Services -- Start 
+    $rootScope.radiologyScore = 0;
+    $scope.radiology_definite = function (para) {
 
         $rootScope.radiologyScore = para;
         $scope.feedback.radiologyScore = para;
@@ -302,7 +303,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
     }
 
-    $scope.not_radiology_definite = function() {
+    $scope.not_radiology_definite = function () {
 
         $rootScope.radiologyScore = 0;
         $scope.feedback.radiologyScore = 0;
@@ -317,13 +318,13 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
     }
 
-//Radiology Services - End	
-	
- 
+    //Radiology Services - End	
 
-// Lab Services - Start 
-	$rootScope.labScore = 0;
-    $scope.lab_definite = function(para) {
+
+
+    // Lab Services - Start 
+    $rootScope.labScore = 0;
+    $scope.lab_definite = function (para) {
         $rootScope.labScore = para;
         $scope.feedback.labScore = para;
         if (!('labScore' in $rootScope.overallScore)) {
@@ -337,7 +338,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
     }
 
-    $scope.not_lab_definite = function() {
+    $scope.not_lab_definite = function () {
         $rootScope.labScore = 0;
         $scope.feedback.labScore = 0;
         if (!('labScore' in $rootScope.overallScore)) {
@@ -349,12 +350,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
         $scope.overallSum($rootScope.overallScore);
     }
-// Lab Service -- End
- 
-//Courtesy and Compassion of nursing staff -- Start
+    // Lab Service -- End
+
+    //Courtesy and Compassion of nursing staff -- Start
     $rootScope.courtesyNursingScore = 0;
-    $scope.courtesyNursing_definite = function(para) {
-		$rootScope.courtesyNursingScore = para;
+    $scope.courtesyNursing_definite = function (para) {
+        $rootScope.courtesyNursingScore = para;
         $scope.feedback.courtesyNursingScore = para;
         if (!('courtesyNursingScore' in $rootScope.overallScore)) {
             $rootScope.overallScore['courtesyNursingScore'] = para;
@@ -367,8 +368,8 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
     }
 
-    $scope.not_courtesyNursing_definite = function() {
-        $rootScope.courtesyNursingScore  = 0;
+    $scope.not_courtesyNursing_definite = function () {
+        $rootScope.courtesyNursingScore = 0;
         $scope.feedback.courtesyNursingScore = 0;
         if (!('courtesyNursingScore' in $rootScope.overallScore)) {
             $rootScope.overallScore['courtesyNursingScore'] = 0;
@@ -380,12 +381,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
     }
 
-//Courtesy and Compassion of nursing staff -- End	
+    //Courtesy and Compassion of nursing staff -- End	
 
 
-// Pharmacy Services
-	$rootScope.pharmacyScore  = 0;
-    $scope.pharmacy_definite = function(para) {
+    // Pharmacy Services
+    $rootScope.pharmacyScore = 0;
+    $scope.pharmacy_definite = function (para) {
         $rootScope.pharmacyScore = para;
         $scope.feedback.pharmacyScore = para;
         if (!('pharmacyScore' in $rootScope.overallScore)) {
@@ -398,8 +399,8 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.overallSum($rootScope.overallScore);
 
     }
-    $scope.not_pharmacy_definite = function() {
-        $rootScope.pharmacyScore  = 0;
+    $scope.not_pharmacy_definite = function () {
+        $rootScope.pharmacyScore = 0;
         $scope.feedback.pharmacyScore = 0;
         if (!('pharmacyScore' in $rootScope.overallScore)) {
             $rootScope.overallScore['pharmacyScore'] = 0;
@@ -409,23 +410,23 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
 
         $scope.overallSum($rootScope.overallScore);
-     }
+    }
 
-	 //Pharmacy Services - End
-	 
-	 
+    //Pharmacy Services - End
+
+
     $scope.recommend1_definite_grey = false;
-	$scope.recommend1_excellent_grey = false;
-	$scope.recommend1_neutral_grey = false;
-	$scope.recommend1_poor_grey = false;
-	$scope.recommend1_vpoor_grey = false;
+    $scope.recommend1_excellent_grey = false;
+    $scope.recommend1_neutral_grey = false;
+    $scope.recommend1_poor_grey = false;
+    $scope.recommend1_vpoor_grey = false;
 
-    $scope.recommend1_definite = function() {
+    $scope.recommend1_definite = function () {
         window.recommend1Score = 5;
         $scope.feedback.recommend1Score = 5;
 
 
-        
+
 
         $scope.recommend1_definite_grey = true;
         $scope.recommend1_excellent_grey = false;
@@ -434,13 +435,13 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend1_vpoor_grey = false;
 
     }
-	
-	 $scope.not_recommend1_definite = function() {
+
+    $scope.not_recommend1_definite = function () {
         window.recommend1Score = 0;
         $scope.feedback.recommend1Score = 0;
 
 
-        
+
 
         $scope.recommend1_definite_grey = false;
         $scope.recommend1_excellent_grey = false;
@@ -449,13 +450,13 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend1_vpoor_grey = false;
 
     }
-	
-    $scope.recommend1_excellent = function() {
+
+    $scope.recommend1_excellent = function () {
         window.recommend1Score = 4;
         $scope.feedback.recommend1Score = 4;
 
 
-       
+
 
         $scope.recommend1_definite_grey = false;
         $scope.recommend1_excellent_grey = true;
@@ -464,12 +465,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend1_vpoor_grey = false;
 
     }
-	 $scope.not_recommend1_excellent = function() {
+    $scope.not_recommend1_excellent = function () {
         window.recommend1Score = 0;
         $scope.feedback.recommend1Score = 0;
 
 
-       
+
 
         $scope.recommend1_definite_grey = false;
         $scope.recommend1_excellent_grey = false;
@@ -478,12 +479,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend1_vpoor_grey = false;
 
     }
-    $scope.recommend1_neutral = function() {
+    $scope.recommend1_neutral = function () {
         window.recommend1Score = 3;
         $scope.feedback.recommend1Score = 3;
 
 
-        
+
         $scope.recommend1_definite_grey = false;
         $scope.recommend1_excellent_grey = false;
         $scope.recommend1_neutral_grey = true;
@@ -491,12 +492,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend1_vpoor_grey = false;
 
     }
-	 $scope.not_recommend1_neutral = function() {
+    $scope.not_recommend1_neutral = function () {
         window.recommend1Score = 0;
         $scope.feedback.recommend1Score = 0;
 
 
-        
+
         $scope.recommend1_definite_grey = false;
         $scope.recommend1_excellent_grey = false;
         $scope.recommend1_neutral_grey = false;
@@ -504,11 +505,11 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend1_vpoor_grey = false;
 
     }
-    $scope.recommend1_poor = function() {
+    $scope.recommend1_poor = function () {
         window.recommend1Score = 2;
         $scope.feedback.recommend1Score = 2;
 
-        
+
 
         $scope.recommend1_definite_grey = false;
         $scope.recommend1_excellent_grey = false;
@@ -517,11 +518,11 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend1_vpoor_grey = false;
 
     }
-	$scope.not_recommend1_poor = function() {
+    $scope.not_recommend1_poor = function () {
         window.recommend1Score = 0;
         $scope.feedback.recommend1Score = 0;
 
-        
+
 
         $scope.recommend1_definite_grey = false;
         $scope.recommend1_excellent_grey = false;
@@ -530,12 +531,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend1_vpoor_grey = false;
 
     }
-    $scope.recommend1_vpoor = function() {
+    $scope.recommend1_vpoor = function () {
         window.recommend1Score = 1;
         $scope.feedback.recommend1Score = 1;
 
 
-        
+
 
         $scope.recommend1_definite_grey = false;
         $scope.recommend1_excellent_grey = false;
@@ -544,7 +545,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend1_vpoor_grey = true;
 
     }
-	$scope.not_recommend1_vpoor = function() {
+    $scope.not_recommend1_vpoor = function () {
         window.recommend1Score = 0;
         $scope.feedback.recommend1Score = 0;
 
@@ -557,17 +558,17 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
     }
 
-	$scope.recommend2_definite_grey = false;
-	$scope.recommend2_excellent_grey = false;
-	$scope.recommend2_neutral_grey = false;
-	$scope.recommend2_poor_grey = false;
-	$scope.recommend2_vpoor_grey = false;
-    $scope.recommend2_definite = function() {
+    $scope.recommend2_definite_grey = false;
+    $scope.recommend2_excellent_grey = false;
+    $scope.recommend2_neutral_grey = false;
+    $scope.recommend2_poor_grey = false;
+    $scope.recommend2_vpoor_grey = false;
+    $scope.recommend2_definite = function () {
         window.recommend2Score = 5;
         $scope.feedback.recommend2Score = 5;
 
 
-        
+
         $scope.recommend2_definite_grey = true;
         $scope.recommend2_excellent_grey = false;
         $scope.recommend2_neutral_grey = false;
@@ -575,12 +576,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend2_vpoor_grey = false;
 
     }
-	$scope.not_recommend2_definite = function() {
+    $scope.not_recommend2_definite = function () {
         window.recommend2Score = 0;
         $scope.feedback.recommend2Score = 0;
 
 
-        
+
         $scope.recommend2_definite_grey = false;
         $scope.recommend2_excellent_grey = false;
         $scope.recommend2_neutral_grey = false;
@@ -588,12 +589,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend2_vpoor_grey = false;
 
     }
-    $scope.recommend2_excellent = function() {
+    $scope.recommend2_excellent = function () {
         window.recommend2Score = 4;
         $scope.feedback.recommend2Score = 4;
 
 
-        
+
         $scope.recommend2_definite_grey = false;
         $scope.recommend2_excellent_grey = true;
         $scope.recommend2_neutral_grey = false;
@@ -601,12 +602,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend2_vpoor_grey = false;
 
     }
-	$scope.not_recommend2_excellent = function() {
+    $scope.not_recommend2_excellent = function () {
         window.recommend2Score = 0;
         $scope.feedback.recommend2Score = 0;
 
 
-        
+
         $scope.recommend2_definite_grey = false;
         $scope.recommend2_excellent_grey = false;
         $scope.recommend2_neutral_grey = false;
@@ -614,36 +615,36 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend2_vpoor_grey = false;
 
     }
-    $scope.recommend2_neutral = function() {
+    $scope.recommend2_neutral = function () {
         window.recommend2Score = 3;
         $scope.feedback.recommend2Score = 3;
 
-		$scope.recommend2_definite_grey = false;
+        $scope.recommend2_definite_grey = false;
         $scope.recommend2_excellent_grey = false;
         $scope.recommend2_neutral_grey = true;
         $scope.recommend2_poor_grey = false;
         $scope.recommend2_vpoor_grey = false;
-       
+
 
     }
-	$scope.not_recommend2_neutral = function() {
+    $scope.not_recommend2_neutral = function () {
         window.recommend2Score = 0;
         $scope.feedback.recommend2Score = 0;
 
-		$scope.recommend2_definite_grey = false;
+        $scope.recommend2_definite_grey = false;
         $scope.recommend2_excellent_grey = false;
         $scope.recommend2_neutral_grey = false;
         $scope.recommend2_poor_grey = false;
         $scope.recommend2_vpoor_grey = false;
-       
+
 
     }
-    $scope.recommend2_poor = function() {
+    $scope.recommend2_poor = function () {
         window.recommend2Score = 2;
         $scope.feedback.recommend2Score = 2;
 
 
-        
+
 
         $scope.recommend2_definite_grey = false;
         $scope.recommend2_excellent_grey = false;
@@ -652,13 +653,13 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend2_vpoor_grey = false;
 
     }
-	
-	$scope.not_recommend2_poor = function() {
+
+    $scope.not_recommend2_poor = function () {
         window.recommend2Score = 0;
         $scope.feedback.recommend2Score = 0;
 
 
-        
+
 
         $scope.recommend2_definite_grey = false;
         $scope.recommend2_excellent_grey = false;
@@ -667,12 +668,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend2_vpoor_grey = false;
 
     }
-    $scope.recommend2_vpoor = function() {
+    $scope.recommend2_vpoor = function () {
         window.recommend2Score = 1;
         $scope.feedback.recommend2Score = 1;
 
 
-        
+
 
         $scope.recommend2_definite_grey = false;
         $scope.recommend2_excellent_grey = false;
@@ -681,14 +682,14 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         $scope.recommend2_vpoor_grey = true;
 
     }
-	
-	$scope.not_recommend2_vpoor = function() {
-		
+
+    $scope.not_recommend2_vpoor = function () {
+
         window.recommend2Score = 0;
         $scope.feedback.recommend2Score = 0;
 
 
-        
+
 
         $scope.recommend2_definite_grey = false;
         $scope.recommend2_excellent_grey = false;
@@ -700,9 +701,9 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
 
 
-// Efficiency of registration process -- Start
-	$rootScope.regEfficiencyScore = 0;
-    $scope.regEfficiency_definite = function(para) {
+    // Efficiency of registration process -- Start
+    $rootScope.regEfficiencyScore = 0;
+    $scope.regEfficiency_definite = function (para) {
         $rootScope.regEfficiencyScore = para;
         $scope.feedback.regEfficiencyScore = para;
         if (!('regEfficiencyScore' in $rootScope.overallScore)) {
@@ -712,11 +713,11 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         }
         console.log($rootScope.overallScore);
         $scope.overallSum($rootScope.overallScore);
-        
+
 
     }
 
-    $scope.not_regEfficiency_definite = function() {
+    $scope.not_regEfficiency_definite = function () {
         $rootScope.regEfficiencyScore = 0;
         $scope.feedback.regEfficiencyScore = 0;
         if (!('regEfficiencyScore' in $rootScope.overallScore)) {
@@ -727,14 +728,14 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
         console.log($rootScope.overallScore);
         $scope.overallSum($rootScope.overallScore);
-     
+
 
     }
-// Efficiency of registration process -- End
+    // Efficiency of registration process -- End
 
 
-    
-    $scope.overallSum = function(obj) {
+
+    $scope.overallSum = function (obj) {
 
         var sum = 0,
             length = 0;
@@ -745,12 +746,12 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
             }
         }
 
-        
+
 
         window.overallSumScore = sum / (length);
         window.overallSumScore = Math.round(window.overallSumScore);
-		$scope.feedback.overallScore = window.overallSumScore;
-		if (window.overallSumScore == 0) {
+        $scope.feedback.overallScore = window.overallSumScore;
+        if (window.overallSumScore == 0) {
             $scope.feedback.overallSumScore = 0;
             $scope.overall_vpoor_grey = true;
             $scope.overall_poor_grey = false;
@@ -793,50 +794,50 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
             $scope.overall_excellent_grey = false;
             $scope.overall_definite_grey = true;
         }
-		
 
-		$scope.handelbelowsection();
+
+        $scope.handelbelowsection();
 
     }
-	
-	$scope.reception = false;
-	$scope.registration = false;
-	$scope.nurtionreview = false;
-	$scope.diagnostic = false;
-	$scope.para5 = false;
-	$scope.handelbelowsection = function(){
-		
-		if(($scope.feedback.reception1 == 1 || $scope.feedback.reception1 == 2) || ($scope.feedback.reception2 == 1 || $scope.feedback.reception2 == 2)  || ($scope.feedback.reception3 == 1 || $scope.feedback.reception3 == 2) ) {
-			$scope.reception = true;
-		}else{
-			$scope.reception = false;
-		}
-		
-		if(($scope.feedback.registration1 == 1 || $scope.feedback.registration1 == 2) || ($scope.feedback.registration2 == 1 || $scope.feedback.registration2 == 2) || ($scope.feedback.registration3 == 1 || $scope.feedback.registration3 == 2)) {
-			$scope.registration = true;
-		}else{
-			$scope.registration = false;
-		}
-		
-		if(($scope.feedback.doctor1 == 1 || $scope.feedback.doctor1 == 2) || ($scope.feedback.doctor2 == 1 || $scope.feedback.doctor2 == 2) ) {
-			$scope.nurtionreview = true;
-		}else{
-			$scope.nurtionreview = false;
-		}
-		if(($scope.feedback.services1 == 1 || $scope.feedback.services1 == 2) || ($scope.feedback.services2 == 1 || $scope.feedback.services2 == 2)  || ($scope.feedback.services3 == 1 || $scope.feedback.services3 == 2)  || ($scope.feedback.services4 == 1 || $scope.feedback.services4 == 2)  ) {
-			$scope.diagnostic = true;
-		}else{
-			$scope.diagnostic = false;
-		}
-		
-		if(($scope.feedback.opd2 == 1 || $scope.feedback.opd2 == 2) || ($scope.feedback.opd1 == 1 || $scope.feedback.opd1 == 2) ) {
-			$scope.para5 = true;
-		}else{
-			$scope.para5 = false;
-		}
-	}
 
-    $scope.selfClick = function() {
+    $scope.reception = false;
+    $scope.registration = false;
+    $scope.nurtionreview = false;
+    $scope.diagnostic = false;
+    $scope.para5 = false;
+    $scope.handelbelowsection = function () {
+
+        if (($scope.feedback.reception1 == 1 || $scope.feedback.reception1 == 2) || ($scope.feedback.reception2 == 1 || $scope.feedback.reception2 == 2) || ($scope.feedback.reception3 == 1 || $scope.feedback.reception3 == 2)) {
+            $scope.reception = true;
+        } else {
+            $scope.reception = false;
+        }
+
+        if (($scope.feedback.registration1 == 1 || $scope.feedback.registration1 == 2) || ($scope.feedback.registration2 == 1 || $scope.feedback.registration2 == 2) || ($scope.feedback.registration3 == 1 || $scope.feedback.registration3 == 2)) {
+            $scope.registration = true;
+        } else {
+            $scope.registration = false;
+        }
+
+        if (($scope.feedback.doctor1 == 1 || $scope.feedback.doctor1 == 2) || ($scope.feedback.doctor2 == 1 || $scope.feedback.doctor2 == 2)) {
+            $scope.nurtionreview = true;
+        } else {
+            $scope.nurtionreview = false;
+        }
+        if (($scope.feedback.services1 == 1 || $scope.feedback.services1 == 2) || ($scope.feedback.services2 == 1 || $scope.feedback.services2 == 2) || ($scope.feedback.services3 == 1 || $scope.feedback.services3 == 2) || ($scope.feedback.services4 == 1 || $scope.feedback.services4 == 2)) {
+            $scope.diagnostic = true;
+        } else {
+            $scope.diagnostic = false;
+        }
+
+        if (($scope.feedback.opd2 == 1 || $scope.feedback.opd2 == 2) || ($scope.feedback.opd1 == 1 || $scope.feedback.opd1 == 2)) {
+            $scope.para5 = true;
+        } else {
+            $scope.para5 = false;
+        }
+    }
+
+    $scope.selfClick = function () {
 
 
         $scope.selfValue = true;
@@ -844,7 +845,7 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
     }
 
-    $scope.attendantClick = function() {
+    $scope.attendantClick = function () {
 
 
         $scope.attendantValue = true;
@@ -853,65 +854,65 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
     }
 
 
-	$scope.recommend1_definite_grey = -1;
-    $scope.savefeedbackOP = function() {
-		if ($scope.recommend1_definite_grey == 0 || $scope.recommend1_definite_grey > 0) {
-				console.log('ok');
-        }else{
-			alert('Please select any value between 0 to 10 for how  likely you are to recommend this hospital to others');
-				return false;
-		}
-		
-        //if ($scope.feedback.staffname === '' || typeof $scope.feedback.staffname === 'undefined') {
-           // alert('Please enter staff name');
-		//}
-		/*if($scope.attendantValue == true){
-			if($scope.feedback.relationshipText == '' || $scope.feedback.relationshipText == undefined){
-				alert("Please provide relation with Attendant")
-				return false
-			}
-		}*/
-        
-            
-				$rootScope.loader = true;
-                $scope.feedback.patientType = "Out-Patient";
-				$scope.feedback.administratorId = $rootScope.adminId;
-				$scope.feedback.wardid = $rootScope.wardid;
-				$scope.feedback.recommend1Score = $scope.recommend1_definite_grey/2;
-                $http.post($rootScope.baseurl_main + '/saveoutpatientfeedback.php?patient_id=' + $rootScope.patientid + '&administratorId=' + $rootScope.adminId, $scope.feedback).then(function(responsedata) {
-                   if(responsedata.status = "success"){
-							$rootScope.loader = false;
-                        // navigator.showToast('Patient Feedback Submitted Successfully');
-                        $location.path('/thankyou');
-						}
-						else{
-							alert("Feeback already submitted for this patient!!")
-						}
-                        
-
-                },function myError(response) {
-						$rootScope.loader = false;
-						var dataset = [];
-						if (localStorage.getItem("feedbackstore_OP")) {
-							dataset = JSON.parse(localStorage.getItem("feedbackstore_OP"));
-						}
-						
-						dataset.push($scope.feedback);
-						localStorage.setItem("feedbackstore_OP", JSON.stringify(dataset));
-						if (localStorage.getItem("feedbackstore_OP")) {
-							dataset = JSON.parse(localStorage.getItem("feedbackstore_OP"));
-							$rootScope.feedbackstored_OP = dataset.length;
-							
-						}	
-//						alert("Feeback stored in device please sink when connect to internet!!")
-						$location.path('/thankyou');
-					}
-				);
-            
-
+    $scope.recommend1_definite_grey = -1;
+    $scope.savefeedbackOP = function () {
+        if ($scope.recommend1_definite_grey == 0 || $scope.recommend1_definite_grey > 0) {
+            console.log('ok');
+        } else {
+            alert('Please select any value between 0 to 10 for how  likely you are to recommend this hospital to others');
+            return false;
         }
 
-    $scope.savefeedbackKannada = function() {
+        //if ($scope.feedback.staffname === '' || typeof $scope.feedback.staffname === 'undefined') {
+        // alert('Please enter staff name');
+        //}
+        /*if($scope.attendantValue == true){
+            if($scope.feedback.relationshipText == '' || $scope.feedback.relationshipText == undefined){
+                alert("Please provide relation with Attendant")
+                return false
+            }
+        }*/
+
+
+        $rootScope.loader = true;
+        $scope.feedback.patientType = "Out-Patient";
+        $scope.feedback.administratorId = $rootScope.adminId;
+        $scope.feedback.wardid = $rootScope.wardid;
+        $scope.feedback.recommend1Score = $scope.recommend1_definite_grey / 2;
+        $http.post($rootScope.baseurl_main + '/saveoutpatientfeedback.php?patient_id=' + $rootScope.patientid + '&administratorId=' + $rootScope.adminId, $scope.feedback).then(function (responsedata) {
+            if (responsedata.status = "success") {
+                $rootScope.loader = false;
+                // navigator.showToast('Patient Feedback Submitted Successfully');
+                $location.path('/thankyou');
+            }
+            else {
+                alert("Feeback already submitted for this patient!!")
+            }
+
+
+        }, function myError(response) {
+            $rootScope.loader = false;
+            var dataset = [];
+            if (localStorage.getItem("feedbackstore_OP")) {
+                dataset = JSON.parse(localStorage.getItem("feedbackstore_OP"));
+            }
+
+            dataset.push($scope.feedback);
+            localStorage.setItem("feedbackstore_OP", JSON.stringify(dataset));
+            if (localStorage.getItem("feedbackstore_OP")) {
+                dataset = JSON.parse(localStorage.getItem("feedbackstore_OP"));
+                $rootScope.feedbackstored_OP = dataset.length;
+
+            }
+            //						alert("Feeback stored in device please sink when connect to internet!!")
+            $location.path('/thankyou');
+        }
+        );
+
+
+    }
+
+    $scope.savefeedbackKannada = function () {
 
         if ($scope.feedback.staffname === '' || typeof $scope.feedback.staffname === 'undefined') {
             navigator.showToast('Please enter staff name');
@@ -942,44 +943,44 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
     $scope.tab10 = false;
     $scope.tab11 = false;
 
-	
-    $scope.animate = function() {
 
-        $('div.tab').each(function() {
-            $(this).hide(200, function() {
+    $scope.animate = function () {
+
+        $('div.tab').each(function () {
+            $(this).hide(200, function () {
                 $(this).show(700);
             });
         });
     }
     $scope.next1 = function () {
         if ($scope.feedback.name == "" || $scope.feedback.name == undefined) {
-          alert("Please Enter Patient Name");
-          return false;
+            alert("Please Enter Patient Name");
+            return false;
         }
         if ($scope.feedback.patientid == "" || $scope.feedback.patientid == undefined) {
             alert("Please enter your UHID");
             return false;
-          }
-  
-  
+        }
+
+
         $scope.feedback.patientid = $scope.feedback.patientid.toString();
-  
+
         if (
-          $scope.feedback.patientid == "" ||
-          $scope.feedback.patientid == undefined ||
-          $scope.feedback.patientid == "NaN"
+            $scope.feedback.patientid == "" ||
+            $scope.feedback.patientid == undefined ||
+            $scope.feedback.patientid == "NaN"
         ) {
-          $scope.feedback.patientid = "";
-          alert("Please enter your UHID");
-  
-          return false;
+            $scope.feedback.patientid = "";
+            alert("Please enter your UHID");
+
+            return false;
         }
         //alert($scope.feedback.ward);
         if ($scope.feedback.ward == "" || $scope.feedback.ward == undefined) {
-          alert("Please Select Department");
-          return false;
+            alert("Please Select Department");
+            return false;
         }
-   
+
         // if (
         //   isNaN($scope.feedback.contactnumber) ||
         //   $scope.feedback.contactnumber == null
@@ -1000,289 +1001,289 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         //   $scope.tab2 = true;
         //   $(window).scrollTop(0);
         // }
-  
+
         if (
-          $scope.feedback.contactnumber === undefined ||
-          $scope.feedback.contactnumber === ""
+            $scope.feedback.contactnumber === undefined ||
+            $scope.feedback.contactnumber === ""
         ) {
-          alert("Please Enter Valid Mobile Number");
-          return false;
+            alert("Please Enter Valid Mobile Number");
+            return false;
         }
-      
+
         if (isNaN($scope.feedback.contactnumber)) {
-          alert("Please Enter Valid Mobile Number");
-          return false;
+            alert("Please Enter Valid Mobile Number");
+            return false;
         }
-      
+
         if (
-          $scope.feedback.contactnumber < 1111111111 ||
-          $scope.feedback.contactnumber > 9999999999
+            $scope.feedback.contactnumber < 1111111111 ||
+            $scope.feedback.contactnumber > 9999999999
         ) {
-          alert("Please Enter Valid Mobile Number");
-          return false;
+            alert("Please Enter Valid Mobile Number");
+            return false;
         }
-      
+
         // If all validations pass, proceed to the next page
         $scope.tab1 = false;
         $scope.tab2 = true;
         $(window).scrollTop(0);
-      
-      };
 
-      $scope.next2 = function () {
-		// $(window).scrollTop(0);
-		// $scope.tab2 = false;
-		// $scope.tab3 = true;
-		//wrong
-		var resonSet = [];
-		if ($scope.feedback.reason) {
-			console.log($scope.feedback.reason);
-			angular.forEach($scope.feedback.reason, function (value, key) {
-				if (value === true) {
-					resonSet.push(key);
-				}
-			})
+    };
 
-		}
-		angular.forEach(
-			$scope.feedback.reasonSet,
-			function (reasonValue, reasonKey) {
-			  for (let key in reasonValue) {
-				$scope.feedback.reason[key] = reasonValue[key];
-			  }
-			}
-		  );
+    $scope.next2 = function () {
+        // $(window).scrollTop(0);
+        // $scope.tab2 = false;
+        // $scope.tab3 = true;
+        //wrong
+        var resonSet = [];
+        if ($scope.feedback.reason) {
+            console.log($scope.feedback.reason);
+            angular.forEach($scope.feedback.reason, function (value, key) {
+                if (value === true) {
+                    resonSet.push(key);
+                }
+            })
 
-		var commentSet = [];
-		if ($scope.feedback.comment) {
-			console.log($scope.feedback.comment);
-			angular.forEach($scope.feedback.comment, function (value, key) {
-				if (value.length > 0) {
-					commentSet.push(key);
-				}
-			})
+        }
+        angular.forEach(
+            $scope.feedback.reasonSet,
+            function (reasonValue, reasonKey) {
+                for (let key in reasonValue) {
+                    $scope.feedback.reason[key] = reasonValue[key];
+                }
+            }
+        );
 
-		}
+        var commentSet = [];
+        if ($scope.feedback.comment) {
+            console.log($scope.feedback.comment);
+            angular.forEach($scope.feedback.comment, function (value, key) {
+                if (value.length > 0) {
+                    commentSet.push(key);
+                }
+            })
+
+        }
 
         angular.forEach(
-			$scope.feedback.commentSet,
-			function (reasonValue, reasonKey) {
-				for (let key in reasonValue) {
-					$scope.feedback.comment[key] = reasonValue[key];
-				}
-			}
-		);
-		// console.log(commentSet);
+            $scope.feedback.commentSet,
+            function (reasonValue, reasonKey) {
+                for (let key in reasonValue) {
+                    $scope.feedback.comment[key] = reasonValue[key];
+                }
+            }
+        );
+        // console.log(commentSet);
 
 
-		// console.log(resonSet);
-		// console.log($scope.feedback);
-		// console.log($scope.question_set);
-		// console.log($scope.questioset);
-		var isValid = false;
-		var isValid_form = true;
+        // console.log(resonSet);
+        // console.log($scope.feedback);
+        // console.log($scope.question_set);
+        // console.log($scope.questioset);
+        var isValid = false;
+        var isValid_form = true;
 
-		angular.forEach($scope.questioset, function (value, key) {
-			var question = value.question;
-			angular.forEach(question, function (qvalue, qkey) {
-				if (qvalue.valuetext > 0) {
-					isValid = true;
-				}
-			})
-		})
-		//CHECK FOR ANY Question selected or not
-		if (isValid == false) {
-			alert('Please rate the questions to proceed.');
-			isValid_form = false;
-			return false;
-		}
-		//CHECK for Value where 1 / 2
-		angular.forEach($scope.questioset, function (value, key) {
-			var question = value.question;
-			angular.forEach(question, function (qvalue, qkey) {
-				if (qvalue.valuetext == 1 || qvalue.valuetext == 2) {
+        angular.forEach($scope.questioset, function (value, key) {
+            var question = value.question;
+            angular.forEach(question, function (qvalue, qkey) {
+                if (qvalue.valuetext > 0) {
+                    isValid = true;
+                }
+            })
+        })
+        //CHECK FOR ANY Question selected or not
+        if (isValid == false) {
+            alert('Please rate the questions to proceed.');
+            isValid_form = false;
+            return false;
+        }
+        //CHECK for Value where 1 / 2
+        angular.forEach($scope.questioset, function (value, key) {
+            var question = value.question;
+            angular.forEach(question, function (qvalue, qkey) {
+                if (qvalue.valuetext == 1 || qvalue.valuetext == 2) {
 
-					var isvalid_negative = false;
-		
-					// angular.forEach($scope.feedback.comment, function (crow, cKey) {
-					//   if (cKey == qvalue.type && (crow != "" || crow != null)) {
-					// 	isvalid_negative = true;
-					//   }
-					// });
-		
-					angular.forEach(qvalue.negative, function (row, rowKey) {
-					  angular.forEach($scope.feedback.reason, function (r, rk) {
-						if (row.shortkey === rk && r === true) {
-						  isvalid_negative = true;
-						}
-					  });
-					});
-		
-					// angular.forEach(qvalue.average, function (row, rowKey) {
-					//   angular.forEach($scope.feedback.reason, function (r, rk) {
-					// 	if (row.shortkey === rk && r === true) {
-					// 	  isvalid_negative = true;
-					// 	}
-					//   });
-					// });
-		
-					// angular.forEach(qvalue.poor, function (row, rowKey) {
-					//   angular.forEach($scope.feedback.reason, function (r, rk) {
-					// 	if (row.shortkey === rk && r === true) {
-					// 	  isvalid_negative = true;
-					// 	}
-					//   });
-					// });
-		
-					// angular.forEach(qvalue.good, function (row, rowKey) {
-					//   angular.forEach($scope.feedback.reason, function (r, rk) {
-					//     if (row.shortkey === rk && r === true) {
-					//       isvalid_negative = true;
-					//     }
-					//   });
-					// });
-		
-					// angular.forEach(qvalue.excellent, function (row, rowKey) {
-					//   angular.forEach($scope.feedback.reason, function (r, rk) {
-					//     if (row.shortkey === rk && r === true) {
-					//       isvalid_negative = true;
-					//     }
-					//   });
-					// });
-		
-					if (isvalid_negative == false) {
-					  alert(
-						"Please select your reason for giving a negative rating in " +
-						  qvalue.question
-					  );
-					  isValid_form = false;
-					  return false; 
-					}
-				  }
-			})
-		})
-		if (isValid_form == true) {
-			$(window).scrollTop(0);
-			$scope.tab2 = false;
-			$scope.tab3 = true;
-		}
+                    var isvalid_negative = false;
 
-	};
+                    // angular.forEach($scope.feedback.comment, function (crow, cKey) {
+                    //   if (cKey == qvalue.type && (crow != "" || crow != null)) {
+                    // 	isvalid_negative = true;
+                    //   }
+                    // });
 
-    
-    $scope.prev1 = function() {
+                    angular.forEach(qvalue.negative, function (row, rowKey) {
+                        angular.forEach($scope.feedback.reason, function (r, rk) {
+                            if (row.shortkey === rk && r === true) {
+                                isvalid_negative = true;
+                            }
+                        });
+                    });
+
+                    // angular.forEach(qvalue.average, function (row, rowKey) {
+                    //   angular.forEach($scope.feedback.reason, function (r, rk) {
+                    // 	if (row.shortkey === rk && r === true) {
+                    // 	  isvalid_negative = true;
+                    // 	}
+                    //   });
+                    // });
+
+                    // angular.forEach(qvalue.poor, function (row, rowKey) {
+                    //   angular.forEach($scope.feedback.reason, function (r, rk) {
+                    // 	if (row.shortkey === rk && r === true) {
+                    // 	  isvalid_negative = true;
+                    // 	}
+                    //   });
+                    // });
+
+                    // angular.forEach(qvalue.good, function (row, rowKey) {
+                    //   angular.forEach($scope.feedback.reason, function (r, rk) {
+                    //     if (row.shortkey === rk && r === true) {
+                    //       isvalid_negative = true;
+                    //     }
+                    //   });
+                    // });
+
+                    // angular.forEach(qvalue.excellent, function (row, rowKey) {
+                    //   angular.forEach($scope.feedback.reason, function (r, rk) {
+                    //     if (row.shortkey === rk && r === true) {
+                    //       isvalid_negative = true;
+                    //     }
+                    //   });
+                    // });
+
+                    if (isvalid_negative == false) {
+                        alert(
+                            "Please select your reason for giving a negative rating in " +
+                            qvalue.question
+                        );
+                        isValid_form = false;
+                        return false;
+                    }
+                }
+            })
+        })
+        if (isValid_form == true) {
+            $(window).scrollTop(0);
+            $scope.tab2 = false;
+            $scope.tab3 = true;
+        }
+
+    };
+
+
+    $scope.prev1 = function () {
         $scope.tab1 = true;
         $scope.tab2 = false;
 
     }
-    $scope.next3 = function() {
+    $scope.next3 = function () {
 
         $scope.tab3 = false;
         $scope.tab4 = true;
 
 
     }
-    $scope.prev2 = function() {
+    $scope.prev2 = function () {
         $scope.tab2 = true;
         $scope.tab3 = false;
 
     }
-    $scope.next4 = function() {
+    $scope.next4 = function () {
         $scope.tab4 = false;
         $scope.tab5 = true;
 
 
 
     }
-    $scope.prev3 = function() {
+    $scope.prev3 = function () {
         $scope.tab3 = true;
         $scope.tab4 = false;
 
     }
-    $scope.next5 = function() {
+    $scope.next5 = function () {
         $scope.tab5 = false;
         $scope.tab6 = true;
 
 
 
     }
-    $scope.prev4 = function() {
+    $scope.prev4 = function () {
         $scope.tab4 = true;
         $scope.tab5 = false;
 
     }
-    $scope.next6 = function() {
+    $scope.next6 = function () {
         $scope.tab6 = false;
         $scope.tab7 = true;
 
 
 
     }
-    $scope.prev5 = function() {
+    $scope.prev5 = function () {
         $scope.tab5 = true;
         $scope.tab6 = false;
 
     }
-    $scope.next7 = function() {
+    $scope.next7 = function () {
         $scope.tab7 = false;
         $scope.tab8 = true;
 
 
 
     }
-    $scope.prev6 = function() {
+    $scope.prev6 = function () {
         $scope.tab6 = true;
         $scope.tab7 = false;
 
     }
-    $scope.next8 = function() {
+    $scope.next8 = function () {
         $scope.tab8 = false;
         $scope.tab9 = true;
 
 
     }
-    $scope.prev7 = function() {
+    $scope.prev7 = function () {
         $scope.tab7 = true;
         $scope.tab8 = false;
 
     }
-    $scope.next9 = function() {
+    $scope.next9 = function () {
         $scope.tab9 = false;
         $scope.tab10 = true;
 
     }
-    $scope.prev8 = function() {
+    $scope.prev8 = function () {
         $scope.tab8 = true;
         $scope.tab9 = false;
 
     }
-    $scope.next10 = function() {
+    $scope.next10 = function () {
         $scope.tab10 = false;
         $scope.tab11 = true;
 
 
     }
-    $scope.prev9 = function() {
+    $scope.prev9 = function () {
         $scope.tab9 = true;
         $scope.tab10 = false;
 
     }
-    $scope.prev9a = function() {
+    $scope.prev9a = function () {
         $scope.tab9 = true;
         $scope.tab10 = false;
 
     }
-    $scope.next11 = function() {
+    $scope.next11 = function () {
         $scope.tab11 = false;
         $scope.tab12 = true;
 
     }
-    $scope.prev10 = function() {
+    $scope.prev10 = function () {
         $scope.tab10 = true;
         $scope.tab11 = false;
 
     }
-    $scope.next12 = function() {
+    $scope.next12 = function () {
         if (($scope.recommend1_definite_grey == false && $scope.recommend1_excellent_grey == false && $scope.recommend1_neutral_grey == false && $scope.recommend1_poor_grey == false && $scope.recommend1_vpoor_grey == false) || ($scope.recommend2_definite_grey == false && $scope.recommend2_excellent_grey == false && $scope.recommend2_neutral_grey == false && $scope.recommend2_poor_grey == false && $scope.recommend2_vpoor_grey == false)) {
             alert('Please select your feedback');
         } else {
@@ -1292,22 +1293,22 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
 
     }
-    $scope.prev11 = function() {
+    $scope.prev11 = function () {
         $scope.tab11 = true;
         $scope.tab12 = false;
 
     }
-    $scope.next13 = function() {
+    $scope.next13 = function () {
         $scope.tab13 = false;
         $scope.tab14 = true;
 
     }
-    $scope.prev12 = function() {
+    $scope.prev12 = function () {
         $scope.tab12 = true;
         $scope.tab13 = false;
 
     }
-    $scope.next14 = function() {
+    $scope.next14 = function () {
         // if ($scope.feedback.staffname === '' || typeof $scope.feedback.staffname === 'undefined') {
         // alert('Please enter staff name');
 
@@ -1319,28 +1320,28 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
         // }
 
     }
-    $scope.prev13 = function() {
+    $scope.prev13 = function () {
         $scope.tab13 = true;
         $scope.tab14 = false;
 
     }
-    $scope.next15 = function() {
+    $scope.next15 = function () {
         $scope.tab15 = false;
         $scope.tab16 = true;
 
     }
-    $scope.prev14 = function() {
+    $scope.prev14 = function () {
         $scope.tab14 = true;
         $scope.tab15 = false;
 
     }
-    $scope.prev15 = function() {
+    $scope.prev15 = function () {
         $scope.tab15 = true;
         $scope.tab16 = false;
 
     }
 
-    $scope.gobackfeedback = function() {
+    $scope.gobackfeedback = function () {
 
         if ($scope.tab1 == true) {
             $location.path('/profile');
@@ -1439,84 +1440,84 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
 
 
     }
-	
-	
-	$scope.feedback.reasonSet = {};
+
+
+    $scope.feedback.reasonSet = {};
     $scope.feedback.reason = {};
 
     $scope.feedback.commentSet = {};
-	$scope.feedback.comment = {};
+    $scope.feedback.comment = {};
 
 
-	$scope.questionvalueset = function (v, key, q) {
-		$rootScope.positivefeedback = true;
-		q.valuetext = v;
-		//wrong
-		if ($scope.feedback[key] != v) {
-			if ($scope.feedback.reasonSet[q.type]) {
-			  $scope.feedback.reasonSet[q.type] = {};
-			} else {
-			  $scope.feedback.reasonSet[q.type] = {};
-			}
-		  }
+    $scope.questionvalueset = function (v, key, q) {
+        $rootScope.positivefeedback = true;
+        q.valuetext = v;
+        //wrong
+        if ($scope.feedback[key] != v) {
+            if ($scope.feedback.reasonSet[q.type]) {
+                $scope.feedback.reasonSet[q.type] = {};
+            } else {
+                $scope.feedback.reasonSet[q.type] = {};
+            }
+        }
 
-          if ($scope.feedback[key] != v) {
-			if ($scope.feedback.commentSet[q.type]) {
-				$scope.feedback.commentSet[q.type] = {};
-				
-			} else {
-				$scope.feedback.commentSet[q.type] = {};
-				
-			}
-		}
+        if ($scope.feedback[key] != v) {
+            if ($scope.feedback.commentSet[q.type]) {
+                $scope.feedback.commentSet[q.type] = {};
 
-		$scope.feedback[key] = v;
-		console.log($scope.feedback);
-		$rootScope.overallScore[key] = v;
-		$scope.overallSum($rootScope.overallScore);
-		$scope.showerrorbox = false;
+            } else {
+                $scope.feedback.commentSet[q.type] = {};
 
-		angular.forEach($scope.questioset, function (questioncat, kcat) {
-			$scope.questioset[kcat].errortitle = false;
-		});
-		angular.forEach($scope.feedback, function (value, k) {
-			angular.forEach($scope.questioset, function (questioncat, kcat) {
+            }
+        }
 
-				angular.forEach(questioncat.question, function (questionset, kq) {
-					console.log(questionset.shortkey);
-					if (k == questionset.shortkey) {
-						if (value == 1 || value == 2) {
-							console.log(questioncat);
-							$scope.questioset[kcat].errortitle = true;
-							$scope.showerrorbox = true;
-							$rootScope.positivefeedback = false
-							//$scope.$apply();
-						}
-					}
-				})
-			})
-		});
+        $scope.feedback[key] = v;
+        console.log($scope.feedback);
+        $rootScope.overallScore[key] = v;
+        $scope.overallSum($rootScope.overallScore);
+        $scope.showerrorbox = false;
 
-	}
-	
-	$scope.questionset = function(){
+        angular.forEach($scope.questioset, function (questioncat, kcat) {
+            $scope.questioset[kcat].errortitle = false;
+        });
+        angular.forEach($scope.feedback, function (value, k) {
+            angular.forEach($scope.questioset, function (questioncat, kcat) {
+
+                angular.forEach(questioncat.question, function (questionset, kq) {
+                    console.log(questionset.shortkey);
+                    if (k == questionset.shortkey) {
+                        if (value == 1 || value == 2) {
+                            console.log(questioncat);
+                            $scope.questioset[kcat].errortitle = true;
+                            $scope.showerrorbox = true;
+                            $rootScope.positivefeedback = false
+                            //$scope.$apply();
+                        }
+                    }
+                })
+            })
+        });
+
+    }
+
+    $scope.questionset = function () {
         var question_set_OP = JSON.parse(localStorage.getItem("wardOP"));
 
         $scope.wardlist = question_set_OP;
         $rootScope.questioset = question_set_OP.question_set;
-  	}
-	$scope.questionset();
-	
-	$scope.setthevaluefeedback = function(v,value){
-		//$scope.feedback.comment[v] = value;
-		console.log($scope.feedback);
-	}
-	
-	
-	
-	
-	
-	/*$scope.doctorlist = function() {
+    }
+    $scope.questionset();
+
+    $scope.setthevaluefeedback = function (v, value) {
+        //$scope.feedback.comment[v] = value;
+        console.log($scope.feedback);
+    }
+
+
+
+
+
+    /*$scope.doctorlist = function() {
        
         $rootScope.loader = true;
 
@@ -1526,32 +1527,32 @@ app.controller('PatientFeedbackCtrlOP', function($rootScope, $scope, $http, $loc
                 localStorage.setItem('doctors',JSON.stringify($scope.countryList));
             },
             function myError(response) {
-				$rootScope.loader = false;
-				if(localStorage.getItem('doctors')){
-					$scope.countryList =  JSON.parse(localStorage.getItem('doctors'));
-				}else{
-					alert('Internal server error');
-				}
+                $rootScope.loader = false;
+                if(localStorage.getItem('doctors')){
+                    $scope.countryList =  JSON.parse(localStorage.getItem('doctors'));
+                }else{
+                    alert('Internal server error');
+                }
             }
         );
     }
 	
-	$scope.doctorlist();*/
-	
-	
-	
-	$scope.complete=function(string){
-		
-		var output=[];
-		angular.forEach($scope.countryList,function(country){
-			if(country.toLowerCase().indexOf(string.toLowerCase())>=0){
-				output.push(country);
-			}
-		});
-		$scope.filterCountry=output;
-	}
-	$scope.fillTextbox=function(string){
-		$scope.country=string;
-		$scope.filterCountry=null;
-	}
+    $scope.doctorlist();*/
+
+
+
+    $scope.complete = function (string) {
+
+        var output = [];
+        angular.forEach($scope.countryList, function (country) {
+            if (country.toLowerCase().indexOf(string.toLowerCase()) >= 0) {
+                output.push(country);
+            }
+        });
+        $scope.filterCountry = output;
+    }
+    $scope.fillTextbox = function (string) {
+        $scope.country = string;
+        $scope.filterCountry = null;
+    }
 })

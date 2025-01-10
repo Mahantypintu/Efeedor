@@ -14,7 +14,7 @@
    "mobile_placeholder":"ನಿಮ್ಮ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ",
     "bedno": "ಕೊಠಡಿ / ಬೆಡ್ ಸಂಖ್ಯೆ",
     "floor": "ಮಹಡಿ/ವಾರ್ಡ್",
-
+    "showwardtitle": "ಮಹಡಿ/ವಾರ್ಡ್",
     "details": "ದೂರಿನ ವಿವರಗಳು",
     "raisedin": "ನಲ್ಲಿ ದೂರು ದಾಖಲಾಗಿದೆ",
     "raisedby": "ಎಂಬವರು ದೂರು ನೀಡಿದ್ದಾರೆ",
@@ -37,7 +37,7 @@
    "goodevening": "ಶುಭ ಸಂಜೆ!",
    "mainSearch": "ನಿಮ್ಮ ಕಾಳಜಿಯನ್ನು ಇಲ್ಲಿ ಹುಡುಕಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ",
    "chooseCategory": "ನಿಮ್ಮ ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-   "submission_pat_details": "ವಿವರಗಳು",
+   "submission_pat_details": "ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
    "SelectedCategory": "ಆಯ್ದ ವರ್ಗ",
    "concern_request": "ಕಾಳಜಿ / ವಿನಂತಿ",
    "issue_optional_title": "ದಯವಿಟ್ಟು ವಿವರಿಸಿ (ಐಚ್ಛಿಕ)",

@@ -23,6 +23,7 @@ app.controller(
       if (type == "lang3") {
         $http.get("dist/lang3.json").then(function (responsedata) {
           $rootScope.lang = responsedata.data;
+          //$scope.type2 = "हिंदी";
           $scope.type2 = "മലയാളം";
           //	$scope.type2 = 'தமிழ்';
         });
@@ -16933,6 +16934,8 @@ app.controller(
     };
 
     $scope.recommend1_definite_grey = -1;
+
+
     $scope.savefeedback = function () {
       if (
         $scope.recommend1_definite_grey == 0 ||
@@ -16951,6 +16954,10 @@ app.controller(
     }*/
 
       $rootScope.loader = true;
+
+    
+      $scope.feedback.loginemail = $rootScope.email;
+
       $scope.feedback.patientType = "In-Patient";
 
       $scope.feedback.administratorId = $rootScope.adminId;
@@ -17056,7 +17063,7 @@ app.controller(
     }*/
 
 
-   
+
     $scope.tab0 = true;
     $scope.tab1 = false;
     $scope.next0 = function () {
@@ -17219,7 +17226,7 @@ app.controller(
           }
         }
       );
-      
+
       // console.log(commentSet);
 
 
@@ -17468,8 +17475,12 @@ app.controller(
     };
 
     $scope.gobackfeedback = function () {
-      if ($scope.tab1 == true) {
+      if ($scope.tab0 == true) {
         $location.path("/profile");
+      }
+      if ($scope.tab1 == true) {
+        $scope.tab0 = true;
+        $scope.tab1 = false;
       }
       if ($scope.tab2 == true) {
         $scope.tab1 = true;
@@ -17556,10 +17567,10 @@ app.controller(
       if ($scope.feedback[key] != v) {
         if ($scope.feedback.commentSet[q.type]) {
           $scope.feedback.commentSet[q.type] = {};
-          
+
         } else {
           $scope.feedback.commentSet[q.type] = {};
-          
+
         }
       }
 

@@ -330,10 +330,10 @@ app.controller('ApplicationCtrl', function($rootScope, $scope, $http, $location,
 		localStorage.setItem("messagelink", $rootScope.setting_data.online_feedback);
 		localStorage.setItem("type_message", type);
 		$('#send_message_now').click();
-		//$('#send_message_now').click();
+		$('#send_message_now').click();
 		
 		
-		/*alert(11);
+		
 		var messagelink = $rootScope.setting_data.online_feedback;
 		if(type == 1){
 			alert(1);
@@ -346,7 +346,7 @@ app.controller('ApplicationCtrl', function($rootScope, $scope, $http, $location,
 		if(type == 3){
 			alert(3)
 			window.plugins.socialsharing.shareViaEmail(message, null, null, messagelink)
-		}*/
+		}
 	}
 
 })

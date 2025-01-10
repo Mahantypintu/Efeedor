@@ -11,44 +11,52 @@
 
 
 
-      <button onclick="window.location.href='#!/patientfeedback'" class="btn btn-primary btn-block" style="padding: 15px;
-              border-radius: 45px; font-size: 16px;
-              box-shadow: 0px 1px 1px rgba(0,0,0,0.5); border:none;" >IP DISCHARGE FEEDBACK</button>
+      <button ng-if="profilen['IP-MODULE'] == true" onclick="window.location.href='#!/patientfeedback'"
+        class="btn btn-primary btn-block" style="padding: 15px; border-radius: 45px; font-size: 16px;
+          box-shadow: 0px 1px 1px rgba(0,0,0,0.5); border:none; margin-bottom: 30px;">IP DISCHARGE FEEDBACK</button>
 
-      <p>&nbsp;</p>
+      <button ng-if="profilen['OP-MODULE'] == true" onclick="window.location.href='#!/patientfeedbackOp'"
+        class="btn btn-success btn-block" style="padding: 15px; border-radius: 45px; font-size: 16px;
+          box-shadow: 0px 1px 1px rgba(0,0,0,0.5); border:none; margin-bottom: 30px;">OUTPATIENT FEEDBACK</button>
 
+      <button ng-if="profilen['PCF-MODULE'] == true" onclick="window.location.href='#!/interimFeedback'"
+        class="btn btn-primary btn-block" style="padding: 15px; border-radius: 45px; font-size: 16px;
+          box-shadow: 0px 1px 1px rgba(0,0,0,0.5); background-color:#DB6B97; border:none; margin-bottom: 30px;">IP
+        CONCERN / REQUEST</button>
 
-      <p>&nbsp;</p>
-      <button onclick="window.location.href='#!/patientfeedbackOp'" class="btn btn-success btn-block" style="padding: 15px;
-    border-radius: 45px; font-size: 16px;
-    box-shadow: 0px 1px 1px rgba(0,0,0,0.5); border:none;">OUTPATIENT FEEDBACK</button>
+      <button ng-if="profilen['ISR-MODULE'] == true" onclick="window.location.href='#!/isr'"
+        class="btn btn-primary btn-block" style="padding: 15px; border-radius: 45px; font-size: 16px;
+          box-shadow: 0px 1px 1px rgba(0,0,0,0.5); border:none; margin-bottom: 30px;">INTERNAL REQUEST</button>
 
+      <button ng-if="profilen['INCIDENT-MODULE'] == true" onclick="window.location.href='#!/incident'"
+        class="btn btn-success btn-block" style="padding: 15px; border-radius: 45px; font-size: 16px; 
+          box-shadow: 0px 1px 1px rgba(0,0,0,0.5); border:none; margin-bottom: 30px;">INCIDENT MODULE</button>
 
-      <p>&nbsp;</p>
-      <p>&nbsp;</p>
-      <button onclick="window.location.href='#!/interimFeedback'" class="btn btn-primary btn-block" style="padding: 15px;
-    border-radius: 45px; font-size: 16px;
-    box-shadow: 0px 1px 1px rgba(0,0,0,0.5); background-color:#DB6B97; border:none;">IP CONCERN / REQUEST</button>
+      <button ng-if="profilen['GRIEVANCE-MODULE'] == true" onclick="window.location.href='#!/grievance'"
+        class="btn btn-primary btn-block" style="padding: 15px; border-radius: 45px; font-size: 16px;
+          box-shadow: 0px 1px 1px rgba(0,0,0,0.5); background-color:#DB6B97; border:none; margin-bottom: 30px;">STAFF
+        GRIEVANCE</button>
+
+      <button ng-if="profilen['ADF-MODULE'] == true" onclick="window.location.href='#!/adf'"
+        class="btn btn-primary btn-block" style="padding: 15px; border-radius: 45px; font-size: 16px;
+        box-shadow: 0px 1px 1px rgba(0,0,0,0.5); background-color:#DB6B97; border:none; margin-bottom: 30px;">ADMISSION
+        MODULE</button>
 
     </div>
     <!-- /.box-body -->
-
+    <div style="background: transparent;    margin-top:90px; bottom: 28px;    width: 100%;">
+      <br><br>
+      <img class="profile-user-img img-responsive" style="width: 110px;" src="dist/img/logo.png"
+        alt="User profile picture">
+    </div>
 
     <p>&nbsp;</p>
     <!--<a href="whatsapp://send?text={{weblink}}" target="_blank" class="btn btn-primary" data-action="share/whatsapp/share" style="text-align: center;
     width: 163px;    color: #fff;    margin: 0px auto;    display: block;    margin-top: 112px;"><i class="fa fa-share-alt" aria-hidden="true"></i> Share via Whatsapp</a>-->
-    <button ng-click="gotosharepage()" class="btn btn-success btn-block" style="width: 39%;
-    margin: 49px 18px; float:left;" disabled><i class="fa fa-share-alt" aria-hidden="true" ></i> Share</button>
+    <!-- <button ng-click="gotosharepage()" class="btn btn-success btn-block" style="width: 39%;
+    margin: 49px 18px; float:left;" ><i class="fa fa-share-alt" aria-hidden="true"></i> Share</button>
     <button ng-click="gotoqrpage()" class="btn btn-success btn-block" style="width: 39%;
-    margin: 49px 18px; float:right;" ><i class="fa fa-codepen" aria-hidden="true" ></i> QR Code</button>
-    <p>&nbsp;</p>
+    margin: 49px 18px; float:right;"><i class="fa fa-codepen" aria-hidden="true"></i> QR Code</button> -->
 
-    <p>&nbsp;</p>
-    <p>&nbsp;</p>
-    <p>&nbsp;</p>
-    <div style="background: transparent;    margin-top: 61px;    position: fixed;    bottom: 28px;    width: 100%;">
-      <img class="profile-user-img img-responsive" style="width: 150px;" src="dist/img/logo.png"
-        alt="User profile picture">
-    </div>
   </div>
 </div>

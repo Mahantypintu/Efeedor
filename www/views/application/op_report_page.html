@@ -1,0 +1,133 @@
+<div class="card-footer" ng-controller="ApplicationCtrl" style="margin-top: 50px;">
+    <!-- Conditional rendering based on the allTickets array -->
+    <ul class="list-group" style="list-style-type: none; padding: 0; margin: 0;">
+        <!-- Show "No Ticket Found" when allTickets is empty -->
+        <li class="text-center" style="padding: 20px; color: #6c757d;">
+            No Feedback Found
+        </li>
+        <!-- Loop through tickets if available -->
+        <li class="card-comment" style="padding: 0; margin: 0; border: none;" ng-repeat="feedback in allFeedbacks">
+
+            <div class="card" style="width: 100%;">
+                <div class="card-body" style="padding: 10px;">
+                    <h5 class="card-title">OP FEEDBACKS COLLECTED BY: </h5>
+                    <p class="card-text">
+                        <i class="fa fa-user"></i> <b>Patient ID:</b> <span style="font-size: 14px;">{{
+                            feedback.patientid }}</span><br>
+                        <i class="fa fa-user-circle"></i> <b>Patient Name:</b> <span style="font-size: 14px;">{{
+                            feedback.dataset.name || 'Unknown'
+                            }}</span><br>
+                        <i class="fa fa-user-circle"></i> <b>Speciality:</b> <span style="font-size: 14px;">{{
+                            feedback.dataset.department || 'Unknown'
+                            }}</span><br>
+
+                        <i class="fa fa-calendar"></i> <b>Date:</b> <span style="font-size: 14px;">{{
+                            feedback.created_on | date:'dd MMMM yyyy,
+                            hh:mm a' }}</span>
+                    </p>
+                </div>
+            </div>
+            </a>
+        </li>
+    </ul>
+
+    <div>
+        <a href="#!/user_activity">
+            <button class="btn btn-primary"
+                style="text-align: left;width: 70px;margin-left: 10px; margin-top: 130px; font-size: 18px;">Back</button>
+        </a>
+    </div>
+
+</div>
+
+<style>
+    .card-footer {
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+        border-radius: 0;
+    }
+
+    .list-group {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .card-comment {
+        padding: 0;
+        margin: 10px 0;
+        /* Added margin for spacing between cards */
+        border: none;
+        width: 100%;
+    }
+
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        overflow: hidden;
+        width: 100%;
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-body {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        /* Ensures content fills the space */
+        flex-grow: 1;
+        /* Makes sure content is adjustable */
+    }
+
+    .card-title {
+        font-size: 18px;
+        color: #007bff;
+        margin-bottom: 10px;
+        text-align: left;
+    }
+
+    .card-text {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #343a40;
+        margin-bottom: 0;
+        text-align: left;
+    }
+
+    .card:hover {
+        transform: scale(1.02);
+        /* Optional if you still want some hover effect */
+        box-shadow: none;
+        /* Removed box shadow */
+    }
+
+    .text-center {
+        text-align: center;
+        font-size: 16px;
+        color: #6c757d;
+    }
+
+    .card-text b {
+        font-weight: bold;
+    }
+
+    .card-text span {
+        font-size: 14px;
+    }
+
+    /* Style for Font Awesome 4 icons */
+    .card-text i {
+        margin-right: 5px;
+        /* Reduced space between icon and text */
+        color: #2d2e30;
+    }
+
+    .card-text .fa {
+        font-size: 16px;
+        /* Adjusted icon size */
+        vertical-align: middle;
+    }
+</style>

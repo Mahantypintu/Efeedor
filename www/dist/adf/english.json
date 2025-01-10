@@ -1,0 +1,67 @@
+{
+
+
+   "reg_mobile":"Registered Mobile Number",
+   "reg_mobile_message":"Please provide patient's 10 digit registered Mobile number to proceed",
+   "reg_mobile_message_placeholder":"Patient Mobile Number",
+
+   "patient_info":"PATIENT INFORMATION",
+   "patientname":"Patient Name",
+   "patient_name_placeholder":"Enter Your Name ",
+   "patientid": "Patient UHID",
+   "enter_placeholder": "Enter UHID",
+   "department": "Department",
+   "wardtitle": "Select Floor/ Ward",
+   "bedno": "Room/Bed no",
+   "mobileno":"Mobile No",
+   "emailid" : "Email id",
+   "mobile_placeholder":"Enter Your 10 digit mobile number", 
+   "admissiondate": "Admission date",
+   "bedno_placeholder": "Enter Bed no",
+   "mailid_placeholder": "Enter Mail Id",
+
+   "discharge_reason": "Reason for discharge?",
+   "doc_advice": "On advice by doctor",
+   "permanent_cure": "Permanent cure impossible",
+   "financial_reason": "Financial Reason",
+   "higher_center": "Need Higher Centre",
+   "treatment_recieved": "Not satisfied with the treatment received",
+   
+   "pagetitle":"IP DISCHARGE FEEDBACK FORM",
+   "guestname":"Dear ",
+   "guestmessage":"Thank you for choosing our hospital for your healthcare needs. We work constantly to improve and meet your expectations. To serve our patients better, kindly spare a few minutes to fill this feedback form. Your opinion is of immense value to us.",
+   "excellent":"Excellent",
+   "verygood":"Good",
+   "good":"Average",
+   "average":"Poor",
+   "poor":"Worst",
+   "badreviewtitle":"Please help us with the reason for your negative rating in:",
+   "previous":"Back",
+   "next":"Next",
+   "telluswrong" : "Tell us what went wrong:",
+   "optional" : "Please describe (Optional)",
+
+   "recommendationmessage":"On a scale from 0-10, how likely are you to recommend this hospital to your friends or family members?",
+   "yourreason":"Your reason for selecting our hospital",
+
+   "location":"Location/ Proximity",
+   "specificservices":"Referred by other doctor/ hospital",
+   "referredbydoc":"Affordable cost",
+   "friendfamily":"Experienced doctors",
+   "previousexp":"Previous Experience",
+   "yourdoctor":"Employee/ Friend/ Family recommendation",
+   "companyreco":"Insurance facilities",
+   "other":"Print/ Online Media",
+
+   "stafrecognition":"Staff Recognition:",
+   "recognizeateam":"Please help us recognize a staff member of our hospital who may have performed services beyond your expectations.",
+   "staffname":"Staff name",
+   "feedbacksuggestion": "Any other Complaints/ Suggestions:",
+
+   "submit":"Submit",
+   "thankyou":"Thank you for taking time out to provide the feedback.",
+   "happythankyoumessage":"Kindly rate us on Google by clicking the link sent to you via SMS",
+   "unhappythankyoumessage":"We sincerely apologize for not meeting your expectations. We would like to regain your trust. Our executive will get in touch with you."
+   
+   
+}

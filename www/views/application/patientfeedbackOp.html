@@ -73,6 +73,18 @@
                                           </span>
                                        </div>
                                     </div>
+
+                                    <!-- <div class="card" style=" border: 2px solid #000;">
+                                       <div class="card-body" ng-click="language('lang3')"
+                                          style="padding: 5px; height:100px; width:200px; " data-dismiss="modal">
+                                          <span style="margin-left: -100px; color: black;">
+                                          हिंदी
+                                          </span><br>
+                                          <span style="font-size: 34px; color: black; font-weight: bold;">
+                                          ए
+                                          </span>
+                                       </div>
+                                    </div> -->
                                  </div>
                               </div>
                            </div>
@@ -238,7 +250,7 @@
 
                                     <img src="dist/img/unhappy_plus_grey.png" class="img-responsive img-centre">
 
-                                    <p style=" margin-top: 5px;">{{lang.poor}}</p>
+                                    <p style=" margin-top: 5px;">{{lang.worst}}</p>
 
                                  </li>
 
@@ -248,7 +260,7 @@
 
                                     <img src="dist/img/Rating1.png" class="img-responsive img-centre">
 
-                                    <p style=" margin-top: 5px;">{{lang.poor}}</p>
+                                    <p style=" margin-top: 5px;">{{lang.worst}}</p>
 
                                  </li>
 
@@ -260,7 +272,7 @@
 
                                     <img src="dist/img/unhappy_grey.png" class="img-responsive img-centre">
 
-                                    <p style="margin-top:4px;">{{lang.average}}
+                                    <p style="margin-top:4px;">{{lang.poor}}
 
                                     </p>
 
@@ -271,7 +283,7 @@
 
                                     <img src="dist/img/Rating2.png" class="img-responsive img-centre">
 
-                                    <p style="margin-top:4px;">{{lang.average}}
+                                    <p style="margin-top:4px;">{{lang.poor}}
 
                                     </p>
 
@@ -285,7 +297,7 @@
 
                                     <img src="dist/img/medium_happy_grey.png" class="img-responsive img-centre">
 
-                                    <p style="margin-top:4px;">{{lang.good}}</p>
+                                    <p style="margin-top:4px;">{{lang.average}}</p>
 
                                  </li>
 
@@ -295,7 +307,7 @@
 
                                     <img src="dist/img/Rating3.png" class="img-responsive img-centre">
 
-                                    <p style="margin-top:4px;">{{lang.good}}</p>
+                                    <p style="margin-top:4px;">{{lang.average}}</p>
 
                                  </li>
 
@@ -309,7 +321,7 @@
 
                                     <img src="dist/img/happy_grey.png" class="img-responsive img-centre">
 
-                                    <p style="margin-top:4px;">{{lang.verygood}}</p>
+                                    <p style="margin-top:4px;">{{lang.good}}</p>
 
                                  </li>
 
@@ -319,7 +331,7 @@
 
                                     <img src="dist/img/Rating4.png" class="img-responsive img-centre">
 
-                                    <p style="margin-top:4px;">{{lang.verygood}}</p>
+                                    <p style="margin-top:4px;">{{lang.good}}</p>
 
                                  </li>
 
@@ -546,22 +558,22 @@
                            </div>
                         </div>
                         <form style="display: none;">
-                        <div ng-show="recommendationsReview" class="col-xs-12 col-sm-12 col-md-12">
-                           <p class="sectionpagere" style="font-size: 18px;"> {{lang.feedbacksuggestion}}</p>
-                           <div style="margin-top:2%;">
-                              <span class="has-float-label">
-                                 <textarea class="form-control" rows="4" id="recommendationsComment"
-                                    ng-model="feedback.recommendationsComment"
-                                    style="display: table;margin:0 auto;"></textarea></br>
-                              </span>
+                           <div ng-show="recommendationsReview" class="col-xs-12 col-sm-12 col-md-12">
+                              <p class="sectionpagere" style="font-size: 18px;"> {{lang.feedbacksuggestion}}</p>
+                              <div style="margin-top:2%;">
+                                 <span class="has-float-label">
+                                    <textarea class="form-control" rows="4" id="recommendationsComment"
+                                       ng-model="feedback.recommendationsComment"
+                                       style="display: table;margin:0 auto;"></textarea></br>
+                                 </span>
+                              </div>
                            </div>
-                        </div>
 
-                        <h3 class="sectiondivision"
-                           style="text-align: left;margin-top:0px; padding-top:0px; font-size: 18px;">
-                           {{lang.stafrecognition}}</h3>
-                        <p style="font-size:18px;margin-top:3%;margin-bottom:5%;"> {{lang.recognizeateam}}</p>
-                      
+                           <h3 class="sectiondivision"
+                              style="text-align: left;margin-top:0px; padding-top:0px; font-size: 18px;">
+                              {{lang.stafrecognition}}</h3>
+                           <p style="font-size:18px;margin-top:3%;margin-bottom:5%;"> {{lang.recognizeateam}}</p>
+
                            <div class="row">
                               <div class="col-xs-12 col-sm-6 col-md-6">
                                  <div class="form-group input-group">

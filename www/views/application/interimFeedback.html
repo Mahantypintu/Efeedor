@@ -27,58 +27,72 @@
 								<span aria-hidden="true">&times;</span>
 							</button>
 							<h5 class="modal-title" id="languageModalLabel">Select Language</h5>
-							
+
 
 							<div class="modal-body">
 								<!-- Place your language selection options here -->
-								<div class=" col-lg-12 col-11 col-sm-9 col-md-7 col-lg-6 text-center " style="width: 100%;">
-									
-										<div class="">
-											<div class="box-body box-profile" style="display: inline-block;">
+								<div class=" col-lg-12 col-11 col-sm-9 col-md-7 col-lg-6 text-center "
+									style="width: 100%;">
 
-												<div class="card" style=" border: 2px solid #000;">
-													<div class="card-body" ng-click="language('english')"
-														style="padding: 5px; height:100px; width:200px; "
-														data-dismiss="modal">
-														<span style="margin-left: -133px; color: black;">
-															English
-														</span><br>
-														<span style="font-size: 34px; color: black; font-weight: bold;">
-															A
-														</span>
-													</div>
+									<div class="">
+										<div class="box-body box-profile" style="display: inline-block;">
+
+											<div class="card" style=" border: 2px solid #000;">
+												<div class="card-body" ng-click="language('english')"
+													style="padding: 5px; height:100px; width:200px; "
+													data-dismiss="modal">
+													<span style="margin-left: -133px; color: black;">
+														English
+													</span><br>
+													<span style="font-size: 34px; color: black; font-weight: bold;">
+														A
+													</span>
 												</div>
-												<br>
+											</div>
+											<br>
 
-												<div class="card" style=" border: 2px solid #000;">
-													<div class="card-body" ng-click="language('lang2')"
-														style="padding: 5px; height:100px; width:200px; "
-														data-dismiss="modal">
-														<span style="margin-left: -133px; color:black;">
-															ಕನ್ನಡ
-														</span><br>
-														<span style="font-size: 34px; color: black; font-weight: bold;">
-															ಕ
-														</span>
-													</div>
+											<div class="card" style=" border: 2px solid #000;">
+												<div class="card-body" ng-click="language('lang2')"
+													style="padding: 5px; height:100px; width:200px; "
+													data-dismiss="modal">
+													<span style="margin-left: -133px; color:black;">
+														ಕನ್ನಡ
+													</span><br>
+													<span style="font-size: 34px; color: black; font-weight: bold;">
+														ಕ
+													</span>
 												</div>
-												<br>
+											</div>
+											<br>
 
-												<div class="card" style=" border: 2px solid #000;">
+											<div class="card" style=" border: 2px solid #000;">
+												<div class="card-body" ng-click="language('lang3')"
+													style="padding: 5px; height:100px; width:200px; "
+													data-dismiss="modal">
+													<span style="margin-left: -100px; color: black;">
+														മലയാളം
+													</span><br>
+													<span style="font-size: 34px; color: black; font-weight: bold;">
+														അ
+													</span>
+												</div>
+											</div>
+
+											<!-- <div class="card" style=" border: 2px solid #000;">
 													<div class="card-body" ng-click="language('lang3')"
 														style="padding: 5px; height:100px; width:200px; "
 														data-dismiss="modal">
 														<span style="margin-left: -100px; color: black;">
-															മലയാളം
+														हिंदी
 														</span><br>
 														<span style="font-size: 34px; color: black; font-weight: bold;">
-															അ
+														ए	
 														</span>
 													</div>
-												</div>
-											</div>
+												</div> -->
 										</div>
-							
+									</div>
+
 								</div>
 							</div>
 						</div>
@@ -286,8 +300,8 @@
 									style=" padding-top: 5px; padding-bottom: 5px;">
 									<!-- <ul> -->
 									<div ng-repeat="q in questioset">
-										<li ng-repeat="p in q.question | filter:searchTextmain" ng-show="p.question != 'Other'"
-											ng-click="selectQuestionCategory1(p ,q)">
+										<li ng-repeat="p in q.question | filter:searchTextmain"
+											ng-show="p.question != 'Other'" ng-click="selectQuestionCategory1(p ,q)">
 											<input class="form-check-input" type="radio" ng-click="setLastSelected(p)"
 												ng-model="p.valuetext" ng-value="true" style="margin: -23px;">
 
@@ -330,7 +344,7 @@
 								ng-show="q.category != 'Other'">
 								<div class="card" ng-click="selectQuestion(q)">
 									<div class="card product-card"
-										style="background: white; border-radius: 7%; padding-top: 16px; padding-bottom: 10px; margin-bottom: 30px;">
+										style=" border: 1px solid rgba(0, 0, 0, 0.2);   box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); border-radius: 7%; padding-top: 16px; padding-bottom: 10px; margin-bottom: 30px;">
 										<div class="card-body text ellipsis ">
 											<p class="text" ng-bind-html="q.icon"
 												style="color: #5c5959; font-size: 36px; text-align: center;"></p>
@@ -386,8 +400,15 @@
 								ng-show="selectedQuestionObject.question.length != 0">
 								<br>
 								<span class="has-float-label" style="text-align: left">
-									<p style="font-weight:bold; font-size: 18px;" class="sectionpagere">
-										{{lang.telluswrong}}{{category}}</p>
+									<h4 style="font-size: 18px; margin-bottom: 22px;" ng-show="typel == 'english'">
+										<br><b>{{lang.telluswrong}} {{category}}</b>
+									</h4>
+									<h4 style="font-size: 18px; margin-bottom: 22px;" ng-show="typel == 'lang2'">
+										<br><b>{{categoryk}} {{lang.telluswrong}}</b>
+									</h4>
+									<h4 style="font-size: 18px; margin-bottom: 22px;" ng-show="typel == 'lang3'">
+										<br><b>{{categorym}} {{lang.telluswrong}}</b>
+									</h4>
 
 									<div class="form-check"
 										ng-repeat="p in selectedQuestionObject.question | filter:filterFunction">
@@ -440,7 +461,7 @@
 							<div style="font-size: 14px;">
 								<br>
 								<label for="comment"><b
-										style="font-size: 18px;">{{lang.submission_pat_details}}:</b></label>
+										style="font-size: 18px;">{{lang.submission_pat_details}}</b></label>
 
 								<!-- <p class="details-content">
 									<span class="details-label">{{lang.patientname}}:</span> {{feedback.name}}<br>
@@ -470,60 +491,82 @@
 								</p>
 								<br> -->
 
-								<table class="details-content" style="border-spacing: 10px; border-collapse: collapse; width: 100%; margin-bottom: 0px; border: 1px solid #dddddd;">
+								<table class="details-content"
+									style="border-spacing: 10px; border-collapse: collapse; width: 100%; margin-bottom: 0px; border: 1px solid #dddddd;">
 									<tr ng-show="submit_as_concern == true">
 
-										<td colspan="2" class="details-label" style="border: 1px solid black; padding: 10px;"><b>{{lang.details}}</b></td>
-									
+										<td colspan="2" class="details-label"
+											style="border: 1px solid black; padding: 10px;"><b>{{lang.details}}</b></td>
+
 									</tr>
 									<tr ng-show="submit_as_concern == true">
 
-										<td class="details-label" style="border: 1px solid black; padding: 10px;">{{lang.SelectedCategory}}</td>
-										<td ng-show="selectedParameterObject.title && selectedParameterObject.title != 'Other'" style="border: 1px solid black; padding: 10px;">
-											<span style="margin-left: 0px;" class="lang-content" ng-show="typel == 'english'">{{selectedParameterObject.title}}</span>
-											<span style="margin-left: 0px;" class="lang-content" ng-show="typel == 'lang2'">{{selectedParameterObject.titlek}}</span>
-											<span style="margin-left: 0px;" class="lang-content" ng-show="typel == 'lang3'">{{selectedParameterObject.titlem}}</span>
+										<td class="details-label" style="border: 1px solid black; padding: 10px;">
+											{{lang.SelectedCategory}}</td>
+										<td ng-show="selectedParameterObject.title && selectedParameterObject.title != 'Other'"
+											style="border: 1px solid black; padding: 10px;">
+											<span style="margin-left: 0px;" class="lang-content"
+												ng-show="typel == 'english'">{{selectedParameterObject.title}}</span>
+											<span style="margin-left: 0px;" class="lang-content"
+												ng-show="typel == 'lang2'">{{selectedParameterObject.titlek}}</span>
+											<span style="margin-left: 0px;" class="lang-content"
+												ng-show="typel == 'lang3'">{{selectedParameterObject.titlem}}</span>
 										</td>
 									</tr>
 									<tr ng-show="submit_as_concern == true">
 
-										<td class="details-label" style="border: 1px solid black; padding: 10px;">{{lang.concern_request}}</td>
-										<td ng-show="selectedParameterObject.title && selectedParameterObject.title != 'Other'" style="border: 1px solid black; padding: 10px;">
-											<span style="margin-left: 0px;" class="lang-content" ng-show="typel == 'english'">{{selectedParameterObject.question}}</span>
-											<span style="margin-left: 0px;" class="lang-content" ng-show="typel == 'lang2'">{{selectedParameterObject.questionk}}</span>
-											<span style="margin-left: 0px;" class="lang-content" ng-show="typel == 'lang3'">{{selectedParameterObject.questionm}}</span>
+										<td class="details-label" style="border: 1px solid black; padding: 10px;">
+											{{lang.concern_request}}</td>
+										<td ng-show="selectedParameterObject.title && selectedParameterObject.title != 'Other'"
+											style="border: 1px solid black; padding: 10px;">
+											<span style="margin-left: 0px;" class="lang-content"
+												ng-show="typel == 'english'">{{selectedParameterObject.question}}</span>
+											<span style="margin-left: 0px;" class="lang-content"
+												ng-show="typel == 'lang2'">{{selectedParameterObject.questionk}}</span>
+											<span style="margin-left: 0px;" class="lang-content"
+												ng-show="typel == 'lang3'">{{selectedParameterObject.questionm}}</span>
 										</td>
 									</tr>
 									<tr>
-										<td colspan="2" class="details-label" style="border: 1px solid black; padding: 10px;"><b>{{lang.raisedin}}</b></td>
-									
+										<td colspan="2" class="details-label"
+											style="border: 1px solid black; padding: 10px;"><b>{{lang.raisedin}}</b>
+										</td>
+
 									</tr>
 									<tr>
-										<td class="details-label" style="border: 1px solid black; padding: 10px;">{{lang.showwardtitle}}</td>
+										<td class="details-label" style="border: 1px solid black; padding: 10px;">
+											{{lang.showwardtitle}}</td>
 										<td style="border: 1px solid black; padding: 10px;">{{feedback.ward}}</td>
 									</tr>
 									<tr>
-										<td class="details-label" style="border: 1px solid black; padding: 10px;">{{lang.bedno}}</td>
+										<td class="details-label" style="border: 1px solid black; padding: 10px;">
+											{{lang.bedno}}</td>
 										<td style="border: 1px solid black; padding: 10px;">{{feedback.bedno}}</td>
 									</tr>
 									<tr>
-										<td colspan="2" class="details-label" style="border: 1px solid black; padding: 10px;"><b>{{lang.raisedby}}</b></td>
-									
+										<td colspan="2" class="details-label"
+											style="border: 1px solid black; padding: 10px;"><b>{{lang.raisedby}}</b>
+										</td>
+
 									</tr>
 									<tr>
-										<td class="details-label" style="border: 1px solid black; padding: 10px;">{{lang.patientname}}</td>
+										<td class="details-label" style="border: 1px solid black; padding: 10px;">
+											{{lang.patientname}}</td>
 										<td style="border: 1px solid black; padding: 10px;">{{feedback.name}}</td>
 									</tr>
 									<tr>
-										<td class="details-label" style="border: 1px solid black; padding: 10px;">{{lang.patientid}}</td>
+										<td class="details-label" style="border: 1px solid black; padding: 10px;">
+											{{lang.patientid}}</td>
 										<td style="border: 1px solid black; padding: 10px;">{{feedback.patientid}}</td>
 									</tr>
-									
+
 									<tr>
-										<td class="details-label" style="border: 1px solid black; padding: 10px;">{{lang.mobileno}}</td>
-										<td style="border: 1px solid black; padding: 10px;">{{feedback.contactnumber}}</td>
+										<td class="details-label" style="border: 1px solid black; padding: 10px;">
+											{{lang.mobileno}}</td>
+										<td style="border: 1px solid black; padding: 10px;">{{feedback.contactnumber}}
+										</td>
 									</tr>
-									
+
 								</table>
 								<br>
 							</div>
@@ -586,7 +629,9 @@
 			</div>
 		</div>
 	</div>
+	<input type="button" style="display:none" id="ongoback" ng-click="gobackfeedback()">
 </div>
+
 </div>
 
 <style>
