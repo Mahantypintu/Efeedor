@@ -228,19 +228,19 @@ app.config(['$routeProvider', function($routeProvider) {
 
     when("/user_activity", {
         templateUrl: "views/application/user_activity.html",
-        controller: "ApplicationCtrl"
+        controller: "TicketCtrl"
 
     }).
 
     when("/ip_report_page", {
         templateUrl: "views/application/ip_report_page.html",
-        controller: "ApplicationCtrl"
+        controller: "TicketCtrl"
 
     }).
 
     when("/op_report_page", {
         templateUrl: "views/application/op_report_page.html",
-        controller: "ApplicationCtrl"
+        controller: "TicketCtrl"
 
     }).
 

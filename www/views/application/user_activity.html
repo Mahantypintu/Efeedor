@@ -1,4 +1,4 @@
-<div class="loginpage" ng-controller="ApplicationCtrl">
+<div class="loginpage" ng-controller="TicketCtrl" ng-init="feedbackDashboard()">
 
     <div class="content" style="margin-top: 40px;">
 
@@ -209,7 +209,7 @@
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
                                         <h2 style="color:black;">
-                                            <span id="totalIPFeedback" class="count-number"></span>
+                                            <span id="totalIPFeedback" class="count-number">{{totalIPFeedback}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i>
@@ -249,7 +249,7 @@
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
                                         <h2 style="color:black;">
-                                            <span id="totalOPFeedback" class="count-number"></span>
+                                            <span id="totalOPFeedback" class="count-number">{{totalOPFeedback}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i>

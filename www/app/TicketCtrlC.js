@@ -1,0 +1,111 @@
+app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $window) {
+    $window.setTimeout(function() {
+        $(window).scrollTop(0);
+    }, 0);
+    
+	if(localStorage.getItem("ehandor")){
+        $rootScope.profilen = JSON.parse(localStorage.getItem('ehandor'));
+    }
+	
+	
+
+
+    $scope.feedbackDashboard = function() {
+        $rootScope.loader = true;
+        
+        // Fetching IP Feedback Count
+        $http.post($rootScope.baseurl_main + '/load_feedback_count.php', {'module': 'IP'})
+            .then(function(response) {
+                // Assuming response contains 'totalIPFeedback'
+                const data = response.data;
+    
+                if (data.totalIPFeedback) {
+                    // Assign IP Feedback data to scope variables
+                    $scope.totalIPFeedback = data.totalIPFeedback;
+                } else {
+                    // Handle any errors or missing data
+                    console.error('Error fetching IP feedback count:', data.message || 'No data');
+                    $scope.totalIPFeedback = 0; // Default value in case of error
+                }
+                
+                // Fetching OP Feedback Count
+                $http.post($rootScope.baseurl_main + '/load_feedback_count.php', {'module': 'OP'})
+                    .then(function(response) {
+                        // Assuming response contains 'totalOPFeedback'
+                        const data = response.data;
+    
+                        if (data.totalOPFeedback) {
+                            // Assign OP Feedback data to scope variables
+                            $scope.totalOPFeedback = data.totalOPFeedback;
+                        } else {
+                            // Handle any errors or missing data
+                            console.error('Error fetching OP feedback count:', data.message || 'No data');
+                            $scope.totalOPFeedback = 0; // Default value in case of error
+                        }
+    
+                        $rootScope.loader = false; // Stop the loader once the data is retrieved
+                    })
+                    .catch(function(error) {
+                        console.error('Error fetching OP feedback count:', error);
+                        $rootScope.loader = false; // Stop the loader in case of error
+                    });
+            })
+            .catch(function(error) {
+                console.error('Error fetching IP feedback count:', error);
+                $rootScope.loader = false; // Stop the loader in case of error
+            });
+    };
+    
+    
+
+
+    $scope.getAllFeedbacks = function(section) {
+        $rootScope.loader = true; // Start loader before sending the request
+        console.log('Fetching all feedback for section:', section); // Log section being fetched
+    
+        // Make HTTP POST request to fetch all feedback for the selected section (IP or OP)
+        $http.post($rootScope.baseurl_main + '/allFeedbacks.php', {'module': 'Feedback', 'section': section})
+            .then(function(response) {
+                // Check if the response contains expected data
+                if (response && response.data) {
+                    console.log('Response received:', response.data);
+    
+                    const data = response.data;
+                    console.log('All Feedback:', data.feedback);  // Log the feedback data
+    
+                    // Assign the retrieved feedback to the corresponding scope variable based on section
+                    if (data.feedback) {
+                        if (section === 'IP') {
+                            $scope.allFeedbacks = data.feedback; // For IP
+                        } else if (section === 'OP') {
+                            $scope.allOPFeedbacks = data.feedback; // For OP
+                        }
+                    } else {
+                        console.warn('No feedback found in response.');
+                        $scope.allFeedbacks = [];
+                        $scope.allOPFeedbacks = [];
+                    }
+                } else {
+                    console.warn('Unexpected response format:', response);
+                    $scope.allFeedbacks = [];
+                    $scope.allOPFeedbacks = [];
+                }
+            })
+            .catch(function(error) {
+                // Handle error cases
+                console.error('Error fetching all feedback data:', error);
+                $scope.allFeedbacks = [];
+                $scope.allOPFeedbacks = []; // Clear both lists if there's an error
+            })
+            .finally(function() {
+                // Stop the loader in both success and failure scenarios
+                $rootScope.loader = false;
+            });
+    };
+    
+    
+    
+
+   
+
+});
