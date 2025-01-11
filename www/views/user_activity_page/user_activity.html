@@ -1,8 +1,41 @@
 <div class="loginpage" ng-controller="TicketCtrl" ng-init="feedbackDashboard()">
 
-    <div class="content" style="margin-top: 40px;">
+    <div class="dropdown-container" style="margin-top: 75px; margin-left: 18px;">
+        <button class="dropdown-button" id="dropdownButton">Select Period</button>
+        <ul class="dropdown-menu" id="dropdownMenu">
+            <li>Today</li>
+            <li>Previous Day</li>
+            <li>Last 24 Hours</li>
+            <li>Last 7 Days</li>
+            <li>Last 30 Days</li>
+            <li>Last 90 Days</li>
+            <li>Current Month</li>
+            <li>Previous Month</li>
+            <li>Last 365 Days</li>
+            <li id="customDateOption">Custom Date</li>
+        </ul>
+    </div>
 
-        <div class="row" style="margin-top: 30px;">
+    <div id="datePickerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h4 class="modal-header">Select Your Date Range</h4>
+
+            <!-- Date Pickers Section -->
+            <div class="date-container">
+                <label for="startDate">Start Date:</label>
+                <input type="date" id="startDate" name="startDate"><br>
+                <label for="endDate">End Date:</label>
+                <input type="date" id="endDate" name="endDate">
+            </div>
+            <button id="applyDateRange">Apply</button>
+        </div>
+    </div>
+
+
+    <div class="content">
+
+        <div class="row" style="margin-top: 15px;">
             <div class="col-lg-12">
                 <div class="panel panel-default" style="overflow:auto;">
                     <div class="panel-heading">
@@ -102,7 +135,8 @@
                 <div class="panel panel-default" style="overflow:auto;">
                     <div class="panel-heading">
                         <a data-toggle="tooltip" data-placement="bottom"
-                            title="Click here for detailed analysis of incidents" style="color: inherit;" href="#!/incident_activity">
+                            title="Click here for detailed analysis of incidents" style="color: inherit;"
+                            href="#!/incident_activity">
                             <span>
                                 <h5>INCIDENT</h5>
                             </span>
@@ -209,7 +243,8 @@
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
                                         <h2 style="color:black;">
-                                            <span id="totalIPFeedback" class="count-number" ng-bind="totalIPFeedback">{{totalIPFeedback}}</span>
+                                            <span id="totalIPFeedback" class="count-number"
+                                                ng-bind="totalIPFeedback">{{totalIPFeedback}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i>
@@ -237,7 +272,8 @@
                 <div class="panel panel-default" style="overflow:auto;">
                     <div class="panel-heading">
                         <a data-toggle="tooltip" data-placement="bottom"
-                            title="Click here for detailed analysis of OP feedback" style="color: inherit;" href="#!/op_report_page">
+                            title="Click here for detailed analysis of OP feedback" style="color: inherit;"
+                            href="#!/op_report_page">
                             <span>
                                 <h5>OP FEEDBACK</h5>
                             </span>
@@ -249,7 +285,8 @@
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
                                         <h2 style="color:black;">
-                                            <span id="totalOPFeedback" class="count-number" ng-bind="totalOPFeedback">{{totalOPFeedback}}</span>
+                                            <span id="totalOPFeedback" class="count-number"
+                                                ng-bind="totalOPFeedback">{{totalOPFeedback}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i>
@@ -336,6 +373,130 @@
         margin-bottom: 15px;
     }
 
+    .dropdown-container {
+        position: relative;
+        width: 200px;
+        /* Set a fixed width for the dropdown */
+    }
+
+    .dropdown-button {
+        background-color: #62c52d;
+        color: #fff;
+        padding: 8px 12px;
+        border: none;
+        width: 100%;
+        cursor: pointer;
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .dropdown-button:after {
+        content: '\25BC';
+        /* Down arrow symbol */
+        float: right;
+        margin-left: 10px;
+    }
+
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin: 0;
+        padding: 0;
+        z-index: 10;
+    }
+
+    .dropdown-menu li {
+        list-style: none;
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+
+    .dropdown-menu li:hover {
+        background-color: #f1f1f1;
+    }
+
+    .dropdown-container.open .dropdown-menu {
+        display: block;
+        /* Display the menu when open */
+    }
+
+    /* Code for pop up when select custom date */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-content {
+        background-color: #fff;
+        margin: 15% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 350px;
+        text-align: center;
+    }
+
+    .modal-header {
+        font-size: 18px;
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+
+    .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .close:hover,
+    .close:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    /* Stacking Start Date and End Date vertically */
+    .modal-content .date-container {
+        margin-bottom: 20px;
+        margin-left: -26px;
+    }
+
+    .modal-content .date-container input {
+        width: 40%;
+        margin-bottom: 12px;
+    }
+
+    /* Apply button with specified width and padding */
+    #applyDateRange {
+        background-color: #62c52d;
+        color: white;
+        padding: 5px 7px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        width: 80px;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    #applyDateRange:hover {
+        background-color: #4b9c1e;
+    }
+
+
     @media (max-width: 768px) {
         .panel-body {
             height: auto;
@@ -350,3 +511,92 @@
         }
     }
 </style>
+
+<script>
+    // Function to format date in DD-MM-YYYY format
+    function formatDate(date) {
+        const d = new Date(date);
+        const day = String(d.getDate()).padStart(2, '0');
+        const month = String(d.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
+        const year = String(d.getFullYear()).slice(-2); // Get the last two digits of the year
+
+        return `${day}-${month}-${year}`;
+    }
+
+    // Toggle the dropdown visibility when the dropdown button is clicked
+    document.getElementById('dropdownButton').addEventListener('click', function () {
+        const dropdownContainer = document.querySelector('.dropdown-container');
+        dropdownContainer.classList.toggle('open');  // Toggle 'open' class to show/hide dropdown
+    });
+
+    // Add event listener for each dropdown item to handle item selection
+    const dropdownItems = document.querySelectorAll('.dropdown-menu li');
+    dropdownItems.forEach(item => {
+        item.addEventListener('click', function () {
+            const selectedText = this.textContent; // Get the selected text
+            document.getElementById('dropdownButton').textContent = selectedText; // Update the text
+
+            // Store the selected value in localStorage
+            localStorage.setItem('selectedPeriod', selectedText);
+
+            // Close dropdown if 'Custom Date' is selected
+            if (selectedText === 'Custom Date') {
+                document.querySelector('.dropdown-container').classList.remove('open');
+                document.getElementById('datePickerModal').style.display = "block"; // Open custom date modal if selected
+            } else {
+                document.querySelector('.dropdown-container').classList.remove('open');
+            }
+        });
+    });
+
+    // Close the dropdown if clicked outside
+    document.addEventListener('click', function (event) {
+        const dropdown = document.querySelector('.dropdown-container');
+        const modal = document.getElementById('datePickerModal');
+        if (!dropdown.contains(event.target) && !modal.contains(event.target)) {
+            dropdown.classList.remove('open');
+        }
+    });
+
+    // Reset dropdown and button behavior on page load
+    window.addEventListener('load', function () {
+        // Ensure that dropdown is functional after page load (e.g., it's not already open)
+        const dropdownContainer = document.querySelector('.dropdown-container');
+        if (dropdownContainer.classList.contains('open')) {
+            dropdownContainer.classList.remove('open'); // Close the dropdown if it's open
+        }
+
+        // Check if there is a saved period in localStorage and restore it
+        const savedPeriod = localStorage.getItem('selectedPeriod');
+        if (savedPeriod) {
+            document.getElementById('dropdownButton').textContent = savedPeriod; // Set the button text to the saved period
+        } else {
+            document.getElementById('dropdownButton').textContent = 'Select Period'; // Default text if no saved selection
+        }
+    });
+
+
+    // Modal close button functionality
+    document.querySelector('.close').addEventListener('click', function () {
+        document.getElementById('datePickerModal').style.display = "none";
+    });
+
+    // Apply date range and close the modal
+    document.getElementById('applyDateRange').addEventListener('click', function () {
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+
+        if (startDate && endDate) {
+            // Format the selected dates
+            const formattedStartDate = formatDate(startDate);
+            const formattedEndDate = formatDate(endDate);
+
+            const selectedPeriod = `${formattedStartDate} to ${formattedEndDate}`;
+            document.getElementById('dropdownButton').textContent = selectedPeriod; // Update the button with the selected date range
+            document.getElementById('datePickerModal').style.display = "none"; // Close the modal after applying
+        } else {
+            alert('Please select both start and end dates.');
+        }
+    });
+
+</script>
