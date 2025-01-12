@@ -543,6 +543,100 @@
         return `${day}-${month}-${year}`;
     }
 
+                        // Function to format date to YYYY-MM-DD
+                        function formatDate(date) {
+                            const d = new Date(date);
+                            return d.toISOString().split('T')[0]; // Extracts YYYY-MM-DD format
+                        }
+
+                        // Function to get fromDate and toDate based on selected period
+                        function getDateRange(period) {
+                            const currentDate = new Date();
+                            let fromDate, toDate;
+
+                            switch (period) {
+                                case 'Today':
+                                    fromDate = toDate = formatDate(currentDate);
+                                    break;
+                                case 'Previous Day':
+                                    currentDate.setDate(currentDate.getDate() - 1);
+                                    fromDate = toDate = formatDate(currentDate);
+                                    break;
+                                case 'Last 24 Hours':
+                                    fromDate = formatDate(new Date(currentDate.getTime() - 24 * 60 * 60 * 1000));
+                                    toDate = formatDate(currentDate);
+                                    break;
+                                case 'Last 7 Days':
+                                    fromDate = formatDate(new Date(currentDate.getTime() - 7 * 24 * 60 * 60 * 1000));
+                                    toDate = formatDate(currentDate);
+                                    break;
+                                case 'Last 30 Days':
+                                    fromDate = formatDate(new Date(currentDate.getTime() - 30 * 24 * 60 * 60 * 1000));
+                                    toDate = formatDate(currentDate);
+                                    break;
+                                case 'Last 90 Days':
+                                    fromDate = formatDate(new Date(currentDate.getTime() - 90 * 24 * 60 * 60 * 1000));
+                                    toDate = formatDate(currentDate);
+                                    break;
+                                case 'Current Month':
+                                    fromDate = formatDate(new Date(currentDate.getFullYear(), currentDate.getMonth(), 1));
+                                    toDate = formatDate(currentDate);
+                                    break;
+                                case 'Previous Month':
+                                    const previousMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+                                    fromDate = formatDate(previousMonth);
+                                    toDate = formatDate(new Date(previousMonth.getFullYear(), previousMonth.getMonth() + 1, 0));
+                                    break;
+                                case 'Last 365 Days':
+                                    fromDate = formatDate(new Date(currentDate.getTime() - 365 * 24 * 60 * 60 * 1000));
+                                    toDate = formatDate(currentDate);
+                                    break;
+                                default:
+                                    fromDate = toDate = null;
+                            }
+
+                            return { fromDate, toDate };
+                        }
+
+                        // Event listener for dropdown menu items
+                        document.querySelectorAll('.dropdown-menu li').forEach(item => {
+                            item.addEventListener('click', function () {
+                                const selectedPeriod = this.textContent;
+                                const { fromDate, toDate } = getDateRange(selectedPeriod);
+
+                                if (selectedPeriod === 'Custom Date') {
+                                    // Show the custom date modal
+                                    document.getElementById('datePickerModal').style.display = 'block';
+                                } else {
+                                    // Log or use the fromDate and toDate for predefined periods
+                                    console.log(`Selected Period: ${selectedPeriod}`);
+                                    localStorage.setItem('fromDate', fromDate);
+                                    localStorage.setItem('toDate', toDate);
+                                    window.location.reload();
+                                    console.log(`From Date: ${fromDate}, To Date: ${toDate}`);
+                                }
+                            });
+                        });
+
+                        // Event listener for custom date apply button
+                        document.getElementById('applyDateRange').addEventListener('click', function () {
+                            const startDate = document.getElementById('startDate').value;
+                            const endDate = document.getElementById('endDate').value;
+
+                            if (startDate && endDate) {
+                                console.log(`Custom Date Range Selected`);
+                                console.log(`From Date: ${startDate}, To Date: ${endDate}`);
+                                document.getElementById('datePickerModal').style.display = 'none';
+                            } else {
+                                alert('Please select both start and end dates.');
+                            }
+                        });
+
+                        // Event listener to close the custom date modal
+                        document.querySelector('.close').addEventListener('click', function () {
+                            document.getElementById('datePickerModal').style.display = 'none';
+                        });
+
     // Toggle the dropdown visibility when the dropdown button is clicked
     document.getElementById('dropdownButton').addEventListener('click', function () {
         const dropdownContainer = document.querySelector('.dropdown-container');

@@ -61,9 +61,20 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
 
     $scope.userActivityDashboard = function() {
         $rootScope.loader = true;
-        alert(1)
+
+        // Retrieve dates from localStorage
+        const fromDate = localStorage.getItem('fromDate');
+        const toDate = localStorage.getItem('toDate');
+
+        // Build the API URL with or without date range parameters
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_api/1';
+        
+        if (fromDate && toDate) {
+            apiUrl += `?fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
+        }
+
         // Fetching IP Feedback Count
-        $http.get($rootScope.baseurl_main_live + 'view/user_activity_api/1')
+        $http.get(apiUrl)
             .then(function(response) {
                 $rootScope.loader = false; // Stop the loader after receiving the response
                 const data = response.data;
@@ -82,6 +93,7 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
                 $scope.userActivity = {};  // Clear user activity in case of failure
             });
     };
+
 
 
 
