@@ -57,7 +57,32 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
             });
     };
     
-    
+    $scope.userActivity = {};
+
+    $scope.userActivityDashboard = function() {
+        $rootScope.loader = true;
+        alert(1)
+        // Fetching IP Feedback Count
+        $http.get($rootScope.baseurl_main_live + 'view/user_activity_api/1')
+            .then(function(response) {
+                $rootScope.loader = false; // Stop the loader after receiving the response
+                const data = response.data;
+
+                if (data && data.ip_feedback_count !== undefined) {
+                    // Assign IP Feedback data to scope variables
+                    $scope.userActivity = data;
+                } else {
+                    console.error('Error fetching IP feedback count:', data.message || 'Unexpected response structure');
+                    $scope.userActivity = {};
+                }
+            })
+            .catch(function(error) {
+                console.error('Error fetching IP feedback count:', error);
+                $rootScope.loader = false; // Stop the loader in case of error
+                $scope.userActivity = {};  // Clear user activity in case of failure
+            });
+    };
+
 
 
     $scope.getAllFeedbacks = function(section) {

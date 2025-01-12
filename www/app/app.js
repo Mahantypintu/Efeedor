@@ -275,6 +275,7 @@ app.config(['$routeProvider', function($routeProvider) {
     $rootScope.youimage = 'dist/img/maleavatar.png';
     //localStorage.removeItem('ehandor');
     $rootScope.baseurl_main = 'https://dev.efeedor.com/api';
+    $rootScope.baseurl_main_live = 'https://dev.efeedor.com/';
     $rootScope.baseurl = 'https://dev.efeedor.com';
 	$rootScope.weblink = 'http://dev.efeedor.com/ipfeedback'; 
     //$location.path('/');

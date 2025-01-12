@@ -1,4 +1,4 @@
-<div class="loginpage" ng-controller="TicketCtrl" ng-init="feedbackDashboard()">
+<div class="loginpage" ng-controller="TicketCtrl" ng-init="userActivityDashboard()">
 
     <div class="dropdown-container" style="margin-top: 75px; margin-left: 18px;">
         <button class="dropdown-button" id="dropdownButton">Select Period</button>
@@ -52,7 +52,7 @@
                             <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
-                                        <h2 style="color:black;"><span class="count-number">2</span>
+                                        <h2 style="color:black;"><span class="count-number">{{userActivity.isr_tickets.total}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i></span>
@@ -71,7 +71,7 @@
                             <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
-                                        <h2 style="color:black;"><span class="count-number"></span>
+                                        <h2 style="color:black;"><span class="count-number">{{userActivity.isr_tickets.open}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i></span>
@@ -90,7 +90,7 @@
                             <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
-                                        <h2 style="color:black;"><span class="count-number"></span>
+                                        <h2 style="color:black;"><span class="count-number">{{userActivity.isr_tickets.assigned}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i></span>
@@ -109,7 +109,7 @@
                             <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
-                                        <h2 style="color:black;"><span class="count-number"></span>
+                                        <h2 style="color:black;"><span class="count-number">{{userActivity.isr_tickets.closed}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i></span>
@@ -147,7 +147,7 @@
                             <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
-                                        <h2 style="color:black;"><span class="count-number"></span>
+                                        <h2 style="color:black;"><span class="count-number">{{userActivity.incident_tickets.total}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i></span>
@@ -166,7 +166,7 @@
                             <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
-                                        <h2 style="color:black;"><span class="count-number"></span>
+                                        <h2 style="color:black;"><span class="count-number">{{userActivity.incident_tickets.open}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i></span>
@@ -185,7 +185,7 @@
                             <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
-                                        <h2 style="color:black;"><span class="count-number"></span>
+                                        <h2 style="color:black;"><span class="count-number">{{userActivity.incident_tickets.assigned}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i></span>
@@ -204,7 +204,7 @@
                             <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
-                                        <h2 style="color:black;"><span class="count-number"></span>
+                                        <h2 style="color:black;"><span class="count-number">{{userActivity.incident_tickets.closed}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i></span>
@@ -243,8 +243,7 @@
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
                                         <h2 style="color:black;">
-                                            <span id="totalIPFeedback" class="count-number"
-                                                ng-bind="totalIPFeedback">{{totalIPFeedback}}</span>
+                                            <span id="totalIPFeedback">{{userActivity.ip_feedback_count}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i>
@@ -285,8 +284,7 @@
                                 <div class="panel-body" style="height: 60px;">
                                     <div class="statistic-box">
                                         <h2 style="color:black;">
-                                            <span id="totalOPFeedback" class="count-number"
-                                                ng-bind="totalOPFeedback">{{totalOPFeedback}}</span>
+                                            <span id="totalOPFeedback">{{userActivity.op_feedback_count}}</span>
                                             <span class="slight">
                                                 <i class="fa fa-play fa-rotate-270 text-warning"
                                                     style="color:lightseagreen;"> </i>
@@ -510,6 +508,28 @@
             font-size: 12px;
         }
     }
+    .dropdown-button::after {
+        content: '▼';
+        float: right;
+        margin-left: 10px;
+    }
+    .modal-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 350px;
+        margin: auto;
+        padding: 20px;
+    }
+    .dropdown-menu li:hover {
+        background-color: #e0e0e0;
+    }
+
+    #applyDateRange:hover {
+        background-color: #4a9c1e;
+        transform: scale(1.05);
+    }
 </style>
 
 <script>
@@ -517,8 +537,8 @@
     function formatDate(date) {
         const d = new Date(date);
         const day = String(d.getDate()).padStart(2, '0');
-        const month = String(d.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
-        const year = String(d.getFullYear()).slice(-2); // Get the last two digits of the year
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const year = d.getFullYear(); // Use full year for better readability
 
         return `${day}-${month}-${year}`;
     }
@@ -552,12 +572,13 @@
     // Close the dropdown if clicked outside
     document.addEventListener('click', function (event) {
         const dropdown = document.querySelector('.dropdown-container');
-        const modal = document.getElementById('datePickerModal');
-        if (!dropdown.contains(event.target) && !modal.contains(event.target)) {
+        const isDropdownButton = event.target.matches('#dropdownButton');
+        const isDropdownItem = event.target.closest('.dropdown-menu li');
+
+        if (!isDropdownButton && !isDropdownItem) {
             dropdown.classList.remove('open');
         }
     });
-
     // Reset dropdown and button behavior on page load
     window.addEventListener('load', function () {
         // Ensure that dropdown is functional after page load (e.g., it's not already open)
