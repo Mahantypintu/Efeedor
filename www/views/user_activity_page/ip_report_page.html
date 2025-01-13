@@ -1,4 +1,4 @@
-<div class="card-footer" ng-controller="TicketCtrl" style="margin-top: 50px;" ng-init="getAllFeedbacks('IP')">
+<div class="card-footer" ng-controller="TicketCtrl" style="margin-top: 50px;" ng-init="ipFeedbackData()">
     <!-- Conditional rendering based on the allTickets array -->
     <ul class="list-group" style="list-style-type: none; padding: 0; margin: 0;">
         <!-- <h5 class="card-title">FEEDBACKS COLLECTED BY: </h5> -->
@@ -12,27 +12,27 @@
         <li class="card-comment" style="padding: 0; margin: 0; border: none;">
 
             <div class="card" style="width: 100%;">
-                <div class="card-body" style="padding: 10px;">
+                <div class="card-body" style="padding: 10px;" ng-repeat="feedback in ticketsData">
                     <p class="card-text">
                         <span class="icon-text">
                             <i class="fa fa-id-badge"></i> <b style="margin-left: 2px;">Patient ID:</b> <span
-                                style="margin-left: 5px;">4102</span>
+                                style="margin-left: 5px;">{{feedback.patientid}}</span>
                         </span><br>
                         <span class="icon-text">
                             <i class="fa fa-user"></i> <b style="margin-left: 2px;">Patient Name:</b> <span
-                                style="margin-left: 5px;">DAWINE</span>
+                                style="margin-left: 5px;">{{feedback.dataset.name}}</span>
                         </span><br>
                         <span class="icon-text">
                             <i class="fa fa-building"></i> <b style="margin-left: 1px;">Floor:</b> <span
-                                style="margin-left: 5px;">2ND FLOOR</span>
+                                style="margin-left: 5px;">{{feedback.ward}}</span>
                         </span><br>
                         <span class="icon-text">
                             <i class="fa fa-bed"></i> <b style="margin-left: -4px;">Bed Number:</b> <span
-                                style="margin-left: 5px;">202</span>
+                                style="margin-left: 5px;">{{feedback.bed_no}}</span>
                         </span><br>
                         <span class="icon-text">
                             <i class="fa fa-calendar"></i> <b style="margin-left: 0px;">Date:</b> <span
-                                style="margin-left: 5px;">31-01-24, 11:51 AM</span>
+                                style="margin-left: 5px;">{{feedback.datetime}}</span>
                         </span><br>
                     </p>
 

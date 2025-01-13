@@ -1,4 +1,4 @@
-<div class="card-footer" ng-controller="TicketCtrl" style="margin-top: 50px;" ng-init="getAllFeedbacks('OP')">
+<div class="card-footer" ng-controller="TicketCtrl" style="margin-top: 50px;" ng-init="opFeedbackData()">
     <!-- Conditional rendering based on the allTickets array -->
     <ul class="list-group" style="list-style-type: none; padding: 0; margin: 0;">
         <!-- <h5 class="card-title">FEEDBACKS COLLECTED BY: </h5> -->
@@ -11,28 +11,28 @@
         <li class="card-comment" style="padding: 0; margin: 0; border: none;">
 
             <div class="card" style="width: 100%;">
-                <div class="card-body" style="padding: 10px;">
+                <div class="card-body" style="padding: 10px;" ng-repeat="feedback in ticketsData">
                     <p class="card-text">
                         <span class="icon-text">
                             <i class="fa fa-id-badge"></i> <b>Patient ID:</b> <span
-                                style="margin-left: 5px;">3994</span>
+                                style="margin-left: 5px;">{{feedback.patientid}}</span>
                         </span><br>
                         <span class="icon-text">
-                            <i class="fa fa-user"></i> <b>Patient Name:</b> <span style="margin-left: 5px;">SUDHA</span>
+                            <i class="fa fa-user"></i> <b>Patient Name:</b> <span style="margin-left: 5px;">{{feedback.dataset.name}}</span>
                         </span><br>
                         <span class="icon-text">
                             <i class="fa fa-user-md"></i> <b style="margin-left: -2px;">Speciality:</b> <span
-                                style="margin-left: 5px;">ENT</span>
+                                style="margin-left: 5px;">{{feedback.ward}}</span>
                         </span><br>
                         <span class="icon-text">
                             <i class="fa fa-calendar"></i> <b style="margin-left: -3px;">Date:</b> <span
-                                style="margin-left: 5px;">31-01-24, 3:57 PM</span>
+                                style="margin-left: 5px;">{{feedback.datetime}}</span>
                         </span><br>
                     </p>
 
                 </div>
             </div>
-            </a>
+        
         </li>
     </ul>
 

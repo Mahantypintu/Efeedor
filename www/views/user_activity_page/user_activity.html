@@ -59,7 +59,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Requests Raised</div>
 
-                                        <a href="#!/isr_activity"
+                                        <a ng-click="isr_activity('isr_activity','all')"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -78,7 +78,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Requests Unaddressed</div>
 
-                                        <a href="#!/isr_activity"
+                                        <a ng-click="isr_activity('isr_activity','open')"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -97,7 +97,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Requests Assigned</div>
 
-                                        <a href="#!/isr_activity"
+                                        <a ng-click="isr_activity('isr_activity','assigne')"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -116,7 +116,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Requests Resolved</div>
 
-                                        <a href="#!/isr_activity"
+                                        <a ng-click="isr_activity('isr_activity','close')"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -154,7 +154,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Incidents Reported</div>
 
-                                        <a href="#!/incident_activity"
+                                        <a ng-click="insident_activity('incident_activity','all')"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -173,7 +173,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Incidents Unaddressed</div>
 
-                                        <a href="#!/incident_activity"
+                                        <a ng-click="insident_activity('incident_activity','open')"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -192,7 +192,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Incidents Assigned</div>
 
-                                        <a href="#!/incident_activity"
+                                        <a ng-click="insident_activity('incident_activity','assigne')"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -211,7 +211,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Incidents Closed</div>
 
-                                        <a href="#!/incident_activity"
+                                        <a ng-click="insident_activity('incident_activity','close')"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -231,7 +231,7 @@
                     <div class="panel-heading">
                         <a data-toggle="tooltip" data-placement="bottom"
                             title="Click here for detailed analysis of IP Discharge feedback" style="color: inherit;"
-                            href="#!/ip_report_page">
+                            >
                             <span>
                                 <h5>IP FEEDBACK</h5>
                             </span>
@@ -251,7 +251,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Feedbacks Collected</div>
 
-                                        <a href="#!/ip_report_page"
+                                        <a ng-click="ip_report_page('ip_report_page','all')"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>
@@ -272,7 +272,7 @@
                     <div class="panel-heading">
                         <a data-toggle="tooltip" data-placement="bottom"
                             title="Click here for detailed analysis of OP feedback" style="color: inherit;"
-                            href="#!/op_report_page">
+                            >
                             <span>
                                 <h5>OP FEEDBACK</h5>
                             </span>
@@ -292,7 +292,7 @@
                                         </h2>
                                         <div class="small" style="font-size:14px;">Feedbacks Collected</div>
 
-                                        <a href="#!/op_report_page"
+                                        <a ng-click="op_report_page('op_report_page','all')"
                                             style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
                                             View List
                                         </a>

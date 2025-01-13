@@ -61,13 +61,13 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
 
     $scope.userActivityDashboard = function() {
         $rootScope.loader = true;
-
+        
         // Retrieve dates from localStorage
         const fromDate = localStorage.getItem('fromDate');
         const toDate = localStorage.getItem('toDate');
 
         // Build the API URL with or without date range parameters
-        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_api/1';
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_api/'+$rootScope.profilen.data.ids;
         
         if (fromDate && toDate) {
             apiUrl += `?fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
@@ -94,7 +94,166 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
             });
     };
 
+    $scope.op_report_page = function(page, type) {
+        $rootScope.pageType = type;  // Store the page type in $rootScope
+        $location.path(page);        // Navigate to the specified page
+    };
+    $scope.ticketsData = [];
+    $scope.opFeedbackData = function() {
+        $rootScope.loader = true;
+      
+        // Retrieve dates from localStorage
+        const fromDate = localStorage.getItem('fromDate');
+        const toDate = localStorage.getItem('toDate');
 
+        // Build the API URL with or without date range parameters
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_opf/'+$rootScope.pageType+'/'+$rootScope.profilen.data.ids;
+        
+        if (fromDate && toDate) {
+            apiUrl += `?fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
+        }
+
+        // Fetching IP Feedback Count
+        $http.get(apiUrl)
+            .then(function(response) {
+                $rootScope.loader = false; // Stop the loader after receiving the response
+                const data = response.data;
+
+                if (data) {
+                    // Assign IP Feedback data to scope variables
+                    $scope.ticketsData = data;
+                } else {
+                    console.error('Error fetching IP feedback count:', data.message || 'Unexpected response structure');
+                    $scope.userActivity = {};
+                }
+            })
+            .catch(function(error) {
+                console.error('Error fetching IP feedback count:', error);
+                $rootScope.loader = false; // Stop the loader in case of error
+                $scope.userActivity = {};  // Clear user activity in case of failure
+            });
+    };
+
+    $scope.ip_report_page = function(page, type) {
+        $rootScope.pageType = type;  // Store the page type in $rootScope
+        $location.path(page);        // Navigate to the specified page
+    };
+
+    $scope.ticketsData = [];
+    $scope.ipFeedbackData = function() {
+        $rootScope.loader = true;
+      
+        // Retrieve dates from localStorage
+        const fromDate = localStorage.getItem('fromDate');
+        const toDate = localStorage.getItem('toDate');
+
+        // Build the API URL with or without date range parameters
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_ipd/'+$rootScope.pageType+'/'+$rootScope.profilen.data.ids;
+        
+        if (fromDate && toDate) {
+            apiUrl += `?fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
+        }
+
+        // Fetching IP Feedback Count
+        $http.get(apiUrl)
+            .then(function(response) {
+                $rootScope.loader = false; // Stop the loader after receiving the response
+                const data = response.data;
+
+                if (data) {
+                    // Assign IP Feedback data to scope variables
+                    $scope.ticketsData = data;
+                } else {
+                    console.error('Error fetching IP feedback count:', data.message || 'Unexpected response structure');
+                    $scope.userActivity = {};
+                }
+            })
+            .catch(function(error) {
+                console.error('Error fetching IP feedback count:', error);
+                $rootScope.loader = false; // Stop the loader in case of error
+                $scope.userActivity = {};  // Clear user activity in case of failure
+            });
+    };
+
+    $scope.insident_activity = function(page, type) {
+        $rootScope.pageType = type;  // Store the page type in $rootScope
+        $location.path(page);        // Navigate to the specified page
+    };
+    $scope.ticketsData = [];
+    $scope.incidentFeedbackData = function() {
+        $rootScope.loader = true;
+      
+        // Retrieve dates from localStorage
+        const fromDate = localStorage.getItem('fromDate');
+        const toDate = localStorage.getItem('toDate');
+
+        // Build the API URL with or without date range parameters
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_incident/'+$rootScope.pageType+'/'+$rootScope.profilen.data.ids;
+        
+        if (fromDate && toDate) {
+            apiUrl += `?fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
+        }
+
+        // Fetching IP Feedback Count
+        $http.get(apiUrl)
+            .then(function(response) {
+                $rootScope.loader = false; // Stop the loader after receiving the response
+                const data = response.data;
+
+                if (data) {
+                    // Assign IP Feedback data to scope variables
+                    $scope.ticketsData = data;
+                } else {
+                    console.error('Error fetching IP feedback count:', data.message || 'Unexpected response structure');
+                    $scope.userActivity = {};
+                }
+            })
+            .catch(function(error) {
+                console.error('Error fetching IP feedback count:', error);
+                $rootScope.loader = false; // Stop the loader in case of error
+                $scope.userActivity = {};  // Clear user activity in case of failure
+            });
+    };
+
+    $scope.isr_activity = function(page, type) {
+        $rootScope.pageType = type;  // Store the page type in $rootScope
+        $location.path(page);        // Navigate to the specified page
+    };
+    $scope.ticketsData = [];
+    $scope.isrFeedbackData = function() {
+        $rootScope.loader = true;
+      
+        // Retrieve dates from localStorage
+        const fromDate = localStorage.getItem('fromDate');
+        const toDate = localStorage.getItem('toDate');
+
+        // Build the API URL with or without date range parameters
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_isr/'+$rootScope.pageType+'/'+$rootScope.profilen.data.ids;
+        
+        if (fromDate && toDate) {
+            apiUrl += `?fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
+        }
+
+        // Fetching IP Feedback Count
+        $http.get(apiUrl)
+            .then(function(response) {
+                $rootScope.loader = false; // Stop the loader after receiving the response
+                const data = response.data;
+
+                if (data) {
+                    // Assign IP Feedback data to scope variables
+                    $scope.ticketsData = data;
+                } else {
+                    console.error('Error fetching IP feedback count:', data.message || 'Unexpected response structure');
+                    $scope.userActivity = {};
+                }
+            })
+            .catch(function(error) {
+                console.error('Error fetching IP feedback count:', error);
+                $rootScope.loader = false; // Stop the loader in case of error
+                $scope.userActivity = {};  // Clear user activity in case of failure
+            });
+    };
 
 
     $scope.getAllFeedbacks = function(section) {

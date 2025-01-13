@@ -1,4 +1,4 @@
-<div class="card-footer" ng-controller="TicketCtrl" style="margin-top: 50px;" ng-init="getAllIncidents('INCIDENT')">
+<div class="card-footer" ng-controller="TicketCtrl" style="margin-top: 50px;" ng-init="incidentFeedbackData()">
     <!-- Conditional rendering based on the allTickets array -->
     <ul class="list-group" style="list-style-type: none; padding: 0; margin: 0;">
         <!-- <h5 class="card-title">REQUEST COLLECTED BY: </h5> -->
@@ -12,36 +12,36 @@
         <li class="card-comment" style="padding: 0; margin: 0; border: none;">
 
             <div class="card" style="width: 100%;">
-                <div class="card-body" style="padding: 10px;">
+                <div class="card-body" style="padding: 10px;" ng-repeat="feedback in ticketsData">
                     <p class="card-text">
                         <span class="icon-text">
                             <i class="fa fa-id-badge"></i> <b style="margin-left: 7px;">Incident ID:</b> <span
-                                style="margin-left: 5px;">INC-1</span>
+                                style="margin-left: 5px;">INC-{{feedback.id}}</span>
                         </span><br>
                         <span class="icon-text">
                             <i class="fa fa-user-plus"></i> <b>Reported by:</b> <span
-                                style="margin-left: 5px;">DEMO(5656)</span>
+                                style="margin-left: 5px;">{{feedback.patinet.name}} ({{feedback.patinet.patient_id}})</span>
                         </span><br>
                         <span class="icon-text">
                             <i class="fa fa-tag"></i> <b style="margin-left: 5px;">Incident/Category:</b> <span
-                                style="margin-left: 5px;">Medicine stock out</span>
+                                style="margin-left: 5px;">{{feedback.department.name}}</span>
                         </span><br>
                         <span class="icon-text">
-                            <i class="fa fa-user"></i> <b style="margin-left: 5px;">Assigned To:</b> <span style="margin-left: 5px;">PINTU</span>
+                            <i class="fa fa-user"></i> <b style="margin-left: 5px;">Assigned To:</b> <span
+                                style="margin-left: 5px;">{{feedback.department.name}}</span>
                         </span><br>
                         <span class="icon-text">
                             <i class="fa fa-exclamation-triangle"></i> <b>Severity:</b> <span
-                                style="margin-left: 5px;">No-harm</span>
+                                style="margin-left: 5px;">{{feedback.incident_type}}</span>
                         </span><br>
                         <span class="icon-text">
-                            <i class="fa fa-flag"></i> <b>Priority:</b> <span style="margin-left: 5px;">Medium</span>
+                            <i class="fa fa-flag"></i> <b>Priority:</b> <span style="margin-left: 5px;">{{feedback.priority}}</span>
                         </span><br>
                         <span class="icon-text">
-                            <i class="fa fa-calendar"></i> <b>Reported on:</b> <span style="margin-left: 5px;">03-01-25,
-                                5:33 PM</span>
+                            <i class="fa fa-calendar"></i> <b>Reported on:</b> <span style="margin-left: 5px;">{{feedback.created_on}}</span>
                         </span><br>
                         <span class="icon-text">
-                            <i class="fa fa-circle"></i> <b>Status:</b> <span style="margin-left: 5px;">Reopened</span>
+                            <i class="fa fa-circle"></i> <b>Status:</b> <span style="margin-left: 5px;">{{feedback.status}}</span>
                         </span><br>
                     </p>
 
