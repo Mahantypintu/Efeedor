@@ -599,6 +599,7 @@ app.controller('interimFeedback', function ($rootScope, $scope, $http, $location
 		$rootScope.loader = true;
 
 		$scope.feedback.patientType = "INTERIM";
+		$scope.feedback.loginemail = $rootScope.profilen.data.email;
 
 		$scope.feedback.administratorId = $rootScope.adminId;
 

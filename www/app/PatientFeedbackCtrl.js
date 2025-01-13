@@ -16946,6 +16946,14 @@ app.controller(
         alert("Please select any value between 0 to 10 for how  likely you are to recommend this hospital to others");
         return false;
       }
+
+       if (
+			($scope.feedback.recommend1Score >= 0 && $scope.feedback.recommend1Score <= 3) &&
+			($scope.feedback.detractorcomment === "" || $scope.feedback.detractorcomment === undefined)
+		) {
+			alert("Please describe reason for low rating");
+			return false;
+		}
       /*if($scope.attendantValue == true){
       if($scope.feedback.relationshipText == '' || $scope.feedback.relationshipText == undefined){
         alert("Please provide relation with Attendant")
@@ -16956,7 +16964,7 @@ app.controller(
       $rootScope.loader = true;
 
     
-      $scope.feedback.loginemail = $rootScope.email;
+      $scope.feedback.loginemail = $rootScope.profilen.data.email;
 
       $scope.feedback.patientType = "In-Patient";
 

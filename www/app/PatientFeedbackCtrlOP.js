@@ -863,6 +863,14 @@ app.controller('PatientFeedbackCtrlOP', function ($rootScope, $scope, $http, $lo
             return false;
         }
 
+        if (
+			($scope.feedback.recommend1Score >= 0 && $scope.feedback.recommend1Score <= 3) &&
+			($scope.feedback.detractorcomment === "" || $scope.feedback.detractorcomment === undefined)
+		) {
+			alert("Please describe reason for low rating");
+			return false;
+		}
+
         //if ($scope.feedback.staffname === '' || typeof $scope.feedback.staffname === 'undefined') {
         // alert('Please enter staff name');
         //}
@@ -876,6 +884,7 @@ app.controller('PatientFeedbackCtrlOP', function ($rootScope, $scope, $http, $lo
 
         $rootScope.loader = true;
         $scope.feedback.patientType = "Out-Patient";
+        $scope.feedback.loginemail = $rootScope.profilen.data.email;
         $scope.feedback.administratorId = $rootScope.adminId;
         $scope.feedback.wardid = $rootScope.wardid;
         $scope.feedback.recommend1Score = $scope.recommend1_definite_grey / 2;

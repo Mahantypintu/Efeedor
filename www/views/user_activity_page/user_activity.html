@@ -305,6 +305,46 @@
             </div>
         </div>
 
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default" style="overflow:auto;">
+                    <div class="panel-heading">
+                        <a data-toggle="tooltip" data-placement="bottom"
+                            title="Click here for detailed analysis of Patient Complaints" style="color: inherit;"
+                            >
+                            <span>
+                                <h5>PATIENT COMPLAINTS</h5>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="panel-body" style="height:135px; max-height:150px;">
+                        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                            <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
+                                <div class="panel-body" style="height: 60px;">
+                                    <div class="statistic-box">
+                                        <h2 style="color:black;">
+                                            <span id="totalOPFeedback">{{userActivity.pc_feedback_count}}</span>
+                                            <span class="slight">
+                                                <i class="fa fa-play fa-rotate-270 text-warning"
+                                                    style="color:lightseagreen;"> </i>
+                                            </span>
+                                        </h2>
+                                        <div class="small" style="font-size:14px;">Complaint Collected</div>
+
+                                        <a ng-click="pcf_report_page('pcf_report_page','all')"
+                                            style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
+                                            View List
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
 
     </div>
 
