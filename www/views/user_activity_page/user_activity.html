@@ -51,8 +51,126 @@
         </div>
 
         <div class="content">
-            <p ng-show="fromDate"><b>Date Range:</b>{{fromDate}} - {{toDate}}</p>
+            <p ng-show="fromDate"><b>Date range:</b>{{fromDate}} - {{toDate}}</p>
             <div class="row" style="margin-top: 15px;">
+                <div class="col-lg-12">
+                    <div class="panel panel-default" style="overflow:auto;">
+                        <div class="panel-heading">
+                            <a data-toggle="tooltip" data-placement="bottom"
+                                title="Click here for detailed analysis of IP Discharge feedback"
+                                style="color: inherit;">
+                                <span>
+                                    <h5>IP FEEDBACK</h5>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="panel-body" style="height:135px; max-height:150px;">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                                <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
+                                    <div class="panel-body" style="height: 60px;">
+                                        <div class="statistic-box">
+                                            <h2 style="color:black;">
+                                                <span id="totalIPFeedback">{{userActivity.ip_feedback_count}}</span>
+                                                <span class="slight">
+                                                    <i class="fa fa-play fa-rotate-270 text-warning"
+                                                        style="color:lightseagreen;"> </i>
+                                                </span>
+                                            </h2>
+                                            <div class="small" style="font-size:14px;">IP Feedbacks Collected</div>
+
+                                            <a ng-click="ip_report_page('ip_report_page','all')"
+                                                style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
+                                                View List
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <br>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="panel panel-default" style="overflow:auto;">
+                        <div class="panel-heading">
+                            <a data-toggle="tooltip" data-placement="bottom"
+                                title="Click here for detailed analysis of OP feedback" style="color: inherit;">
+                                <span>
+                                    <h5>OP FEEDBACK</h5>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="panel-body" style="height:135px; max-height:150px;">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                                <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
+                                    <div class="panel-body" style="height: 60px;">
+                                        <div class="statistic-box">
+                                            <h2 style="color:black;">
+                                                <span id="totalOPFeedback">{{userActivity.op_feedback_count}}</span>
+                                                <span class="slight">
+                                                    <i class="fa fa-play fa-rotate-270 text-warning"
+                                                        style="color:lightseagreen;"> </i>
+                                                </span>
+                                            </h2>
+                                            <div class="small" style="font-size:14px;">OP Feedbacks Collected</div>
+
+                                            <a ng-click="op_report_page('op_report_page','all')"
+                                                style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
+                                                View List
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="panel panel-default" style="overflow:auto;">
+                        <div class="panel-heading">
+                            <a data-toggle="tooltip" data-placement="bottom"
+                                title="Click here for detailed analysis of Patient Complaints" style="color: inherit;">
+                                <span>
+                                    <h5>PATIENT COMPLAINTS</h5>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="panel-body" style="height:135px; max-height:150px;">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                                <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
+                                    <div class="panel-body" style="height: 60px;">
+                                        <div class="statistic-box">
+                                            <h2 style="color:black;">
+                                                <span id="totalOPFeedback">{{userActivity.pc_feedback_count}}</span>
+                                                <span class="slight">
+                                                    <i class="fa fa-play fa-rotate-270 text-warning"
+                                                        style="color:lightseagreen;"> </i>
+                                                </span>
+                                            </h2>
+                                            <div class="small" style="font-size:14px;">Complaints Captured</div>
+
+                                            <a ng-click="pcf_report_page('pcf_report_page','all')"
+                                                style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
+                                                View List
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+
+            <div class="row">
                 <div class="col-lg-12">
                     <div class="panel panel-default" style="overflow:auto;">
                         <div class="panel-heading">
@@ -250,122 +368,6 @@
             </div>
             <br>
 
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="panel panel-default" style="overflow:auto;">
-                        <div class="panel-heading">
-                            <a data-toggle="tooltip" data-placement="bottom"
-                                title="Click here for detailed analysis of IP Discharge feedback"
-                                style="color: inherit;">
-                                <span>
-                                    <h5>IP FEEDBACK</h5>
-                                </span>
-                            </a>
-                        </div>
-                        <div class="panel-body" style="height:135px; max-height:150px;">
-                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
-                                <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
-                                    <div class="panel-body" style="height: 60px;">
-                                        <div class="statistic-box">
-                                            <h2 style="color:black;">
-                                                <span id="totalIPFeedback">{{userActivity.ip_feedback_count}}</span>
-                                                <span class="slight">
-                                                    <i class="fa fa-play fa-rotate-270 text-warning"
-                                                        style="color:lightseagreen;"> </i>
-                                                </span>
-                                            </h2>
-                                            <div class="small" style="font-size:14px;">Feedbacks Collected</div>
-
-                                            <a ng-click="ip_report_page('ip_report_page','all')"
-                                                style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
-                                                View List
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <br>
-
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="panel panel-default" style="overflow:auto;">
-                        <div class="panel-heading">
-                            <a data-toggle="tooltip" data-placement="bottom"
-                                title="Click here for detailed analysis of OP feedback" style="color: inherit;">
-                                <span>
-                                    <h5>OP FEEDBACK</h5>
-                                </span>
-                            </a>
-                        </div>
-                        <div class="panel-body" style="height:135px; max-height:150px;">
-                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
-                                <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
-                                    <div class="panel-body" style="height: 60px;">
-                                        <div class="statistic-box">
-                                            <h2 style="color:black;">
-                                                <span id="totalOPFeedback">{{userActivity.op_feedback_count}}</span>
-                                                <span class="slight">
-                                                    <i class="fa fa-play fa-rotate-270 text-warning"
-                                                        style="color:lightseagreen;"> </i>
-                                                </span>
-                                            </h2>
-                                            <div class="small" style="font-size:14px;">Feedbacks Collected</div>
-
-                                            <a ng-click="op_report_page('op_report_page','all')"
-                                                style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
-                                                View List
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="panel panel-default" style="overflow:auto;">
-                        <div class="panel-heading">
-                            <a data-toggle="tooltip" data-placement="bottom"
-                                title="Click here for detailed analysis of Patient Complaints" style="color: inherit;">
-                                <span>
-                                    <h5>PATIENT COMPLAINTS</h5>
-                                </span>
-                            </a>
-                        </div>
-                        <div class="panel-body" style="height:135px; max-height:150px;">
-                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
-                                <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
-                                    <div class="panel-body" style="height: 60px;">
-                                        <div class="statistic-box">
-                                            <h2 style="color:black;">
-                                                <span id="totalOPFeedback">{{userActivity.pc_feedback_count}}</span>
-                                                <span class="slight">
-                                                    <i class="fa fa-play fa-rotate-270 text-warning"
-                                                        style="color:lightseagreen;"> </i>
-                                                </span>
-                                            </h2>
-                                            <div class="small" style="font-size:14px;">Complaint Collected</div>
-
-                                            <a ng-click="pcf_report_page('pcf_report_page','all')"
-                                                style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
-                                                View List
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
             <a ng-click="userActivityDashboard()" id="RELOAD_DATA" style="display:none">CLICK ME</a>
 
 

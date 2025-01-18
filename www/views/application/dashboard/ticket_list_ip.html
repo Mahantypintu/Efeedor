@@ -11,7 +11,7 @@
                 style="text-decoration: none; color: inherit;">
                 <div class="card" style="width: 100%;">
                     <div class="card-body" style="padding: 10px;">
-                        <h5 class="card-title">Ticket Details</h5>
+
                         <p class="card-text">
                             <i class="fa fa-user"></i> <b>Patient ID:</b> <span style="font-size: 14px;">{{
                                 ticket.patientid }}</span><br>
@@ -24,7 +24,12 @@
                                 ticket.departmentName }}</span><br>
                             <i class="fa fa-calendar"></i> <b>Created on:</b> <span style="font-size: 14px;">{{
                                 ticket.created_on | date:'dd MMMM yyyy,
-                                hh:mm a' }}</span>
+                                hh:mm a' }}</span><br>
+                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
+                                <i class="fa fa-circle"></i> <b>Status:</b> <span style="font-size: 14px;">{{
+                                    ticket.status }}</span>
+                            </a>
+
                         </p>
                     </div>
                 </div>
@@ -32,9 +37,10 @@
         </li>
     </ul>
 
-    <div >
+    <div>
         <a href="#!/ticket_dashboard">
-            <button class="btn btn-primary" style="text-align: left;width: 70px;margin-left: 10px; margin-top: 130px; font-size: 18px;">Back</button>
+            <button class="btn btn-primary"
+                style="text-align: left;width: 70px;margin-left: 10px; margin-top: 130px; font-size: 18px;">Back</button>
         </a>
     </div>
 
