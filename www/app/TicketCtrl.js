@@ -1,4 +1,4 @@
-app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $window) {
+app.controller('TicketCtrlUser', function ($rootScope, $scope, $http, $location, $window) {
     $window.setTimeout(function () {
         $(window).scrollTop(0);
     }, 0);
