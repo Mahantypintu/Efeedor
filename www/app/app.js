@@ -189,7 +189,7 @@ app.config(['$routeProvider', function($routeProvider) {
     }).
     when("/ticket_dashboard", {
         templateUrl: "views/application/dashboard/ticket_dashboard.html",
-        controller: "TicketCtrl"
+    controller: "TicketCtrl"
 
     }).
     when("/ticket_list_ip", {

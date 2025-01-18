@@ -134,7 +134,8 @@ $scope.getTicketDetail = function() {
             status: $scope.ticketDetail.status,
             additionalDetails: $scope.form.additionalDetails,
             capa: $scope.form.capa,
-            comment: $scope.form.comment
+            comment: $scope.form.comment,
+            module:$rootScope.TicketDepartment
         };
 
         // Send the data to your server
