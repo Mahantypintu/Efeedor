@@ -18,7 +18,7 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
     $scope.ticketDashboard = function() {
         $rootScope.loader = true;
         
-        $http.post($rootScope.baseurl_main + '/ticketDashboard.php', {'module':$rootScope.TicketDepartment})
+        $http.post($rootScope.baseurl_main + '/ticketDashboard.php', {'module':$rootScope.TicketDepartment,'uid':$rootScope.profilen.data.ids})
             .then(function(response) {
                 // Assuming response contains an object with the keys: totalTicket, openTicket, closedTicket
                 const data = response.data;
@@ -44,7 +44,7 @@ app.controller('TicketCtrl', function($rootScope, $scope, $http, $location, $win
         $scope.ticketType = localStorage.getItem('ticketType');
         $rootScope.SectionStatus = localStorage.getItem('ticketType');
         // Make HTTP POST request to fetch tickets
-        $http.post($rootScope.baseurl_main + '/allTickets.php', {'module':$rootScope.TicketDepartment, 'section': section,'status':$scope.ticketType})
+        $http.post($rootScope.baseurl_main + '/allTickets.php', {'module':$rootScope.TicketDepartment, 'section': section,'status':$scope.ticketType,'uid':$rootScope.profilen.data.ids})
             .then(function(response) {
                 // Check if the response contains expected data
                 if (response && response.data) {

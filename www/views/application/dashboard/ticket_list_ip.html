@@ -12,7 +12,7 @@
                 <div class="card" style="width: 100%;">
                     <div class="card-body" style="padding: 10px;">
                         <h5 class="card-title">Ticket Details</h5>
-                        <p class="card-text">
+                        <p class="card-text" ng-show="TicketDepartment != 'ISR'">
                             <i class="fa fa-user"></i> <b>Patient ID:</b> <span style="font-size: 14px;">{{
                                 ticket.patientid }}</span><br>
                             <i class="fa fa-user-circle"></i> <b>Patient Name:</b> <span style="font-size: 14px;">{{
@@ -22,9 +22,19 @@
                                 ticket.reasonText }}</span><br>
                             <i class="fa fa-building"></i> <b>Department:</b> <span style="font-size: 14px;">{{
                                 ticket.departmentName }}</span><br>
-                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span style="font-size: 14px;">{{
-                                ticket.created_on | date:'dd MMMM yyyy,
-                                hh:mm a' }}</span>
+                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span>
+                        </p>
+                        <p class="card-text" ng-show="TicketDepartment == 'ISR'">
+                            <i class="fa fa-user"></i> <b>Employee ID:</b> <span style="font-size: 14px;">{{
+                                ticket.patientid }}</span><br>
+                            <i class="fa fa-user-circle"></i> <b>Patient Name:</b> <span style="font-size: 14px;">{{
+                                ticket.dataset.name || 'Unknown'
+                                }}</span><br>
+                            <i class="fa fa-question-circle"></i> <b>Concern:</b> <span style="font-size: 14px;">{{
+                                ticket.reasonText }}</span><br>
+                            <i class="fa fa-building"></i> <b>Department:</b> <span style="font-size: 14px;">{{
+                                ticket.departmentName }}</span><br>
+                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span>
                         </p>
                     </div>
                 </div>
