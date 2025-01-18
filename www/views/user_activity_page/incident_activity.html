@@ -3,16 +3,16 @@
     <ul class="list-group" style="list-style-type: none; padding: 0; margin: 0;">
         <h5 class="card-title">ALL INCIDENTS</h5>
         <!-- Show "No Ticket Found" when allTickets is empty -->
-        <!-- <li class="text-center" style="padding: 20px; color: #6c757d;" ng-if="!allFeedbacks || allFeedbacks.length === 0">
-            No Feedback Found
-        </li> -->
+        <li class="text-center" style="padding: 20px; color: #6c757d;" ng-if="!ticketsData || ticketsData.length === 0">
+            No Incidents Found
+        </li>
         <!-- Loop through tickets if available -->
         <!-- ng-repeat="feedback in allIPFeedbacks" -->
 
         <li class="card-comment" style="padding: 0; margin: 0; border: none;">
 
             <div class="card" style="width: 100%;">
-                <div class="card-body" style="padding: 10px;" ng-repeat="feedback in ticketsData">
+                <div class="card-body" style="padding: 10px; border-bottom: 2px solid rgba(0, 0, 0, 0.1);" ng-repeat="feedback in ticketsData">
                     <p class="card-text">
                         <span class="icon-text">
                             <i class="fa fa-id-badge"></i> <b style="margin-left: 7px;">Incident ID:</b> <span
