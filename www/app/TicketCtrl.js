@@ -356,6 +356,12 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
          $scope.isDropdownOpen = !$scope.isDropdownOpen;
      };
 
+     $scope.gobackHome = function(){
+        $location.path('/profile');
+     }
+     $scope.gobackUserActivity = function(){
+        $location.path('/user_activity');
+     }
      // Format date helper
      function formatDate(date) {
          const d = new Date(date);
