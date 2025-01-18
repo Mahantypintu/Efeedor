@@ -343,7 +343,7 @@
                 </div>
             </div>
         </div>
-
+        <a ng-click="userActivityDashboard()"  id="RELOAD_DATA" style="display:none">CLICK ME</a>
 
 
     </div>
@@ -603,19 +603,19 @@
                                     fromDate = toDate = formatDate(currentDate);
                                     break;
                                 case 'Last 24 Hours':
-                                    fromDate = formatDate(new Date(currentDate.getTime() - 24 * 60 * 60 * 1000));
+                                    fromDate = formatDate(new Date(currentDate.getTime() ));
                                     toDate = formatDate(currentDate);
                                     break;
                                 case 'Last 7 Days':
-                                    fromDate = formatDate(new Date(currentDate.getTime() - 7 * 24 * 60 * 60 * 1000));
+                                    fromDate = formatDate(new Date(currentDate.getTime() - 6 * 24 * 60 * 60 * 1000));
                                     toDate = formatDate(currentDate);
                                     break;
                                 case 'Last 30 Days':
-                                    fromDate = formatDate(new Date(currentDate.getTime() - 30 * 24 * 60 * 60 * 1000));
+                                    fromDate = formatDate(new Date(currentDate.getTime() - 29 * 24 * 60 * 60 * 1000));
                                     toDate = formatDate(currentDate);
                                     break;
                                 case 'Last 90 Days':
-                                    fromDate = formatDate(new Date(currentDate.getTime() - 90 * 24 * 60 * 60 * 1000));
+                                    fromDate = formatDate(new Date(currentDate.getTime() - 89 * 24 * 60 * 60 * 1000));
                                     toDate = formatDate(currentDate);
                                     break;
                                 case 'Current Month':
@@ -652,7 +652,7 @@
                                     console.log(`Selected Period: ${selectedPeriod}`);
                                     localStorage.setItem('fromDate', fromDate);
                                     localStorage.setItem('toDate', toDate);
-                                    window.location.reload();
+                                    $('#RELOAD_DATA').click();
                                     console.log(`From Date: ${fromDate}, To Date: ${toDate}`);
                                 }
                             });

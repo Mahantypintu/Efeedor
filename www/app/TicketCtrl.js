@@ -70,7 +70,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_api/' + $rootScope.profilen.data.ids;
 
         if (fromDate && toDate) {
-            apiUrl += `?fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
+            apiUrl += `?tdate=${encodeURIComponent(fromDate)}&fdate=${encodeURIComponent(toDate)}`;
         }
 
         // Fetching IP Feedback Count
