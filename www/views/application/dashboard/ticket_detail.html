@@ -1,0 +1,150 @@
+<div class="container" ng-controller="TicketCtrl" ng-init="getTicketDetail()">
+    <h2 class="mt-4">Ticket Detail</h2>
+
+    <table class="table table-bordered" style="border: 1px solid grey;">
+        <tr>
+            <th>Patient Details</th>
+            <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
+        </tr>
+        <tr>
+            <th>Ticket Details</th>
+            <td>Rated {{ ticketDetail.rating }} for {{ ticketDetail.departmentName }}</td>
+        </tr>
+        <tr>
+            <th>Concern</th>
+            <td>{{ ticketDetail.reasonText }}</td>
+        </tr>
+        <tr>
+            <th>Created On</th>
+            <td>{{ ticketDetail.created_on | date:'hh:mm a, dd-MM-yy' }}</td>
+        </tr>
+        <tr>
+            <th>Ticket Status</th>
+            <td>
+                <div>
+                    <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
+                        <option value="Open" ng-selected="ticketDetail.status === 'Open'">Open</option>
+                        <option value="Addressed" ng-selected="ticketDetail.status === 'Addressed'">Address</option>
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'">Close</option>
+                    </select>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Address Section (When status is Addressed and not submitted) -->
+    <div class="status-section" ng-hide="SectionStatus == 'CLOSED'" ng-if="ticketDetail.status === 'Addressed'"
+        style="margin-left:7px;">
+        <h5>Address this ticket</h5>
+        <textarea class="form-control" placeholder="Please enter your initial response message" rows="3"
+            ng-model="form.addressDetails"></textarea>
+        <div style="text-align: center; margin-top: 15px;">
+            <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+        </div>
+    </div>
+
+    <!-- RCA and CAPA Section (When status is Closed and not submitted) -->
+    <div class="status-section" ng-hide="SectionStatus == 'CLOSED'" ng-if="ticketDetail.status === 'Closed'"
+        style="margin-left:7px;">
+        <h5>Please submit an RCA and CAPA to close this ticket</h5>
+        <textarea class="form-control mb-3" placeholder="Enter an RCA (Root Cause Analysis)" rows="4"
+            ng-model="form.rca"></textarea>
+        <textarea class="form-control mb-3" placeholder="Enter CAPA (Corrective Action and Preventive Action)" rows="4"
+            ng-model="form.capa"></textarea>
+        <div style="text-align: center;">
+            <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+        </div>
+    </div>
+    <div ng-if="ticketDetail.status === 'Closed && formSubmitted'" style="margin-top: 10px;margin-left: 10px;">
+        Status: <strong>Closed</strong>
+    </div>
+
+
+    <div >
+        <a href="#!/ticket_list_ip">
+            <button class="btn btn-primary" style="text-align: left;width: 70px;margin-left: 10px; margin-top: 130px; font-size: 18px;">Back</button>
+        </a>
+    </div>
+
+
+</div>
+
+<script>
+
+    
+
+    $scope.submitAddress = function () {
+        if ($scope.form.addressDetails) {
+            alert("Address submitted successfully!");
+            $scope.form.addressSubmitted = true;
+            $scope.form.addressDetails = ''; // Clear the input
+        } else {
+            alert("Please enter an address message.");
+        }
+    };
+
+    $scope.formSubmitted = false;
+    $scope.submitForm = function () {
+        if ($scope.form.rca && $scope.form.capa) {
+            alert("RCA and CAPA submitted successfully!");
+            $scope.form.closeSubmitted = true;
+            $scope.formSubmitted = true;
+            $scope.form.rca = '';
+            $scope.form.capa = '';
+        } else {
+            alert("Please enter both RCA and CAPA.");
+        }
+    };
+
+
+</script>
+
+
+<style>
+    .table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+    }
+
+    th {
+        background-color: transparent;
+        color: black;
+    }
+
+
+    .status-section {
+        margin-top: 20px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+        margin-left: 0;
+        margin-bottom: 0;
+    }
+
+    .status-section h5 {
+        margin: 0 0 15px;
+        text-align: left;
+        background-color: #d3d3d3;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .status-section textarea {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .status-section button {
+        display: block;
+        margin: 0 auto;
+    }
+</style>

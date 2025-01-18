@@ -179,14 +179,102 @@ app.config(['$routeProvider', function($routeProvider) {
         }).
     when("/handoverReport", {
         templateUrl: "views/application/handoverReport.html",
+        controller: "TicketCtrl"
+
+    }).
+    when("/main_dashboard", {
+        templateUrl: "views/application/main_dashboard/main_dashboard.html",
+        controller: "TicketCtrl"
+
+    }).
+    when("/ticket_dashboard", {
+        templateUrl: "views/application/dashboard/ticket_dashboard.html",
+        controller: "TicketCtrl"
+
+    }).
+    when("/ticket_list_ip", {
+        templateUrl: "views/application/dashboard/ticket_list_ip.html",
         controller: "ApplicationCtrl"
 
     }).
-    when("/nursenotes", {
-        templateUrl: "views/application/nursenote/list.html",
-        controller: "NurseNotesCtrl"
+    when("/openticket_list", {
+        templateUrl: "views/application/dashboard/openticket_list.html",
+        controller: "TicketCtrl"
 
     }).
+    when("/closeticket_list", {
+        templateUrl: "views/application/dashboard/closeticket_list.html",
+        controller: "TicketCtrl"
+
+    }).
+    when("/ticket_detail", {
+        templateUrl: "views/application/dashboard/ticket_detail.html",
+        controller: "TicketCtrl"
+
+    }).
+    when("/op_ticket_dashboard", {
+        templateUrl: "views/application/op_dashboard/op_ticket_dashboard.html",
+        controller: "TicketCtrl"
+
+    }).
+    when("/ticket_list_op", {
+        templateUrl: "views/application/op_dashboard/ticket_list_op.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/openticket_list", {
+        templateUrl: "views/application/op_dashboard/openticket_list.html",
+        controller: "TicketCtrl"
+
+    }).
+    when("/closeticket_list", {
+        templateUrl: "views/application/op_dashboard/closeticket_list.html",
+        controller: "TicketCtrl"
+
+    }).
+   
+    when("/pcf_ticket_dashbaord", {
+        templateUrl: "views/application/pcf_dashboard/pcf_ticket_dashbaord.html",
+        controller: "TicketCtrl"
+
+    }).
+    when("/ticket_list_pcf", {
+        templateUrl: "views/application/pcf_dashboard/ticket_list_pcf.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/openticket_list", {
+        templateUrl: "views/application/pcf_dashboard/openticket_list.html",
+        controller: "TicketCtrl"
+
+    }).
+    when("/closeticket_list", {
+        templateUrl: "views/application/pcf_dashboard/closeticket_list.html",
+        controller: "TicketCtrl"
+
+    }).
+
+    when("/isr_ticket_dashbaord", {
+        templateUrl: "views/application/isr_dashbaord/isr_ticket_dashbaord.html",
+        controller: "TicketCtrl"
+
+    }).
+    when("/ticket_list_isr", {
+        templateUrl: "views/application/isr_dashbaord/ticket_list_isr.html",
+        controller: "ApplicationCtrl"
+
+    }).
+    when("/openticket_list", {
+        templateUrl: "views/application/isr_dashbaord/openticket_list.html",
+        controller: "TicketCtrl"
+
+    }).
+    when("/closeticket_list", {
+        templateUrl: "views/application/isr_dashbaord/closeticket_list.html",
+        controller: "TicketCtrl"
+
+    }).
+    
     when("/nursenotel1", {
         templateUrl: "views/application/nursenote/nursenotel1.html",
         controller: "NurseNotesCtrl"
@@ -282,6 +370,7 @@ app.config(['$routeProvider', function($routeProvider) {
     $rootScope.loginactive = true;
     $rootScope.activesubmenu = false;
     $rootScope.loader = false;
+    $rootScope.TicketDepartment = 'IP';
 	$rootScope.gotoqrpage = function(){
 		$location.path('/qrscan');
 	}
