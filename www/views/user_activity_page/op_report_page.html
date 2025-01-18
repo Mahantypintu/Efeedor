@@ -1,7 +1,7 @@
 <div class="card-footer" ng-controller="TicketCtrl" style="margin-top: 50px;" ng-init="opFeedbackData()">
     <!-- Conditional rendering based on the allTickets array -->
     <ul class="list-group" style="list-style-type: none; padding: 0; margin: 0;">
-        <!-- <h5 class="card-title">FEEDBACKS COLLECTED BY: </h5> -->
+        <h5 class="card-title">ALL OP FEEDBACKS</h5>
         <!-- Show "No Ticket Found" when allTickets is empty -->
         <li class="text-center" style="padding: 20px; color: #6c757d;" ng-if="!ticketsData || ticketsData.length === 0">
             No Feedback Found
@@ -86,9 +86,10 @@
 
     .card-title {
         font-size: 18px;
-        color: #007bff;
+        color: rgba(0, 0, 0, 0.7);
         margin-bottom: 10px;
         text-align: left;
+        font-weight: 600;
     }
 
     .card-text {
@@ -99,9 +100,7 @@
         text-align: left;
     }
 
-    .card:hover {
-        transform: scale(1.02);
-    }
+    
 
     .text-center {
         text-align: center;
