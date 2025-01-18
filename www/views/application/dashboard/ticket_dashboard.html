@@ -1,6 +1,6 @@
 <div class="row" ng-controller="TicketCtrl" ng-init="ticketDashboard()">
     <div class="col-lg-3 col-6">
-        <select ng-model="selectedDepartment" ng-change="change_department(selectedDepartment)" style="margin-top:100px; width:100%">
+        <select class="drop-select" ng-model="selectedDepartment" ng-change="change_department(selectedDepartment)" style="margin-top:100px; width:100%">
             <option value="IP">IP</option>
             <option value="OP">OP</option>
             <option value="ISR">ISR</option>
@@ -75,6 +75,17 @@
         /* Adjusting width for larger screens */
         max-width: 48%;
         box-sizing: border-box;
+    }
+
+    .dropdown-select {
+        background-color: lightseagreen;
+        color: #fff;
+        padding: 8px 12px;
+        border: none;
+        width: 100%;
+        cursor: pointer;
+        font-size: 14px;
+        text-align: left;
     }
 
     /* Small box styling */

@@ -4,7 +4,7 @@
         <h5 class="card-title">ALL OP FEEDBACKS</h5>
         <!-- Show "No Ticket Found" when allTickets is empty -->
         <li class="text-center" style="padding: 20px; color: #6c757d;" ng-if="!ticketsData || ticketsData.length === 0">
-            No Feedback Found
+            No Feedbacks Found
         </li>
         <!-- Loop through tickets if available -->
         <!-- ng-repeat="feedback in allOPFeedbacks" -->
@@ -14,7 +14,7 @@
                 <div class="card-body" style="padding: 10px;" ng-repeat="feedback in ticketsData">
                     <p class="card-text">
                         <span class="icon-text">
-                            <i class="fa fa-id-badge"></i> <b>Patient ID:</b> <span
+                            <i class="fa fa-id-badge"></i> <b>Patient UHID:</b> <span
                                 style="margin-left: 5px;">{{feedback.patientid}}</span>
                         </span><br>
                         <span class="icon-text">
@@ -25,7 +25,7 @@
                                 style="margin-left: 5px;">{{feedback.ward}}</span>
                         </span><br>
                         <span class="icon-text">
-                            <i class="fa fa-calendar"></i> <b style="margin-left: -3px;">Date:</b> <span
+                            <i class="fa fa-calendar"></i> <b style="margin-left: -3px;">Date & Time:</b> <span
                                 style="margin-left: 5px;">{{feedback.datetime}}</span>
                         </span><br>
                     </p>
