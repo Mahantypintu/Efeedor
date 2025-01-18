@@ -70,6 +70,8 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_api/' + $rootScope.profilen.data.ids;
 
         if (fromDate && toDate) {
+            $scope.fromDate = fromDate;
+            $scope.toDate = toDate;
             apiUrl += `?tdate=${encodeURIComponent(fromDate)}&fdate=${encodeURIComponent(toDate)}`;
         }
 
