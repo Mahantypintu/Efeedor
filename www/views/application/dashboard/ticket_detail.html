@@ -1,7 +1,7 @@
 <div class="container" ng-controller="TicketCtrl" ng-init="getTicketDetail()">
     <h2 class="mt-4">Ticket Detail</h2>
 
-    <table class="table table-bordered" style="border: 1px solid grey;">
+    <table class="table table-bordered" style="border: 1px solid grey;" ng-show="TicketDepartment != 'ISR' && TicketDepartment != 'INCIDENT' && TicketDepartment != 'PCF'">
         <tr>
             <th>Patient Details</th>
             <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
@@ -20,6 +20,87 @@
         </tr>
         <tr>
             <th>Ticket Status</th>
+            <td>
+                <div>
+                    <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
+                        <option value="Open" ng-selected="ticketDetail.status === 'Open'">Open</option>
+                        <option value="Addressed" ng-selected="ticketDetail.status === 'Addressed'">Address</option>
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'">Close</option>
+                    </select>
+                </div>
+            </td>
+        </tr>
+    </table>
+    <table class="table table-bordered" style="border: 1px solid grey;" ng-show="TicketDepartment == 'ISR'">
+        <tr>
+            <th>Reported by</th>
+            <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
+        </tr>
+        <tr>
+            <th>Request Details</th>
+            <td>{{ ticketDetail.departmentName }}</td><br>
+            <td>{{ ticketDetail.reasonText }}</td>
+        </tr>
+        <tr>
+            <th>Created On</th>
+            <td>{{ ticketDetail.created_on | date:'hh:mm a, dd-MM-yy' }}</td>
+        </tr>
+        <tr>
+            <th>Request Status</th>
+            <td>
+                <div>
+                    <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
+                        <option value="Open" ng-selected="ticketDetail.status === 'Open'">Open</option>
+                        <option value="Addressed" ng-selected="ticketDetail.status === 'Addressed'">Address</option>
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'">Close</option>
+                    </select>
+                </div>
+            </td>
+        </tr>
+    </table>
+    <table class="table table-bordered" style="border: 1px solid grey;" ng-show="TicketDepartment == 'INCIDENT'">
+        <tr>
+            <th>Reported by</th>
+            <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
+        </tr>
+        <tr>
+            <th>Incident Details</th>
+            <td>{{ ticketDetail.departmentName }}</td><br>
+            <td>{{ ticketDetail.reasonText }}</td>
+        </tr>
+        <tr>
+            <th>Created On</th>
+            <td>{{ ticketDetail.created_on | date:'hh:mm a, dd-MM-yy' }}</td>
+        </tr>
+        <tr>
+            <th>Incident Status</th>
+            <td>
+                <div>
+                    <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
+                        <option value="Open" ng-selected="ticketDetail.status === 'Open'">Open</option>
+                        <option value="Addressed" ng-selected="ticketDetail.status === 'Addressed'">Address</option>
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'">Close</option>
+                    </select>
+                </div>
+            </td>
+        </tr>
+    </table>
+    <table class="table table-bordered" style="border: 1px solid grey;" ng-show="TicketDepartment == 'PCF'">
+        <tr>
+            <th>Patient details</th>
+            <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
+        </tr>
+        <tr>
+            <th>Complaints Details</th>
+            <td>{{ ticketDetail.departmentName }}</td><br>
+            <td>{{ ticketDetail.reasonText }}</td>
+        </tr>
+        <tr>
+            <th>Created On</th>
+            <td>{{ ticketDetail.created_on | date:'hh:mm a, dd-MM-yy' }}</td>
+        </tr>
+        <tr>
+            <th>Complaint Status</th>
             <td>
                 <div>
                     <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
