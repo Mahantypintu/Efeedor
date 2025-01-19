@@ -1,7 +1,7 @@
 <div class="container" ng-controller="TicketCtrl" ng-init="getTicketDetail()">
     <h2 class="mt-4">Ticket Detail</h2>
 
-    <table class="table table-bordered" style="border: 1px solid grey;" ng-show="TicketDepartment != 'ISR' && TicketDepartment != 'INCIDENT' && TicketDepartment != 'PCF'">
+    <table class="table table-bordered" style="border: 1px solid grey;margin-top: 0px;" ng-show="TicketDepartment != 'ISR' && TicketDepartment != 'INCIDENT' && TicketDepartment != 'PCF'">
         <tr>
             <th>Patient Details</th>
             <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
@@ -31,15 +31,17 @@
             </td>
         </tr>
     </table>
-    <table class="table table-bordered" style="border: 1px solid grey;" ng-show="TicketDepartment == 'ISR'">
+    <table class="table table-bordered" style="border: 1px solid grey;margin-top: 0px;" ng-show="TicketDepartment == 'ISR'">
         <tr>
             <th>Reported by</th>
             <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
         </tr>
         <tr>
-            <th>Request Details</th>
-            <td>{{ ticketDetail.departmentName }}</td><br>
-            <td>{{ ticketDetail.reasonText }}</td>
+            <th rowspan="2">Request Details</th>
+            <td><b>{{ ticketDetail.departDesc }}</b></td>
+        </tr>
+        <tr>
+            <td><b>Request:</b> {{ ticketDetail.departmentName }}</td>
         </tr>
         <tr>
             <th>Created On</th>
@@ -58,15 +60,17 @@
             </td>
         </tr>
     </table>
-    <table class="table table-bordered" style="border: 1px solid grey;" ng-show="TicketDepartment == 'INCIDENT'">
+    <table class="table table-bordered" style="border: 1px solid grey;margin-top: 0px;" ng-show="TicketDepartment == 'INCIDENT'">
         <tr>
             <th>Reported by</th>
             <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
         </tr>
         <tr>
-            <th>Incident Details</th>
-            <td>{{ ticketDetail.departmentName }}</td><br>
-            <td>{{ ticketDetail.reasonText }}</td>
+            <th rowspan="2">Incident Details</th>
+            <td><b>{{ ticketDetail.departDesc }}</b></td>
+        </tr>
+        <tr>
+            <td><b>Incident:</b> {{ ticketDetail.departmentName }}</td>
         </tr>
         <tr>
             <th>Created On</th>
@@ -85,16 +89,19 @@
             </td>
         </tr>
     </table>
-    <table class="table table-bordered" style="border: 1px solid grey;" ng-show="TicketDepartment == 'PCF'">
+    <table class="table table-bordered" style="border: 1px solid grey; margin-top: 0px;" ng-show="TicketDepartment == 'PCF'">
         <tr>
             <th>Patient details</th>
             <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
         </tr>
         <tr>
-            <th>Complaints Details</th>
-            <td>{{ ticketDetail.departmentName }}</td><br>
-            <td>{{ ticketDetail.reasonText }}</td>
+            <th rowspan="2">Complaint Details</th>
+            <td><b>{{ ticketDetail.departDesc }}</b></td>
         </tr>
+        <tr>
+            <td><b>Concern:</b> {{ ticketDetail.departmentName }}</td>
+        </tr>
+        
         <tr>
             <th>Created On</th>
             <td>{{ ticketDetail.created_on | date:'hh:mm a, dd-MM-yy' }}</td>
@@ -186,6 +193,7 @@
         width: 100%;
         margin-top: 20px;
         border-collapse: collapse;
+        background-color: lavender;
     }
 
     th,
