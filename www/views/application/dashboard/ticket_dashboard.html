@@ -1,16 +1,17 @@
 <div class="row" ng-controller="TicketCtrl" ng-init="ticketDashboard()">
+    <select class="drop-select" ng-model="selectedDepartment" ng-change="change_department(selectedDepartment)" style="margin-top:100px; width:60%; margin-left: -141px;">
+        <option value="IP" selected>IP TICKETS</option>
+        <option value="OP">OP TICKETS</option>
+        <option value="PCF">IP CONCERNS</option>
+        <option value="ISR">SERVICE REQUESTS</option>
+        <option value="INCIDENT">INCIDENTS</option>
+    </select>
     <div class="col-lg-3 col-6">
-        <select class="drop-select" ng-model="selectedDepartment" ng-change="change_department(selectedDepartment)" style="margin-top:100px; width:100%">
-            <option value="IP">IP</option>
-            <option value="OP">OP</option>
-            <option value="PCF">PCF</option>
-            <option value="ISR">ISR</option>
-            <option value="INCIDENT">INCIDENT</option>
-        </select>
-        <div class="small-box bg-info" style="margin-top: 80px;height: 138px;">
+    
+        <div class="small-box bg-info" style="margin-top: 25px;height: 138px;">
             <div class="inner">
                 <h3>{{totalTicket}}</h3>
-                <p>{{TicketDepartment}}-TOTAL TICKETS</p>
+                <p>{{TicketDepartment}} - {{TicketDepartment === 'IP' || TicketDepartment === 'OP' ? 'TOTAL TICKETS' : TicketDepartment === 'PCF' ? 'TOTAL COMPLAINTS' : TicketDepartment === 'ISR' ? 'TOTAL REQUESTS' : TicketDepartment === 'INCIDENT' ? 'TOTAL INCIDENTS' : 'TOTAL'}}</p>
             </div>
             <div class="icon">
                 <i class="ion ion-bag"></i>
@@ -25,7 +26,7 @@
         <div class="small-box bg-success" style="margin-top: 10px;height: 138px;">
             <div class="inner">
                 <h3>{{openTicket}}</h3>
-                <p>{{TicketDepartment}}-OPEN TICKETS</p>
+                <p>{{TicketDepartment}} - {{TicketDepartment === 'IP' || TicketDepartment === 'OP' ? 'OPEN TICKETS' : TicketDepartment === 'PCF' ? 'OPEN COMPLAINTS' : TicketDepartment === 'ISR' ? 'OPEN REQUESTS' : TicketDepartment === 'INCIDENT' ? 'OPEN INCIDENTS' : 'OPEN'}}</p>
             </div>
             <div class="icon">
                 <i class="ion ion-stats-bars"></i>
@@ -40,7 +41,7 @@
         <div class="small-box bg-warning" style="margin-top: 10px;height: 138px;">
             <div class="inner">
                 <h3>{{closedTicket}}</h3>
-                <p>{{TicketDepartment}}-CLOSED TICKETS</p>
+                <p>{{TicketDepartment}} - {{TicketDepartment === 'IP' || TicketDepartment === 'OP' ? 'CLOSED TICKETS' : TicketDepartment === 'PCF' ? 'CLOSED COMPLAINTS' : TicketDepartment === 'ISR' ? 'CLOSED REQUESTS' : TicketDepartment === 'INCIDENT' ? 'CLOSED INCIDENTS' : 'CLOSED'}}</p>
             </div>
             <div class="icon">
                 <i class="ion ion-person-add"></i>
@@ -49,13 +50,16 @@
                     class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
-   
+
+    <input type="button" style="display:none" id="ongoback" ng-click="gobackProfile()">
+
 
 </div>
 
-<div >
+<div>
     <a href="#!/profile">
-        <button class="btn btn-primary" style="text-align: left;width: 70px;margin-left: 12px; margin-top: 130px; font-size: 18px;">Back</button>
+        <button class="btn btn-primary"
+            style="text-align: left;width: 80px;margin-left: 13px; margin-top: 35px; font-size: 20px;">Back</button>
     </a>
 </div>
 
@@ -77,16 +81,25 @@
         box-sizing: border-box;
     }
 
-    .dropdown-select {
+    .drop-select {
         background-color: lightseagreen;
         color: #fff;
         padding: 8px 12px;
         border: none;
-        width: 100%;
+        border-radius: 5px;
+        width: 60%;
         cursor: pointer;
         font-size: 14px;
         text-align: left;
+        outline: none;
     }
+
+    .drop-select option {
+        background-color: #fff;
+        color: #333;
+        font-size: 14px;
+    }
+
 
     /* Small box styling */
     .small-box {
@@ -155,7 +168,6 @@
     .small-box-footer {
         display: block;
         padding: 8px;
-        /* Reduced padding for footer */
         background: rgba(0, 0, 0, 0.1);
         color: #fff;
         text-decoration: none;

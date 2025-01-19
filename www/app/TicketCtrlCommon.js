@@ -7,6 +7,20 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         $rootScope.profilen = JSON.parse(localStorage.getItem('ehandor'));
     }
 
+    $scope.gobackHome = function () {
+        $location.path('/ticket_list_ip');
+    }
+
+    $scope.gobackDashboard = function () {
+        $location.path('/ticket_dashboard');
+    }
+
+    $scope.gobackProfile = function () {
+        $location.path('/profile');
+    }
+
+
+    $scope.selectedDepartment = "IP";
 
 
     $scope.change_department = function (department) {
@@ -17,9 +31,9 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
 
     $scope.ticketDashboard = function () {
         $rootScope.loader = true;
-        
-        $http.post($rootScope.baseurl_main + '/ticketDashboard.php', {'module':$rootScope.TicketDepartment,'uid':$rootScope.profilen.data.ids})
-            .then(function(response) {
+
+        $http.post($rootScope.baseurl_main + '/ticketDashboard.php', { 'module': $rootScope.TicketDepartment, 'uid': $rootScope.profilen.data.ids })
+            .then(function (response) {
                 // Assuming response contains an object with the keys: totalTicket, openTicket, closedTicket
                 const data = response.data;
 
@@ -44,8 +58,8 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         $scope.ticketType = localStorage.getItem('ticketType');
         $rootScope.SectionStatus = localStorage.getItem('ticketType');
         // Make HTTP POST request to fetch tickets
-        $http.post($rootScope.baseurl_main + '/allTickets.php', {'module':$rootScope.TicketDepartment, 'section': section,'status':$scope.ticketType,'uid':$rootScope.profilen.data.ids})
-            .then(function(response) {
+        $http.post($rootScope.baseurl_main + '/allTickets.php', { 'module': $rootScope.TicketDepartment, 'section': section, 'status': $scope.ticketType, 'uid': $rootScope.profilen.data.ids })
+            .then(function (response) {
                 // Check if the response contains expected data
                 if (response && response.data) {
                     console.log('Response received:', response.data);
