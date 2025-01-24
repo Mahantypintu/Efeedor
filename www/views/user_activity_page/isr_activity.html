@@ -9,7 +9,7 @@
         <!-- Loop through tickets if available -->
         <!-- ng-repeat="feedback in allIPFeedbacks" -->
 
-        <li class="card-comment" style="padding: 0; margin: 0; border: none;">
+        <li class="card-comment" style="padding: 0; margin-top: 15px; border: none;">
 
             <div class="card" style="width: 100%;">
                 <div class="card-body" style="padding: 10px; border-bottom: 2px solid rgba(0, 0, 0, 0.1);" ng-repeat="feedback in ticketsData">
@@ -26,6 +26,10 @@
                         <span class="icon-text">
                             <i class="fa fa-ticket"></i> <b>Service Request:</b> <span
                                 style="margin-left: 5px;">{{feedback.department.name}}</span>
+                        </span><br>
+                        <span class="icon-text">
+                            <i class="fa fa-building"></i> <b>Category:</b> <span
+                                style="margin-left: 5px;">{{feedback.department.description}}</span>
                         </span><br>
                         <span class="icon-text">
                             <i class="fa fa-user"></i> <b style="margin-left: 5px;">Assigned To:</b> <span

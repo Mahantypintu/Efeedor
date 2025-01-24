@@ -1,4 +1,12 @@
 <div class="card-footer" ng-controller="TicketCtrl" ng-init="getAllTickets('all')" style="margin-top: 50px;">
+
+    <h5 class="module-heading"
+        style="font-size: 18px; color: rgba(0, 0, 0, 0.7); margin-bottom: 10px; text-align: left; font-weight: 600;">{{
+        TicketDepartment === 'IP' ? 'IP Feedback Tickets' : TicketDepartment === 'OP' ? 'OP Feedback Tickets' :
+        TicketDepartment === 'PCF' ? 'IP Complaints/ Requests' : TicketDepartment === 'ISR' ? 'Internal Service
+        Requests' : TicketDepartment === 'INCIDENT' ? 'Incidents' : 'TOTAL' }}</h5>
+
+
     <!-- Conditional rendering based on the allTickets array -->
     <ul class="list-group" style="list-style-type: none; padding: 0; margin: 0;">
         <!-- Show "No Ticket Found" when allTickets is empty -->
@@ -11,82 +19,183 @@
                 style="text-decoration: none; color: inherit;">
                 <div class="card" style="width: 100%;">
                     <div class="card-body" style="padding: 10px;">
-                      
-                        <p class="card-text" ng-show="TicketDepartment != 'ISR' && TicketDepartment != 'INCIDENT' && TicketDepartment != 'PCF'">
 
-                            <i class="fa fa-user"></i> <b>Patient UHID:</b> <span style="font-size: 14px;">{{
-                                ticket.patientid }}</span><br>
-                            <i class="fa fa-user-circle"></i> <b>Patient Name:</b> <span style="font-size: 14px;">{{
-                                ticket.dataset.name || 'Unknown'
-                                }}</span><br>
+                        <p class="card-text"
+                            ng-show="TicketDepartment != 'ISR' && TicketDepartment != 'INCIDENT' && TicketDepartment != 'PCF' && TicketDepartment != 'OP'">
+
+                            <i class="fa fa-ticket"></i><b>Ticket ID:</b> <span style="font-size: 14px;">{{
+                                ticket.ticketID }}</span><br>
+
+                            <i class="fa fa-user"></i> <b>Patient Details:</b> <span style="font-size: 14px;">{{
+                                ticket.dataset.name || 'Unknown' }} ({{ ticket.patientid }})</span><br>
+
                             <i class="fa fa-question-circle"></i> <b>Concern:</b> <span style="font-size: 14px;">{{
                                 ticket.reasonText }}</span><br>
+
                             <i class="fa fa-building"></i> <b>Department:</b> <span style="font-size: 14px;">{{
-                                ticket.departmentName }}</span><br>
-                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span>
+                                ticket.departDesc }}</span><br>
+
+                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span
+                                style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span>
                             <br />
+                            <i class="fa fa-refresh"></i> <b>Updated on:</b> <span
+                                style="font-size: 14px;">{{ticket.last_modified | date:'dd MMMM yyyy,hh:mm a' }}</span>
+                            <br />
+
                             <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
-                                <i class="fa fa-circle"></i> <b>Status:</b> <span style="font-size: 14px;">{{
-                                    ticket.status }}</span> <i class="fa fa-hand-o-left"></i> Take action here
+                                <i class="fa fa-circle"></i>
+                                <b style="color: rgba(0,0,0, 0.7);">Status:</b>
+                                <span style="font-size: 14px;" ng-style="{'color': ticket.status === 'Open' ? 'red' : ticket.status === 'Addressed' ? 'orange' : ticket.status === 'Closed' ? 'green' : ticket.status === 'Transfered' ? '#51b3d1' : ticket.status === 'Reopen' ? 'blue' : 'black'}">
+                                    {{ ticket.status }}
+                                </span>
+                                <i class="fa fa-hand-o-left" style="color: black; margin-left: 8px;"></i> <span style="color: black;margin-left: -7px;">Take
+                                    action here</span>
                             </a>
+
+                        </p>
+
+                        <p class="card-text" ng-show="TicketDepartment == 'OP'">
+
+                            <i class="fa fa-ticket"></i><b>Ticket ID:</b> <span style="font-size: 14px;">{{
+                                ticket.ticketID }}</span><br>
+
+                            <i class="fa fa-user"></i> <b>Patient Details:</b> <span style="font-size: 14px;">{{
+                                ticket.dataset.name || 'Unknown' }} ({{ ticket.patientid }})</span><br>
+
+                            <i class="fa fa-question-circle"></i> <b>Concern:</b> <span style="font-size: 14px;">{{
+                                ticket.reasonText }}</span><br>
+
+                            <i class="fa fa-building"></i> <b>Department:</b> <span style="font-size: 14px;">{{
+                                ticket.departDesc }}</span><br>
+
+                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span
+                                style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span>
+                            <br />
+
+                            <i class="fa fa-refresh"></i> <b>Updated on:</b> <span
+                                style="font-size: 14px;">{{ticket.last_modified | date:'dd MMMM yyyy,hh:mm a' }}</span>
+                            <br />
+
+                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
+                                <i class="fa fa-circle"></i>
+                                <b style="color: rgba(0,0,0, 0.7);">Status:</b>
+                                <span style="font-size: 14px;" ng-style="{'color': ticket.status === 'Open' ? 'red' : ticket.status === 'Addressed' ? 'orange' : ticket.status === 'Closed' ? 'green' : ticket.status === 'Transfered' ? '#51b3d1' : ticket.status === 'Reopen' ? 'blue' : 'black'}">
+                                    {{ ticket.status }}
+                                </span>
+                                <i class="fa fa-hand-o-left" style="color: black; margin-left: 8px;"></i> <span style="color: black; margin-left: -7px;">Take
+                                    action here</span>
+                            </a>
+
                         </p>
 
                         <p class="card-text" ng-show="TicketDepartment == 'PCF'">
 
-                            <i class="fa fa-user"></i> <b>Patient UHID:</b> <span style="font-size: 14px;">{{
-                                ticket.patientid }}</span><br>
-                            <i class="fa fa-user-circle"></i> <b>Patient Name:</b> <span style="font-size: 14px;">{{
-                                ticket.dataset.name || 'Unknown'
-                                }}</span><br>
+                            <i class="fa fa-ticket"></i><b>Complaint ID:</b> <span style="font-size: 14px;">{{
+                                ticket.ticketID }}</span><br>
+
+                            <i class="fa fa-user"></i> <b>Patient Details:</b> <span style="font-size: 14px;">{{
+                                ticket.dataset.name || 'Unknown' }} ({{ ticket.patientid }})</span><br>
+
                             <i class="fa fa-question-circle"></i> <b>Concern:</b> <span style="font-size: 14px;">{{
                                 ticket.departmentName }}</span><br>
+
                             <i class="fa fa-building"></i> <b>Department:</b> <span style="font-size: 14px;">{{
                                 ticket.departDesc }}</span><br>
-                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span>
+
+                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span
+                                style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span>
                             <br />
+
+                            <i class="fa fa-refresh"></i> <b>Updated on:</b> <span
+                                style="font-size: 14px;">{{ticket.last_modified | date:'dd MMMM yyyy,hh:mm a' }}</span>
+                            <br />
+
                             <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
-                                <i class="fa fa-circle"></i> <b>Status:</b> <span style="font-size: 14px;">{{
-                                    ticket.status }}</span> <i class="fa fa-hand-o-left"></i> Take action here
+                                <i class="fa fa-circle"></i>
+                                <b style="color: rgba(0,0,0, 0.7);">Status:</b>
+                                <span style="font-size: 14px;" ng-style="{'color': ticket.status === 'Open' ? 'red' : ticket.status === 'Addressed' ? 'orange' : ticket.status === 'Closed' ? 'green' : ticket.status === 'Transfered' ? '#51b3d1' : ticket.status === 'Reopen' ? 'blue' : 'black'}">       
+                                    {{ ticket.status }}
+                                </span>
+                                <i class="fa fa-hand-o-left" style="color: black; margin-left: 8px;"></i> <span style="color: black; margin-left: -7px;">Take
+                                    action here</span>
                             </a>
+
                         </p>
-                        
+
                         <p class="card-text" ng-show="TicketDepartment == 'ISR'">
-                            <i class="fa fa-user"></i> <b>Employee ID:</b> <span style="font-size: 14px;">{{
-                                ticket.patientid }}</span><br>
-                            <i class="fa fa-user-circle"></i> <b>Employee Name:</b> <span style="font-size: 14px;">{{
-                                ticket.dataset.name || 'Unknown'
-                                }}</span><br>
+                            <i class="fa fa-ticket"></i><b>Request ID:</b> <span style="font-size: 14px;">{{
+                                ticket.ticketID }}</span><br>
+
+                            <i class="fa fa-user"></i> <b>Raised by:</b> <span style="font-size: 14px;">{{
+                                ticket.dataset.name || 'Unknown' }} ({{ ticket.patientid }})</span><br>
+
+                            <i class="fa fa-th-large"></i> <b>Floor:</b> <span style="font-size: 14px;">{{
+                                ticket.ward }}</span><br>
+                            <i class="fa fa-location-arrow"></i> <b>Site:</b> <span style="font-size: 14px;">{{
+                                ticket.bed_no }}</span><br>
+
                             <i class="fa fa-question-circle"></i> <b>Request:</b> <span style="font-size: 14px;">{{
                                 ticket.departmentName }}</span><br>
                             <i class="fa fa-building"></i> <b>Category:</b> <span style="font-size: 14px;">{{
                                 ticket.departDesc }}</span><br>
-                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span><br>
-                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
-                                <i class="fa fa-circle"></i> <b>Status:</b> <span style="font-size: 14px;">{{
-                                    ticket.status }}</span> <i class="fa fa-hand-o-left"></i> Take action here
-                            </a>
 
+                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span
+                                style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span><br>
+
+                            <i class="fa fa-refresh"></i> <b>Updated on:</b> <span
+                                style="font-size: 14px;">{{ticket.last_modified | date:'dd MMMM yyyy,hh:mm a' }}</span>
+                            <br />
+
+                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
+                                <i class="fa fa-circle"></i>
+                                <b style="color: rgba(0,0,0, 0.7);">Status:</b>
+                                <span style="font-size: 14px;" ng-style="{'color': ticket.status === 'Open' ? 'red' : ticket.status === 'Addressed' ? 'orange' : ticket.status === 'Assigned' ? '#FFB61E' : ticket.status === 'Closed' ? 'green' : ticket.status === 'Transfered' ? '#51b3d1' : ticket.status === 'Reopen' ? 'blue' : 'black'}">
+                                    
+                                    {{ ticket.status }}
+                                </span>
+                                <i class="fa fa-hand-o-left" style="color: black; margin-left: 8px;"></i> <span style="color: black; margin-left: -7px;">Take
+                                    action here</span>
+                            </a>
                         </p>
 
                         <p class="card-text" ng-show="TicketDepartment == 'INCIDENT'">
-                            <i class="fa fa-user"></i> <b>Employee ID:</b> <span style="font-size: 14px;">{{
-                                ticket.patientid }}</span><br>
-                            <i class="fa fa-user-circle"></i> <b>Employee Name:</b> <span style="font-size: 14px;">{{
-                                ticket.dataset.name || 'Unknown'
-                                }}</span><br>
+                            <i class="fa fa-ticket"></i><b>Incident ID:</b> <span style="font-size: 14px;">{{
+                                ticket.ticketID }}</span><br>
+
+                            <i class="fa fa-user"></i> <b>Reported by:</b> <span style="font-size: 14px;">{{
+                                ticket.dataset.name || 'Unknown' }} ({{ ticket.patientid }})</span><br>
+
+                            <i class="fa fa-th-large"></i> <b>Floor:</b> <span style="font-size: 14px;">{{
+                                ticket.ward }}</span><br>
+                            <i class="fa fa-location-arrow"></i> <b>Site:</b> <span style="font-size: 14px;">{{
+                                ticket.bed_no }}</span><br>
+
                             <i class="fa fa-question-circle"></i> <b>Incident:</b> <span style="font-size: 14px;">{{
                                 ticket.departmentName }}</span><br>
+
                             <i class="fa fa-building"></i> <b>Category:</b> <span style="font-size: 14px;">{{
                                 ticket.departDesc }}</span><br>
-                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span><br>
+
+                            <i class="fa fa-calendar"></i> <b>Created on:</b> <span
+                                style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span><br>
+
+                            <i class="fa fa-refresh"></i> <b>Updated on:</b> <span
+                                style="font-size: 14px;">{{ticket.last_modified | date:'dd MMMM yyyy,hh:mm a' }}</span>
+                            <br />
+
                             <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
-                                <i class="fa fa-circle"></i> <b>Status:</b> <span style="font-size: 14px;">{{
-                                    ticket.status }}</span> <i class="fa fa-hand-o-left"></i> Take action here
+                                <i class="fa fa-circle"></i>
+                                <b style="color: rgba(0,0,0, 0.7);">Status:</b>
+                                <span style="font-size: 14px;" ng-style="{'color': ticket.status === 'Open' ? 'red' : ticket.status === 'Re-assigned' ? 'orange' : ticket.status === 'Assigned' ? 'orange' : ticket.status === 'Closed' ? 'green' : ticket.status === 'Transfered' ? '#51b3d1' : ticket.status === 'Reopen' ? 'blue' : ticket.status === 'Described' ? '#611761' : 'black'}">    
+                                    {{ ticket.status }}
+                                </span>
+                                <i class="fa fa-hand-o-left" style="color: black;margin-left: 8px;"></i> <span style="color: black; margin-left: -7px;">Take
+                                    action here</span>
                             </a>
 
                         </p>
 
-                        
+
                     </div>
                 </div>
             </a>
@@ -95,7 +204,8 @@
 
     <div>
         <a href="#!/ticket_dashboard">
-            <button class="btn btn-primary" style="text-align: left;width: 80px;margin-left: -1px; margin-top: 35px; font-size: 20px;">Back</button>
+            <button class="btn btn-primary"
+                style="text-align: left;width: 80px;margin-left: -1px; margin-top: 35px; margin-bottom: 50px; font-size: 20px;">Back</button>
         </a>
     </div>
 

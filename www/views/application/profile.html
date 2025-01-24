@@ -8,9 +8,6 @@
     <br>
     <div class="box-body box-profile">
 
-
-
-
       <button ng-if="profilen['IP-MODULE'] == true" onclick="window.location.href='#!/patientfeedback'"
         class="btn btn-primary btn-block" style="padding: 15px; border-radius: 45px; font-size: 16px;
           box-shadow: 0px 1px 1px rgba(0,0,0,0.5); border:none; margin-bottom: 30px;">IP DISCHARGE FEEDBACK</button>
@@ -42,25 +39,37 @@
         box-shadow: 0px 1px 1px rgba(0,0,0,0.5); background-color:#DB6B97; border:none; margin-bottom: 30px;">ADMISSION
         MODULE</button>
 
-        
-      <button ng-if="profilen['ATICKET-DASHBOARD'] == true" onclick="window.location.href='#!/ticket_dashboard'"
+
+      <!-- <button ng-if="profilen['ATICKET-DASHBOARD'] == true" onclick="window.location.href='#!/ticket_dashboard'"
       class="btn btn-primary btn-block" style="padding: 15px; border-radius: 45px; font-size: 16px;
-      box-shadow: 0px 1px 1px rgba(0,0,0,0.5); background-color:#DB6B97; border:none; margin-bottom: 30px;">DASHBOARD CONTROL</button>
+      box-shadow: 0px 1px 1px rgba(0,0,0,0.5); background-color:#DB6B97; border:none; margin-bottom: 30px;">MANAGE TICKETS</button> -->
 
     </div>
+
+    <a class="btn btn-success btn-block" style="width: 39%; margin: 49px 18px; font-size: 15px; height: 38px; float:left;margin-top: 17px;" href="#!/user_activity">
+      <i class="fa fa-user" aria-hidden="true"></i> User Activity
+    </a>
+    <a class="btn btn-success btn-block" style="width: 39%; padding-left: 6px; margin: 49px 18px; font-size: 15px; height: 38px; float:right;margin-top: 17px;" href="#!/ticket_dashboard">
+      <i class="fa fa-ticket" aria-hidden="true"></i> Manage Tickets
+    </a>
+
+    <button ng-click="gotosharepage()" class="btn btn-primary btn-block" style="width: 39%; font-size: 15px; height: 38px; float:left;margin-top: -10px; margin-left: 20px; margin-bottom: 15px;" ><i class="fa fa-share-alt" aria-hidden="true"></i> Share</button>
+
+    <button ng-click="gotoqrpage()" class="btn btn-primary btn-block" style="width: 39%; font-size: 15px; height: 38px; float:left;margin-top: -10px; margin-left: 44px; margin-bottom: 15px;"><i class="fa fa-qrcode" aria-hidden="true"></i> QR Code</button>
+
+
     <!-- /.box-body -->
-    <div style="background: transparent;    margin-top:90px; bottom: 28px;    width: 100%;">
+    <div style="background: transparent; margin-top:55px; padding-bottom: 15px; width: 100%;">
       <br><br>
       <img class="profile-user-img img-responsive" style="width: 110px;" src="dist/img/logo.png"
         alt="User profile picture">
     </div>
 
-    
+
+
+
     <!--<a href="whatsapp://send?text={{weblink}}" target="_blank" class="btn btn-primary" data-action="share/whatsapp/share" style="text-align: center;
     width: 163px;    color: #fff;    margin: 0px auto;    display: block;    margin-top: 112px;"><i class="fa fa-share-alt" aria-hidden="true"></i> Share via Whatsapp</a>-->
-    <!-- <button ng-click="gotosharepage()" class="btn btn-success btn-block" style="width: 39%;
-    margin: 49px 18px; float:left;" ><i class="fa fa-share-alt" aria-hidden="true"></i> Share</button>
-    <button ng-click="gotoqrpage()" class="btn btn-success btn-block" style="width: 39%;
-    margin: 49px 18px; float:right;"><i class="fa fa-codepen" aria-hidden="true"></i> QR Code</button> -->
+    
   </div>
 </div>

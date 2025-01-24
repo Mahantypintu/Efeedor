@@ -1,53 +1,118 @@
 <div class="row" ng-controller="TicketCtrl" ng-init="ticketDashboard()">
-    <select class="drop-select" ng-model="selectedDepartment" ng-change="change_department(selectedDepartment)" style="margin-top:100px; width:60%; margin-left: -141px;">
-        <option value="IP" selected>IP TICKETS</option>
-        <option value="OP">OP TICKETS</option>
-        <option value="PCF">IP CONCERNS</option>
-        <option value="ISR">SERVICE REQUESTS</option>
-        <option value="INCIDENT">INCIDENTS</option>
-    </select>
+    <div class="main-heading" style="margin-top: 65px;">
+        <h4
+            style="font-size: 18px;font-weight: bold;  border-bottom: 2px solid rgba(0, 0, 0, 0.1); padding-bottom: 9px; width: 100%;">
+            MANAGE TICKETS
+        </h4>
+    </div>
+
+    <div class="page-heading" style="margin-top: 0px; margin-left: 12px;">
+        <h4 style="font-size: 16px;"> Select the module from the filter and click on the necessary buttons to take
+            relevant actions on the tickets assigned to you. </h4>
+    </div>
+
+    <div class="dropdown-container" style="margin-top: 25px; display: flex; justify-content: space-between; align-items: center;">
+        <select class="drop-select" ng-model="selectedDepartment" ng-change="change_department(selectedDepartment)"
+            style="width: 100%; height: 38px; margin-left:-75px; ">
+            <option value="IP" ng-selected="selectedDepartment === 'IP'" selected>IP Feedback Tickets</option>
+            <option value="OP" ng-selected="selectedDepartment === 'OP'">OP Feedback Tickets</option>
+            <option value="PCF" ng-selected="selectedDepartment === 'PCF'">IP Complaints/ Requests</option>
+            <option value="ISR" ng-selected="selectedDepartment === 'ISR'">Internal Service Requests</option>
+            <option value="INCIDENT" ng-selected="selectedDepartment === 'INCIDENT'">Incidents</option>
+        </select>
+
+        <div class="dropdown-button-container" style="margin-right: -75px;">
+            <button class="dropdown-button" ng-click="toggleDropdown()">{{ selectedPeriod || 'Select Period' }}</button>
+            <ul class="dropdown-menu dropdownTOP" ng-show="isDropdownOpen">
+                <li ng-click="selectPeriod('Today')">Today</li>
+                <li ng-click="selectPeriod('Previous Day')">Previous Day</li>
+                <li ng-click="selectPeriod('Last 24 Hours')">Last 24 Hours</li>
+                <li ng-click="selectPeriod('Last 7 Days')">Last 7 Days</li>
+                <li ng-click="selectPeriod('Last 30 Days')">Last 30 Days</li>
+                <li ng-click="selectPeriod('Last 90 Days')">Last 90 Days</li>
+                <li ng-click="selectPeriod('Current Month')">Current Month</li>
+                <li ng-click="selectPeriod('Previous Month')">Previous Month</li>
+                <li ng-click="selectPeriod('Last 365 Days')">Last 365 Days</li>
+                <li ng-click="selectPeriod('Custom Date')">Custom Date</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal for custom date selection -->
+    <div id="datePickerModal" class="modalBox" ng-show="isModalOpen">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Custom Date Range</h3>
+                <span class="close" ng-click="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <label for="customStartDate">Start Date:</label>
+                <input type="date" id="customStartDate" ng-model="customStartDate" />
+
+                <label for="customEndDate">End Date:</label>
+                <input type="date" id="customEndDate" ng-model="customEndDate" />
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" ng-click="closeModal()">Cancel</button>
+                <button class="btn btn-apply" ng-click="applyCustomDate()">Apply</button>
+            </div>
+        </div>
+    </div>
+
     <div class="col-lg-3 col-6">
-    
-        <div class="small-box bg-info" style="margin-top: 25px;height: 138px;">
+        <p style="margin-top: 6px; font-size: 16px;"><b>Showing </b>{{ TicketDepartment === 'IP' ? 'IP Feedback Tickets'
+            :
+            TicketDepartment === 'OP' ? 'OP Feedback Tickets' : TicketDepartment === 'PCF' ? 'IP
+            Complaints/Requests' :
+            TicketDepartment === 'ISR' ? 'Internal Service Requests' : TicketDepartment === 'INCIDENT' ? 'Incidents' :
+            'TOTAL' }}
+        </p>
+        <div class="small-box bg-info" style="margin-top: 25px;height: 130px; padding-top: 4px;">
             <div class="inner">
                 <h3>{{totalTicket}}</h3>
-                <p>{{TicketDepartment}} - {{TicketDepartment === 'IP' || TicketDepartment === 'OP' ? 'TOTAL TICKETS' : TicketDepartment === 'PCF' ? 'TOTAL COMPLAINTS' : TicketDepartment === 'ISR' ? 'TOTAL REQUESTS' : TicketDepartment === 'INCIDENT' ? 'TOTAL INCIDENTS' : 'TOTAL'}}</p>
+                <p>{{TicketDepartment === 'IP' || TicketDepartment === 'OP' ? 'TOTAL TICKETS' :
+                    TicketDepartment === 'PCF' ? 'TOTAL COMPLAINTS' : TicketDepartment === 'ISR' ? 'TOTAL REQUESTS' :
+                    TicketDepartment === 'INCIDENT' ? 'TOTAL INCIDENTS' : 'TOTAL'}}</p>
             </div>
             <div class="icon">
                 <i class="ion ion-bag"></i>
             </div>
-            <a href="#!/ticket_list_ip" ng-click="setTicketType('ALL')" class="small-box-footer">Explore <i
-                    class="fas fa-arrow-circle-right"></i></a>
+            <a href="#!/ticket_list_ip" ng-click="setTicketType('ALL')" class="small-box-footer">View List <i
+                    class="fa fa-eye"></i></a>
         </div>
     </div>
 
-    <div class="col-lg-3 col-6">
+    <div class="col-lg-3 col-6" style="margin-top: -22px;">
 
-        <div class="small-box bg-success" style="margin-top: 10px;height: 138px;">
+        <div class="small-box bg-success" style="margin-top: 10px;height: 130px; padding-top: 4px;">
             <div class="inner">
                 <h3>{{openTicket}}</h3>
-                <p>{{TicketDepartment}} - {{TicketDepartment === 'IP' || TicketDepartment === 'OP' ? 'OPEN TICKETS' : TicketDepartment === 'PCF' ? 'OPEN COMPLAINTS' : TicketDepartment === 'ISR' ? 'OPEN REQUESTS' : TicketDepartment === 'INCIDENT' ? 'OPEN INCIDENTS' : 'OPEN'}}</p>
+                <p>{{TicketDepartment === 'IP' || TicketDepartment === 'OP' ? 'OPEN TICKETS' :
+                    TicketDepartment === 'PCF' ? 'OPEN COMPLAINTS' : TicketDepartment === 'ISR' ? 'OPEN REQUESTS' :
+                    TicketDepartment === 'INCIDENT' ? 'OPEN INCIDENTS' : 'OPEN'}}</p>
             </div>
             <div class="icon">
                 <i class="ion ion-stats-bars"></i>
             </div>
-            <a href="#!/ticket_list_ip" ng-click="setTicketType('OPEN')" class="small-box-footer">Explore<i
-                    class="fas fa-arrow-circle-right"></i></a>
+            <a href="#!/ticket_list_ip" ng-click="setTicketType('OPEN')" class="small-box-footer">View List <i
+                    class="fa fa-eye"></i></a>
         </div>
     </div>
 
-    <div class="col-lg-3 col-6">
+    <div class="col-lg-3 col-6" style="margin-top: -22px;">
 
-        <div class="small-box bg-warning" style="margin-top: 10px;height: 138px;">
+        <div class="small-box bg-warning" style="margin-top: 10px;height: 130px; padding-top: 4px;">
             <div class="inner">
                 <h3>{{closedTicket}}</h3>
-                <p>{{TicketDepartment}} - {{TicketDepartment === 'IP' || TicketDepartment === 'OP' ? 'CLOSED TICKETS' : TicketDepartment === 'PCF' ? 'CLOSED COMPLAINTS' : TicketDepartment === 'ISR' ? 'CLOSED REQUESTS' : TicketDepartment === 'INCIDENT' ? 'CLOSED INCIDENTS' : 'CLOSED'}}</p>
+                <p>{{TicketDepartment === 'IP' || TicketDepartment === 'OP' ? 'CLOSED TICKETS' :
+                    TicketDepartment === 'PCF' ? 'CLOSED COMPLAINTS' : TicketDepartment === 'ISR' ? 'CLOSED REQUESTS' :
+                    TicketDepartment === 'INCIDENT' ? 'CLOSED INCIDENTS' : 'CLOSED'}}</p>
             </div>
             <div class="icon">
                 <i class="ion ion-person-add"></i>
             </div>
-            <a href="#!/ticket_list_ip" ng-click="setTicketType('CLOSED')" class="small-box-footer">Explore<i
-                    class="fas fa-arrow-circle-right"></i></a>
+            <a href="#!/ticket_list_ip" ng-click="setTicketType('CLOSED')" class="small-box-footer">View List <i
+                    class="fa fa-eye"></i></a>
         </div>
     </div>
 
@@ -59,7 +124,7 @@
 <div>
     <a href="#!/profile">
         <button class="btn btn-primary"
-            style="text-align: left;width: 80px;margin-left: 13px; margin-top: 35px; font-size: 20px;">Back</button>
+            style="text-align: left;width: 80px;margin-left: 13px; margin-top: 35px; margin-bottom: 50px; font-size: 20px;">Back</button>
     </a>
 </div>
 
@@ -169,6 +234,8 @@
         display: block;
         padding: 8px;
         background: rgba(0, 0, 0, 0.1);
+        width: 200px;
+        margin-left: 56px;
         color: #fff;
         text-decoration: none;
         border-radius: 0 0 10px 10px;
@@ -213,6 +280,193 @@
         .small-box {
             margin-top: 20px;
             /* Ensure there is space between each box */
+        }
+    }
+
+    .dropdown-container {
+        position: relative;
+        width: 200px;
+        /* Set a fixed width for the dropdown */
+    }
+
+    .dropdown-button {
+        background-color: lightseagreen;
+        color: #fff;
+        padding: 8px 12px;
+        border: none;
+        width: 100%;
+        cursor: pointer;
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .dropdown-button:after {
+        content: '\25BC';
+        /* Down arrow symbol */
+        float: right;
+        margin-left: 10px;
+    }
+
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin: 0;
+        padding: 0;
+        z-index: 10;
+    }
+
+    .dropdown-menu li {
+        list-style: none;
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+
+    .dropdown-menu li:hover {
+        background-color: #f1f1f1;
+    }
+
+    .dropdown-container.open .dropdown-menu {
+        display: block;
+        /* Display the menu when open */
+    }
+</style>
+
+
+<style>
+    ul.dropdown-menu.dropdownTOP {
+        display: block;
+    }
+
+    /* Modal Background */
+    .modalBox {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+    }
+
+    /* Modal Content */
+    .modal-content {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        width: 400px;
+        max-width: 90%;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    /* Modal Header */
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+    .modal-header h3 {
+        margin: 0;
+        font-size: 18px;
+        color: #333;
+    }
+
+    .modal-header .close {
+        cursor: pointer;
+        font-size: 20px;
+        color: #999;
+        transition: color 0.2s;
+    }
+
+    .modal-header .close:hover {
+        color: #333;
+    }
+
+    /* Modal Body */
+    .modal-body {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        text-align: left;
+    }
+
+    .modal-body label {
+        font-size: 14px;
+        color: #666;
+    }
+
+    .modal-body input[type="date"] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .modal-body input[type="date"]:focus {
+        border-color: #007bff;
+    }
+
+    /* Modal Footer */
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.2s, color 0.2s;
+    }
+
+    .btn-cancel {
+        background: #ddd;
+        color: #333;
+    }
+
+    .btn-cancel:hover {
+        background: #ccc;
+    }
+
+    .btn-apply {
+        background: #007bff;
+        color: #fff;
+    }
+
+    .btn-apply:hover {
+        background: #0056b3;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
         }
     }
 </style>

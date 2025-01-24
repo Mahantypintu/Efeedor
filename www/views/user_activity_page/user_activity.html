@@ -1,7 +1,7 @@
 <div class="loginpage" ng-controller="TicketCtrlUser" ng-init="userActivityDashboard()">
     <div class="box box-primary profilepage">
 
-        <div class="main-heading" style="margin-top: 73px; margin-left: 18px;">
+        <div class="main-heading" style="margin-top: 65px; margin-left: 18px;">
             <h4
                 style="font-size: 18px;font-weight: bold; border-bottom: 2px solid rgba(0, 0, 0, 0.1); padding-bottom: 9px; width: 95%;">
                 USER ACTIVITY DASHBOARD</h4>
@@ -9,11 +9,10 @@
 
 
         <div class="page-heading" style="margin-top: 23px; margin-left: 18px;">
-            <h4 style="font-size: 19px;">This page provides an overview of each user's activities across various tools,
-                including patient feedback, concerns raised through Efeedor.</h4>
+            <h4 style="font-size: 16px;">This page gives you a brief summary of your activity across the different tools of Efeedor, highlighting the number of feedbacks, concerns, internal requests, and incidents recorded.</h4>
         </div>
 
-        <div class="dropdown-container" style="margin-top: 35px; margin-left: 18px;">
+        <div class="dropdown-container" style="margin-top: 25px; margin-left: 18px;">
             <button class="dropdown-button" ng-click="toggleDropdown()">{{ selectedPeriod || 'Select Period' }}</button>
             <ul class="dropdown-menu dropdownTOP" ng-show="isDropdownOpen">
                 <li ng-click="selectPeriod('Today')">Today</li>
@@ -51,8 +50,8 @@
         </div>
 
         <div class="content">
-            <p ng-show="fromDate"><b>Date range:</b>{{fromDate}} - {{toDate}}</p>
-            <div class="row" style="margin-top: 15px;">
+            <p ng-show="fromDate" style="margin-top: 0px;"><b>Date range:</b> {{fromDate}} - {{toDate}}</p>
+            <div class="row" style="margin-top: 25px;">
                 <div class="col-lg-12">
                     <div class="panel panel-default" style="overflow:auto;">
                         <div class="panel-heading">
@@ -60,7 +59,7 @@
                                 title="Click here for detailed analysis of IP Discharge feedback"
                                 style="color: inherit;">
                                 <span>
-                                    <h5>IP FEEDBACK</h5>
+                                    <h5>IP DISCHARGE FEEDBACKS</h5>
                                 </span>
                             </a>
                         </div>
@@ -76,7 +75,7 @@
                                                         style="color:lightseagreen;"> </i>
                                                 </span>
                                             </h2>
-                                            <div class="small" style="font-size:14px;">IP Feedbacks Collected</div>
+                                            <div class="small" style="font-size:14px;">IP Feedbacks collected</div>
 
                                             <a ng-click="ip_report_page('ip_report_page','all')"
                                                 style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
@@ -100,7 +99,7 @@
                             <a data-toggle="tooltip" data-placement="bottom"
                                 title="Click here for detailed analysis of OP feedback" style="color: inherit;">
                                 <span>
-                                    <h5>OP FEEDBACK</h5>
+                                    <h5>OP FEEDBACKS</h5>
                                 </span>
                             </a>
                         </div>
@@ -116,7 +115,7 @@
                                                         style="color:lightseagreen;"> </i>
                                                 </span>
                                             </h2>
-                                            <div class="small" style="font-size:14px;">OP Feedbacks Collected</div>
+                                            <div class="small" style="font-size:14px;">OP Feedbacks collected</div>
 
                                             <a ng-click="op_report_page('op_report_page','all')"
                                                 style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
@@ -138,7 +137,7 @@
                             <a data-toggle="tooltip" data-placement="bottom"
                                 title="Click here for detailed analysis of Patient Complaints" style="color: inherit;">
                                 <span>
-                                    <h5>PATIENT COMPLAINTS</h5>
+                                    <h5>INPATIENT CONCERNS</h5>
                                 </span>
                             </a>
                         </div>
@@ -154,7 +153,7 @@
                                                         style="color:lightseagreen;"> </i>
                                                 </span>
                                             </h2>
-                                            <div class="small" style="font-size:14px;">Complaints Captured</div>
+                                            <div class="small" style="font-size:14px;">Complaints captured</div>
 
                                             <a ng-click="pcf_report_page('pcf_report_page','all')"
                                                 style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
@@ -178,7 +177,7 @@
                                 title="Click here for detailed analysis of employee requests" style="color: inherit;"
                                 href="#!/isr_activity">
                                 <span>
-                                    <h5>INTERNAL SERVICE REQUEST</h5>
+                                    <h5>INTERNAL SERVICE REQUESTS</h5>
                                 </span>
                             </a>
                         </div>
@@ -193,7 +192,7 @@
                                                     <i class="fa fa-play fa-rotate-270 text-warning"
                                                         style="color:lightseagreen;"> </i></span>
                                             </h2>
-                                            <div class="small" style="font-size:14px;">Requests Raised</div>
+                                            <div class="small" style="font-size:14px;">Requests raised</div>
 
                                             <a ng-click="isr_activity('isr_activity','all')"
                                                 style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
@@ -213,7 +212,7 @@
                                                     <i class="fa fa-play fa-rotate-270 text-warning"
                                                         style="color:lightseagreen;"> </i></span>
                                             </h2>
-                                            <div class="small" style="font-size:14px;">Requests Unaddressed</div>
+                                            <div class="small" style="font-size:14px;">Requests unaddressed</div>
 
                                             <a ng-click="isr_activity('isr_activity','open')"
                                                 style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
@@ -233,7 +232,7 @@
                                                     <i class="fa fa-play fa-rotate-270 text-warning"
                                                         style="color:lightseagreen;"> </i></span>
                                             </h2>
-                                            <div class="small" style="font-size:14px;">Requests Assigned</div>
+                                            <div class="small" style="font-size:14px;">Requests assigned</div>
 
                                             <a ng-click="isr_activity('isr_activity','assigne')"
                                                 style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
@@ -253,7 +252,7 @@
                                                     <i class="fa fa-play fa-rotate-270 text-warning"
                                                         style="color:lightseagreen;"> </i></span>
                                             </h2>
-                                            <div class="small" style="font-size:14px;">Requests Resolved</div>
+                                            <div class="small" style="font-size:14px;">Requests resolved</div>
 
                                             <a ng-click="isr_activity('isr_activity','close')"
                                                 style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
@@ -277,7 +276,7 @@
                                 title="Click here for detailed analysis of incidents" style="color: inherit;"
                                 href="#!/incident_activity">
                                 <span>
-                                    <h5>INCIDENT</h5>
+                                    <h5>INCIDENTS</h5>
                                 </span>
                             </a>
                         </div>
@@ -292,7 +291,7 @@
                                                     <i class="fa fa-play fa-rotate-270 text-warning"
                                                         style="color:lightseagreen;"> </i></span>
                                             </h2>
-                                            <div class="small" style="font-size:14px;">Incidents Reported</div>
+                                            <div class="small" style="font-size:14px;">Incidents reported</div>
 
                                             <a ng-click="incident_activity('incident_activity','all')"
                                                 style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
@@ -312,7 +311,7 @@
                                                     <i class="fa fa-play fa-rotate-270 text-warning"
                                                         style="color:lightseagreen;"> </i></span>
                                             </h2>
-                                            <div class="small" style="font-size:14px;">Incidents Unaddressed</div>
+                                            <div class="small" style="font-size:14px;">Incidents unaddressed</div>
 
                                             <a ng-click="incident_activity('incident_activity','open')"
                                                 style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
@@ -332,7 +331,7 @@
                                                     <i class="fa fa-play fa-rotate-270 text-warning"
                                                         style="color:lightseagreen;"> </i></span>
                                             </h2>
-                                            <div class="small" style="font-size:14px;">Incidents Assigned</div>
+                                            <div class="small" style="font-size:14px;">Incidents assigned</div>
 
                                             <a ng-click="incident_activity('incident_activity','assigne')"
                                                 style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">
@@ -352,7 +351,7 @@
                                                     <i class="fa fa-play fa-rotate-270 text-warning"
                                                         style="color:lightseagreen;"> </i></span>
                                             </h2>
-                                            <div class="small" style="font-size:14px;">Incidents Closed</div>
+                                            <div class="small" style="font-size:14px;">Incidents closed</div>
 
                                             <a ng-click="incident_activity('incident_activity','close')"
                                                 style="float: right; font-weight: 500; font-size: 14px; margin-bottom: 8px;">

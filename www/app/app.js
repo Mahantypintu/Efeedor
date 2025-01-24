@@ -84,9 +84,23 @@ app.config(['$routeProvider', function($routeProvider) {
     when("/support", {
         templateUrl: "views/pages/support.html"
     }).
+
+    when("/qrscan_all", {
+        templateUrl: "views/pages/qrscan_all.html"
+    }).
+
     when("/qrscan", {
         templateUrl: "views/pages/qrscan.html"
     }).
+
+    when("/qrscan_ip", {
+        templateUrl: "views/pages/qrscan_ip.html"
+    }).
+
+    when("/qrscan_op", {
+        templateUrl: "views/pages/qrscan_op.html"
+    }).
+
 	when("/sharepage", {
         templateUrl: "views/pages/sharepage.html"
     }).
@@ -371,8 +385,9 @@ app.config(['$routeProvider', function($routeProvider) {
     $rootScope.activesubmenu = false;
     $rootScope.loader = false;
     $rootScope.TicketDepartment = 'IP';
+    
 	$rootScope.gotoqrpage = function(){
-		$location.path('/qrscan');
+		$location.path('/qrscan_all');
 	}
 	$rootScope.gotosharepage = function(){
 		$location.path('/sharepage');

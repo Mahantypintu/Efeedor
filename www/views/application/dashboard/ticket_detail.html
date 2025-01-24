@@ -1,15 +1,33 @@
 <div class="container" ng-controller="TicketCtrl" ng-init="getTicketDetail()">
-    <h2 class="mt-4">Ticket Detail</h2>
+    <h5 class="head"
+        style="font-size: 18px; color: rgba(0, 0, 0, 0.7); margin-bottom: 10px; text-align: left; font-weight: 600; margin-top: 75px;">
+        Manage Ticket
+    </h5>
 
-    <table class="table table-bordered" style="border: 1px solid grey;margin-top: 0px;" ng-show="TicketDepartment != 'ISR' && TicketDepartment != 'INCIDENT' && TicketDepartment != 'PCF'">
+    <!-- IP module section     -->
+    <table class="table table-bordered" style="border: 1px solid grey;margin-top: 15px;"
+        ng-show="TicketDepartment != 'OP' && TicketDepartment != 'PCF' && TicketDepartment != 'ISR' && TicketDepartment != 'INCIDENT'">
         <tr>
-            <th>Patient Details</th>
+            <th rowspan="3">Patient details</th>
             <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
         </tr>
         <tr>
-            <th>Ticket Details</th>
-            <td>Rated {{ ticketDetail.rating }} for {{ ticketDetail.departmentName }}</td>
+            <td style="margin-top: 3px;">From {{ ticketDetail.bed_no }} in {{ ticketDetail.ward }}</td>
         </tr>
+        <tr>
+            <td><i class="fa fa-phone"></i> {{ ticketDetail.datasetGroup.contactnumber }}</td>
+        </tr>
+
+        <tr>
+            <th>Ticket details</th>
+            <td>
+                Rated
+                {{ ticketDetail.rating === '1' ? 'Worst' : (ticketDetail.rating === '2' ? 'Poor' : ticketDetail.rating)
+                }}
+                for {{ ticketDetail.departDesc }}
+            </td>
+        </tr>
+
         <tr>
             <th>Concern</th>
             <td>{{ ticketDetail.reasonText }}</td>
@@ -23,85 +41,103 @@
             <td>
                 <div>
                     <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
-                        <option value="Open" ng-selected="ticketDetail.status === 'Open'">Open</option>
-                        <option value="Addressed" ng-selected="ticketDetail.status === 'Addressed'">Address</option>
-                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'">Close</option>
+                        <option value="Open" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">Open
+                        </option>
+                        <option value="Addressed" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">
+                            Address</option>
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"
+                            ng-disabled="submissionCompleted">{{ (ticketDetail.status === 'Closed' &&
+                            submissionCompleted) ? 'Closed' : 'Close' }}</option>
+                        <option value="Transfered" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">
+                            Transfer</option>
+                        <option value="Reopen" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
+                        </option>
                     </select>
+
                 </div>
             </td>
         </tr>
     </table>
-    <table class="table table-bordered" style="border: 1px solid grey;margin-top: 0px;" ng-show="TicketDepartment == 'ISR'">
+
+    <!-- OP module section -->
+    <table class="table table-bordered" style="border: 1px solid grey;margin-top: 0px;"
+        ng-show="TicketDepartment == 'OP'">
         <tr>
-            <th>Reported by</th>
+            <th rowspan="3">Patient details</th>
             <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
         </tr>
         <tr>
-            <th rowspan="2">Request Details</th>
-            <td><b>{{ ticketDetail.departDesc }}</b></td>
+            <td style="margin-top: 3px;">From {{ ticketDetail.ward }}</td>
         </tr>
         <tr>
-            <td><b>Request:</b> {{ ticketDetail.departmentName }}</td>
+            <td><i class="fa fa-phone"></i> {{ ticketDetail.datasetGroup.contactnumber }}</td>
+        </tr>
+
+        <tr>
+            <th>Ticket details</th>
+            <td>
+                Rated
+                {{ ticketDetail.rating === '1' ? 'Worst' : (ticketDetail.rating === '2' ? 'Poor' : ticketDetail.rating)
+                }}
+                for {{ ticketDetail.departDesc }}
+            </td>
+        </tr>
+
+        <tr>
+            <th>Concern</th>
+            <td>{{ ticketDetail.reasonText }}</td>
         </tr>
         <tr>
             <th>Created On</th>
             <td>{{ ticketDetail.created_on | date:'hh:mm a, dd-MM-yy' }}</td>
         </tr>
         <tr>
-            <th>Request Status</th>
+            <th>Ticket Status</th>
             <td>
                 <div>
                     <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
-                        <option value="Open" ng-selected="ticketDetail.status === 'Open'">Open</option>
-                        <option value="Addressed" ng-selected="ticketDetail.status === 'Addressed'">Address</option>
-                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'">Close</option>
+                        <option value="Open" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">Open
+                        </option>
+                        <option value="Addressed" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">
+                            Address</option>
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"
+                            ng-disabled="submissionCompleted">{{ (ticketDetail.status === 'Closed' &&
+                            submissionCompleted) ? 'Closed' : 'Close' }}</option>
+                        <option value="Transfered" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">
+                            Transfer</option>
+                        <option value="Reopen" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
+                        </option>
                     </select>
                 </div>
             </td>
         </tr>
     </table>
-    <table class="table table-bordered" style="border: 1px solid grey;margin-top: 0px;" ng-show="TicketDepartment == 'INCIDENT'">
+
+    <!-- PCF- Patient complaint module section -->
+    <table class="table table-bordered" style="border: 1px solid grey; margin-top: 0px;"
+        ng-show="TicketDepartment == 'PCF'">
         <tr>
-            <th>Reported by</th>
+            <th rowspan="3">Patient details</th>
             <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
         </tr>
         <tr>
-            <th rowspan="2">Incident Details</th>
-            <td><b>{{ ticketDetail.departDesc }}</b></td>
+            <td style="margin-top: 3px;">From {{ ticketDetail.bed_no }} in {{ ticketDetail.ward }}</td>
         </tr>
         <tr>
-            <td><b>Incident:</b> {{ ticketDetail.departmentName }}</td>
+            <td><i class="fa fa-phone"></i> {{ ticketDetail.datasetGroup.contactnumber }}</td>
         </tr>
+
         <tr>
-            <th>Created On</th>
-            <td>{{ ticketDetail.created_on | date:'hh:mm a, dd-MM-yy' }}</td>
-        </tr>
-        <tr>
-            <th>Incident Status</th>
+            <th rowspan="2">Complaint details</th>
             <td>
-                <div>
-                    <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
-                        <option value="Open" ng-selected="ticketDetail.status === 'Open'">Open</option>
-                        <option value="Addressed" ng-selected="ticketDetail.status === 'Addressed'">Address</option>
-                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'">Close</option>
-                    </select>
-                </div>
+                <b>Department:</b> {{ ticketDetail.departDesc }}
             </td>
         </tr>
-    </table>
-    <table class="table table-bordered" style="border: 1px solid grey; margin-top: 0px;" ng-show="TicketDepartment == 'PCF'">
-        <tr>
-            <th>Patient details</th>
-            <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
-        </tr>
-        <tr>
-            <th rowspan="2">Complaint Details</th>
-            <td><b>{{ ticketDetail.departDesc }}</b></td>
-        </tr>
+
         <tr>
             <td><b>Concern:</b> {{ ticketDetail.departmentName }}</td>
         </tr>
-        
+
         <tr>
             <th>Created On</th>
             <td>{{ ticketDetail.created_on | date:'hh:mm a, dd-MM-yy' }}</td>
@@ -111,46 +147,504 @@
             <td>
                 <div>
                     <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
-                        <option value="Open" ng-selected="ticketDetail.status === 'Open'">Open</option>
-                        <option value="Addressed" ng-selected="ticketDetail.status === 'Addressed'">Address</option>
-                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'">Close</option>
+                        <option value="Open" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">Open
+                        </option>
+                        <option value="Addressed" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">
+                            Address</option>
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"
+                            ng-disabled="submissionCompleted">{{ (ticketDetail.status === 'Closed' &&
+                            submissionCompleted) ? 'Closed' : 'Close' }}</option>
+                        <option value="Transfered" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">
+                            Transfer</option>
+                        <option value="Reopen" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
+                        </option>
                     </select>
                 </div>
             </td>
         </tr>
     </table>
 
-    <!-- Address Section (When status is Addressed and not submitted) -->
-    <div class="status-section" ng-hide="SectionStatus == 'CLOSED'" ng-if="ticketDetail.status === 'Addressed'"
-        style="margin-left:7px;">
-        <h5>Address this ticket</h5>
-        <textarea class="form-control" placeholder="Please enter your initial response message" rows="3"
-            ng-model="form.addressDetails"></textarea>
-        <div style="text-align: center; margin-top: 15px;">
-            <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+    <!-- ISR module section -->
+    <table class="table table-bordered" style="border: 1px solid grey;margin-top: 0px;"
+        ng-show="TicketDepartment == 'ISR'">
+        <tr>
+            <th rowspan="2">Request Details</th>
+            <td><b>Category:</b> {{ ticketDetail.departDesc }}</td>
+        </tr>
+        <tr>
+            <td><b>Request:</b> {{ ticketDetail.departmentName }}</td>
+        </tr>
+        <tr>
+            <th>Priority</th>
+            <td
+                ng-style="{'color': ticketDetail.datasetGroup.priority === 'Low' ? 'blue' : ticketDetail.datasetGroup.priority === 'Medium' ? 'orange' : ticketDetail.datasetGroup.priority === 'High' ? 'red' : 'black'}">
+                {{ ticketDetail.datasetGroup.priority }}
+            </td>
+        </tr>
+        <tr>
+            <th rowspan="2">Request reported in</th>
+            <td><b>Floor/ Ward:</b> {{ ticketDetail.ward }}</td>
+        </tr>
+        <tr>
+            <td><b>Site:</b> {{ ticketDetail.bed_no }}</td>
+        </tr>
+        <tr>
+            <th>Reported by</th>
+            <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
+        </tr>
+
+        <tr>
+            <th>Reported On</th>
+            <td>{{ ticketDetail.created_on | date:'hh:mm a, dd-MM-yy' }}</td>
+        </tr>
+        <tr>
+            <th>Request Status</th>
+            <td>
+                <div>
+                    <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
+                        <option value="Open"
+                            ng-hide="ticketDetail.status === 'Closed' || submissionCompleted || ticketDetail.status === 'Assigned'">
+                            Open
+                        </option>
+                        <option value="Addressed" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">
+                            Address</option>
+                        <option value="Assigned" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">
+                            Assign</option>
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"
+                            ng-disabled="submissionCompleted">{{ (ticketDetail.status === 'Closed' &&
+                            submissionCompleted) ? 'Closed' : 'Close' }}</option>
+                        <option value="Transfered" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">
+                            Transfer</option>
+                        <option value="Reopen" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
+                        </option>
+                    </select>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Incident module section -->
+    <table class="table table-bordered" style="border: 1px solid grey;margin-top: 0px;"
+        ng-show="TicketDepartment == 'INCIDENT'">
+        <tr>
+            <th rowspan="3">Incident Details</th>
+            <td><b>Category:</b> {{ ticketDetail.departDesc }}</td>
+        </tr>
+        <tr>
+            <td><b>Incident:</b> {{ ticketDetail.departmentName }}</td>
+        </tr>
+        <tr>
+            <td><b>Incident Type:</b> {{ ticketDetail.datasetGroup.incident_type }}</td>
+        </tr>
+        <tr>
+            <th>Priority</th>
+            <td
+                ng-style="{'color': ticketDetail.datasetGroup.priority === 'Low' ? 'blue' : ticketDetail.datasetGroup.priority === 'Medium' ? 'orange' : ticketDetail.datasetGroup.priority === 'High' ? 'red' : 'black'}">
+                {{ ticketDetail.datasetGroup.priority }}
+            </td>
+        </tr>
+
+        <tr>
+            <th rowspan="2">Incident reported in</th>
+            <td><b>Floor/ Ward:</b> {{ ticketDetail.ward }}</td>
+        </tr>
+        <tr>
+            <td><b>Site:</b> {{ ticketDetail.bed_no }}</td>
+        </tr>
+        <tr>
+            <th>Reported by</th>
+            <td>{{ ticketDetail.datasetGroup.name }} ({{ ticketDetail.patientid }})</td>
+        </tr>
+
+        <tr>
+            <th>Reported On</th>
+            <td>{{ ticketDetail.created_on | date:'hh:mm a, dd-MM-yy' }}</td>
+        </tr>
+
+        <tr>
+            <th>Incident Status</th>
+            <td>
+                <div>
+                    <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
+                        <option value="Open" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">Open
+                        </option>
+                        <option value="Assigned" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">
+                            Assign</option>
+                        <option value="Described"
+                            ng-hide="ticketDetail.status === 'Closed' || submissionCompleted || (ticketDetail.status !== 'Assigned' && ticketDetail.status !== 'Re-assigned')">
+                            Describe</option>
+                        <option value="Re-assigned"
+                            ng-hide="ticketDetail.status === 'Closed' || submissionCompleted || ticketDetail.status !== 'Described'">
+                            Re-assign</option>
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"
+                            ng-disabled="submissionCompleted">{{ (ticketDetail.status === 'Closed' &&
+                            submissionCompleted) ? 'Closed' : 'Close' }}</option>
+                        <option value="Transfered" ng-hide="ticketDetail.status === 'Closed' || submissionCompleted">
+                            Transfer</option>
+                        <option value="Reopen" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
+                        </option>
+                        <option value="Verified" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">
+                            Verify
+                        </option>
+                    </select>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+
+
+    <!-- Wrapper status section for all module -->
+    <!-- IP module  -->
+    <div
+        ng-show="TicketDepartment != 'OP' && TicketDepartment != 'PCF' && TicketDepartment != 'ISR' && TicketDepartment != 'INCIDENT'">
+
+        <!-- Address Section (When status is Addressed and not submitted) -->
+        <div class="status-section" ng-hide="SectionStatus == 'ADDRESSED'" ng-if="ticketDetail.status === 'Addressed'"
+            style="margin-left:7px;">
+            <h5>Address this ticket</h5>
+            <textarea class="form-control" placeholder="Please enter your initial response message" rows="4"
+                ng-model="form.addressDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+            </div>
         </div>
-    </div>
 
-    <!-- RCA and CAPA Section (When status is Closed and not submitted) -->
-    <div class="status-section" ng-hide="SectionStatus == 'CLOSED'" ng-if="ticketDetail.status === 'Closed'"
-        style="margin-left:7px;">
-        <h5>Please submit an RCA and CAPA to close this ticket</h5>
-        <textarea class="form-control mb-3" placeholder="Enter an RCA (Root Cause Analysis)" rows="4"
-            ng-model="form.rca"></textarea>
-        <textarea class="form-control mb-3" placeholder="Enter CAPA (Corrective Action and Preventive Action)" rows="4"
-            ng-model="form.capa"></textarea>
-        <div style="text-align: center;">
-            <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+        <!-- Reopen Ticket Section -->
+        <div class="status-section" ng-if="ticketDetail.status === 'Reopen'" ng-hide="SectionStatus == 'REOPEN'"
+            style="margin-left:7px;">
+            <h5>Reopen this ticket</h5>
+            <textarea class="form-control" placeholder="Reason to reopen ticket" rows="4"
+                ng-model="form.reopenDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitReopen()">Submit</button>
+            </div>
         </div>
+
+        <!-- RCA and CAPA Section (When status is Closed and not submitted) -->
+        <div class="status-section" ng-hide="SectionStatus == 'CLOSED'" ng-if="ticketDetail.status === 'Closed'"
+            style="margin-left:7px;">
+            <h5>Please submit an RCA and CAPA to close this ticket</h5>
+            <textarea class="form-control mb-3" placeholder="Enter an RCA (Root Cause Analysis)" rows="4"
+                ng-model="form.rca"></textarea>
+            <textarea class="form-control mb-3" placeholder="Enter CAPA (Corrective Action and Preventive Action)"
+                rows="4" ng-model="form.capa"></textarea>
+            <div style="text-align: center;">
+                <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Transfer Section (When status is Transferred) -->
+        <div class="status-section" ng-hide="SectionStatus == 'TRANSFERED'" ng-if="ticketDetail.status === 'Transfered'"
+            style="margin-left:7px;">
+            <h5>Transfer ticket to other department</h5>
+            <span class="" style="font-size:16px;">Department</span>
+            <span class="has-float-label">
+                <select class="form-control" ng-model="form.departmentTransfer" style="margin-top: 5px;">
+                    <option value="">Select Department</option>
+                    <option ng-repeat="x in moduleCategories.IP" value="{{x.category}}">{{x.category}}
+                    </option>
+                </select>
+            </span>
+
+            <textarea class="form-control" placeholder="Enter the reason for ticket transfer"
+                rows="4" ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitTransfer()">Submit</button>
+            </div>
+        </div>
+
     </div>
-    <div ng-if="ticketDetail.status === 'Closed && formSubmitted'" style="margin-top: 10px;margin-left: 10px;">
-        Status: <strong>Closed</strong>
+
+    <!-- OP module -->
+    <div ng-show="TicketDepartment == 'OP'">
+
+        <!-- Address Section (When status is Addressed and not submitted) -->
+        <div class="status-section" ng-hide="SectionStatus == 'ADDRESSED'" ng-if="ticketDetail.status === 'Addressed'"
+            style="margin-left:7px;">
+            <h5>Address this ticket</h5>
+            <textarea class="form-control" placeholder="Please enter your initial response message" rows="4"
+                ng-model="form.addressDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Reopen Ticket Section -->
+        <div class="status-section" ng-if="ticketDetail.status === 'Reopen'" ng-hide="SectionStatus == 'REOPEN'"
+            style="margin-left:7px;">
+            <h5>Reopen this ticket</h5>
+            <textarea class="form-control" placeholder="Reason to reopen ticket" rows="4"
+                ng-model="form.reopenDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitReopen()">Submit</button>
+            </div>
+        </div>
+
+        <!-- RCA and CAPA Section (When status is Closed and not submitted) -->
+        <div class="status-section" ng-hide="SectionStatus == 'CLOSED'" ng-if="ticketDetail.status === 'Closed'"
+            style="margin-left:7px;">
+            <h5>Please submit an RCA and CAPA to close this ticket</h5>
+            <textarea class="form-control mb-3" placeholder="Enter an RCA (Root Cause Analysis)" rows="4"
+                ng-model="form.rca"></textarea>
+            <textarea class="form-control mb-3" placeholder="Enter CAPA (Corrective Action and Preventive Action)"
+                rows="4" ng-model="form.capa"></textarea>
+            <div style="text-align: center;">
+                <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Transfer Section (When status is Transferred) -->
+        <div class="status-section" ng-hide="SectionStatus == 'TRANSFERED'" ng-if="ticketDetail.status === 'Transfered'"
+            style="margin-left:7px;">
+            <h5>Transfer ticket to other department</h5>
+            <span class="" style="font-size:16px;">Department</span>
+            <span class="has-float-label">
+                <select class="form-control" ng-model="form.departmentTransfer" style="margin-top: 5px;">
+                    <option value="">Select Department</option>
+                    <option ng-repeat="x in moduleCategories.OP" value="{{x.category}}">{{x.category}}
+                    </option>
+                </select>
+            </span>
+
+            <textarea class="form-control" placeholder="Enter the reason for ticket transfer"
+                rows="4" ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitTransfer()">Submit</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Patient Complaint(PCF) module -->
+    <div ng-show="TicketDepartment == 'PCF'">
+
+        <!-- Address Section (When status is Addressed and not submitted) -->
+        <div class="status-section" ng-hide="SectionStatus == 'ADDRESSED'" ng-if="ticketDetail.status === 'Addressed'"
+            style="margin-left:7px;">
+            <h5>Address this complaint</h5>
+            
+            <textarea class="form-control" placeholder="Please enter your initial response message" rows="4"
+                ng-model="form.addressDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Reopen Ticket Section -->
+        <div class="status-section" ng-if="ticketDetail.status === 'Reopen'" ng-hide="SectionStatus == 'REOPEN'"
+            style="margin-left:7px;">
+            <h5>Reopen this complaint</h5>
+            <textarea class="form-control" placeholder="Reason to reopen complaint" rows="4"
+                ng-model="form.reopenDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitReopen()">Submit</button>
+            </div>
+        </div>
+
+        <!-- RCA and CAPA Section (When status is Closed and not submitted) -->
+        <div class="status-section" ng-hide="SectionStatus == 'CLOSED'" ng-if="ticketDetail.status === 'Closed'"
+            style="margin-left:7px;">
+            <h5>Please submit an RCA and CAPA to close this complaint</h5>
+            <textarea class="form-control mb-3" placeholder="Enter an RCA (Root Cause Analysis)" rows="4"
+                ng-model="form.rca"></textarea>
+            <textarea class="form-control mb-3" placeholder="Enter CAPA (Corrective Action and Preventive Action)"
+                rows="4" ng-model="form.capa"></textarea>
+            <div style="text-align: center;">
+                <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Transfer Section (When status is Transferred) -->
+        <div class="status-section" ng-hide="SectionStatus == 'TRANSFERED'" ng-if="ticketDetail.status === 'Transfered'"
+            style="margin-left:7px;">
+            <h5>Transfer complaint to other department</h5>
+            <span class="" style="font-size:16px;">Department</span>
+            <span class="has-float-label">
+                <select class="form-control" ng-model="form.departmentTransfer" style="margin-top: 5px;">
+                    <option value="">Select Department</option>
+                    <option ng-repeat="x in moduleCategories.PCF" value="{{x.category}}">{{x.category}}
+                    </option>
+                </select>
+            </span>
+            <textarea class="form-control" placeholder="Enter the reason for complaint transfer"
+                rows="4" ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitTransfer()">Submit</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ISR module -->
+    <div ng-show="TicketDepartment == 'ISR'">
+
+        <!-- Address Section (When status is Addressed and not submitted) -->
+        <div class="status-section" ng-hide="SectionStatus == 'ADDRESSED'" ng-if="ticketDetail.status === 'Addressed'"
+            style="margin-left:7px;">
+            <h5>Address this request</h5>
+            <textarea class="form-control" placeholder="Please enter your initial response message" rows="4"
+                ng-model="form.addressDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Reopen Ticket Section -->
+        <div class="status-section" ng-if="ticketDetail.status === 'Reopen'" ng-hide="SectionStatus == 'REOPEN'"
+            style="margin-left:7px;">
+            <h5>Reopen this request</h5>
+            <textarea class="form-control" placeholder="Reason to reopen ticket" rows="4"
+                ng-model="form.reopenDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitReopen()">Submit</button>
+            </div>
+        </div>
+
+        <!-- RCA and CAPA Section (When status is Closed and not submitted) -->
+        <div class="status-section" ng-hide="SectionStatus == 'CLOSED'" ng-if="ticketDetail.status === 'Closed'"
+            style="margin-left:7px;">
+            <h5>Please submit an RCA and CAPA to close this request</h5>
+            <textarea class="form-control mb-3" placeholder="Enter an RCA (Root Cause Analysis)" rows="4"
+                ng-model="form.rca"></textarea>
+            <textarea class="form-control mb-3" placeholder="Enter CAPA (Corrective Action and Preventive Action)"
+                rows="4" ng-model="form.capa"></textarea>
+            <div style="text-align: center;">
+                <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Assigned section for ISR -->
+        <div class="status-section" ng-hide="SectionStatus == 'ASSIGNED'" ng-if="ticketDetail.status === 'Assigned'"
+            style="margin-left:7px;">
+            <h5>Assign request to respective users</h5>
+
+            <textarea class="form-control" placeholder="Your inputs here" rows="4"
+                ng-model="form.assignISRDetails" style="margin-top: 15px;"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitAssign()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Transfer Section (When status is Transferred) -->
+        <div class="status-section" ng-hide="SectionStatus == 'TRANSFERED'" ng-if="ticketDetail.status === 'Transfered'"
+            style="margin-left:7px;">
+            <h5>Transfer request to other department</h5>
+            <span class="" style="font-size:16px;">Category</span>
+            <span class="has-float-label">
+                <select class="form-control" ng-model="form.departmentTransfer" style="margin-top: 5px;">
+                    <option value="">Select Category</option>
+                    <option ng-repeat="x in moduleCategories.ISR" value="{{x.category}}">{{x.category}}
+                    </option>
+                </select>
+            </span>
+            <textarea class="form-control" placeholder="Enter the reason for ticket transfer"
+                rows="4" ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitTransfer()">Submit</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Incident module -->
+    <div ng-show="TicketDepartment == 'INCIDENT'">
+
+        <!-- Describe Section  -->
+        <div class="status-section" ng-hide="SectionStatus == 'DESCRIBED'" ng-if="ticketDetail.status === 'Described'"
+            style="margin-left:7px;">
+            <h5>Describe this incident</h5>
+            <textarea class="form-control" placeholder="Enter inputs here" rows="4"
+                ng-model="form.describeDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Verify section -->
+        <div class="status-section" ng-if="ticketDetail.status === 'Verified'" ng-hide="SectionStatus == 'VERIFIED'"
+            style="margin-left:7px;">
+            <h5>Verify this incident</h5>
+            <textarea class="form-control" placeholder="Reason to verify" rows="4"
+                ng-model="form.verifyDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitReopen()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Assign section for incident -->
+        <div class="status-section" ng-hide="SectionStatus == 'ASSIGNED'" ng-if="ticketDetail.status === 'Assigned'"
+            style="margin-left:7px;">
+            <h5>Assign incident to respective users</h5>
+            <span>Additional Notes</span><textarea class="form-control" placeholder="Your inputs here" rows="4"
+                ng-model="form.assignISRDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitAssign()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Re-assign incident section -->
+        <div class="status-section" ng-hide="SectionStatus == 'REASSIGNED'"
+            ng-if="ticketDetail.status === 'Re-assigned'" style="margin-left:7px;">
+            <h5>Re-assign incident to respective users</h5>
+            <span>Additional Notes</span><textarea class="form-control" placeholder="Your inputs here" rows="4"
+                ng-model="form.reassignDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitAssign()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Reopen Ticket Section -->
+        <div class="status-section" ng-if="ticketDetail.status === 'Reopen'" ng-hide="SectionStatus == 'REOPEN'"
+            style="margin-left:7px;">
+            <h5>Reopen this incident</h5>
+            <textarea class="form-control" placeholder="Reason to reopen incident" rows="3"
+                ng-model="form.reopenDetails"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitReopen()">Submit</button>
+            </div>
+        </div>
+
+        <!-- RCA and CAPA Section (When status is Closed and not submitted) -->
+        <div class="status-section" ng-hide="SectionStatus == 'CLOSED'" ng-if="ticketDetail.status === 'Closed'"
+            style="margin-left:7px;">
+            <h5>Please submit an RCA and CAPA to close this incident</h5>
+            <textarea class="form-control mb-3" placeholder="Enter an RCA (Root Cause Analysis)" rows="4"
+                ng-model="form.rca"></textarea>
+            <textarea class="form-control mb-3" placeholder="Enter CAPA (Corrective Action and Preventive Action)"
+                rows="4" ng-model="form.capa"></textarea>
+            <div style="text-align: center;">
+                <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
+            </div>
+        </div>
+
+        <!-- Transfer Section (When status is Transferred) -->
+        <div class="status-section" ng-hide="SectionStatus == 'TRANSFERED'" ng-if="ticketDetail.status === 'Transfered'"
+            style="margin-left:7px;">
+            <h5>Transfer incident to other department</h5>
+            <span class="" style="font-size:16px;">Category</span>
+            <span class="has-float-label">
+                <select class="form-control" ng-model="form.departmentTransfer" style="margin-top: 5px;">
+                    <option value="">Select Category</option>
+                    <option ng-repeat="x in moduleCategories.INCIDENT" value="{{x.category}}">{{x.category}}
+                    </option>
+                </select>
+            </span>
+            <textarea class="form-control" placeholder="Enter the reason for incident transfer" rows="4"
+                ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-success" ng-click="submitTransfer()">Submit</button>
+            </div>
+        </div>
+
     </div>
 
 
-    <div >
+
+    <div>
         <a href="#!/ticket_list_ip">
-            <button class="btn btn-primary" style="text-align: left;width: 80px;margin-left: -1px; margin-top: 35px; font-size: 20px;">Back</button>
+            <button class="btn btn-primary"
+                style="text-align: left;width: 80px;margin-left: -1px; margin-top: 186px; margin-bottom: 50px; font-size: 20px;">Back</button>
         </a>
     </div>
 
@@ -160,30 +654,32 @@
 
 <script>
 
-    
+
 
     $scope.submitAddress = function () {
         if ($scope.form.addressDetails) {
             alert("Address submitted successfully!");
             $scope.form.addressSubmitted = true;
+            $scope.SectionStatus = 'CLOSED';
             $scope.form.addressDetails = ''; // Clear the input
         } else {
             alert("Please enter an address message.");
         }
     };
 
-    $scope.formSubmitted = false;
-    $scope.submitForm = function () {
-        if ($scope.form.rca && $scope.form.capa) {
-            alert("RCA and CAPA submitted successfully!");
-            $scope.form.closeSubmitted = true;
-            $scope.formSubmitted = true;
-            $scope.form.rca = '';
-            $scope.form.capa = '';
-        } else {
-            alert("Please enter both RCA and CAPA.");
-        }
-    };
+    // $scope.formSubmitted = false;
+    // $scope.submitForm = function () {
+    //     if ($scope.form.rca && $scope.form.capa) {
+    //         alert("RCA and CAPA submitted successfully!");
+    //         $scope.form.closeSubmitted = true;
+    //         $scope.formSubmitted = true;
+    //          $scope.ticketDetail.status = 'Closed';
+    //         $scope.form.rca = '';
+    //         $scope.form.capa = '';
+    //     } else {
+    //         alert("Please enter both RCA and CAPA.");
+    //     }
+    // };
 
 
 </script>

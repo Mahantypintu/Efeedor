@@ -20,11 +20,15 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
     }
 
 
-    $scope.selectedDepartment = "IP";
-
+    if (localStorage.getItem('selectedDepartment')) {
+        $scope.selectedDepartment = localStorage.getItem('selectedDepartment');  // Retrieve and set the value
+    } else {
+        $scope.selectedDepartment = "IP";
+    }
 
     $scope.change_department = function (department) {
         $rootScope.TicketDepartment = department;
+        localStorage.setItem('selectedDepartment', department);
         $scope.ticketDashboard();
         // Add your logic here based on the selected department
     };
@@ -32,7 +36,10 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
     $scope.ticketDashboard = function () {
         $rootScope.loader = true;
 
-        $http.post($rootScope.baseurl_main + '/ticketDashboard.php', { 'module': $rootScope.TicketDepartment, 'uid': $rootScope.profilen.data.ids })
+        const fromDate = localStorage.getItem('fromDate');
+        const toDate = localStorage.getItem('toDate');
+
+        $http.post($rootScope.baseurl_main + '/ticketDashboard.php', { 'module': $rootScope.TicketDepartment, 'uid': $rootScope.profilen.data.ids, fromDate, toDate })
             .then(function (response) {
                 // Assuming response contains an object with the keys: totalTicket, openTicket, closedTicket
                 const data = response.data;
@@ -114,6 +121,9 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
                 if ($scope.ticketDetail.status == 'Closed') {
                     $rootScope.SectionStatus = 'CLOSED';
                 }
+                if ($scope.ticketDetail.status == 'Addressed') {
+                    $rootScope.SectionStatus = 'ADDRESSED';
+                }
                 // Extract concern from the datasetGroup (handling dynamic keys)
                 if ($scope.ticketDetail.datasetGroup && $scope.ticketDetail.datasetGroup.comment) {
                     // Loop through the keys in comment object and extract values dynamically
@@ -138,15 +148,29 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
 
 
     $scope.form = {
-        additionalDetails: '',
+        addressDetails: '',
+        rca: '',
         capa: '',
-        comment: ''
+        comment: '',
+        reopenDetails: '',
+        
+        verifyDetails: '',
+        describeDetails: '',
+
+        departmentTransfer: '',
+        transferComments: ''
     };
+
+    $scope.submissionCompleted = false;
+
+    // Address, close and describe(incident) code
     $scope.submitForm = function () {
         const payload = {
             ticketId: $scope.ticketDetail.ticketId,
             status: $scope.ticketDetail.status,
-            additionalDetails: $scope.form.additionalDetails,
+            addressDetails: $scope.form.addressDetails,
+            describeDetails: $scope.form.describeDetails,
+            rca: $scope.form.rca,
             capa: $scope.form.capa,
             comment: $scope.form.comment,
             module: $rootScope.TicketDepartment
@@ -156,6 +180,11 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
             .then(function (response) {
                 // Handle the success response
+                $scope.submissionCompleted = true; // Mark submission as complete
+                $scope.ticketDetail.status = 'Closed';
+                $scope.SectionStatus = 'CLOSED';
+                $scope.form.rca = '';
+                $scope.form.capa = '';
 
                 $location.path("/ticket_list_ip");
             })
@@ -168,6 +197,214 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
 
 
 
+    //reopen and verify code
+    $scope.submitReopen = function () {
+        const payload = {
+            ticketId: $scope.ticketDetail.ticketId,
+            status: $scope.ticketDetail.status,
+            reopenDetails: $scope.form.reopenDetails,
+            verifyDetails: $scope.form.verifyDetails,
+            module: $rootScope.TicketDepartment
+        };
+
+        $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
+            .then(function (response) {
+                //$scope.submissionCompleted = false;
+                $scope.ticketDetail.status = 'Reopen';
+                $scope.ticketDetail.status = 'Verified';
+                $scope.SectionStatus = 'REOPEN';
+                $scope.SectionStatus = 'VERIFIED';
+                $scope.form.reopenDetails = '';
+                $scope.form.verifyDetails = '';
+                $location.path("/ticket_list_ip");
+            })
+            .catch(function (error) {
+                console.error('Error reopening ticket:', error);
+                alert('There was an error reopening the ticket.');
+            });
+    };
+
+
+    //transfer code
+    $scope.submitTransfer = function () {
+        const payload = {
+            ticketId: $scope.ticketDetail.ticketId,
+            status: $scope.ticketDetail.status,
+            departmentTransfer: $scope.form.departmentTransfer,
+            transferComments: $scope.form.transferComments,
+            module: $rootScope.TicketDepartment
+        };
+
+        $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
+            .then(function (response) {
+                //$scope.submissionCompleted = false;
+                $scope.ticketDetail.status = 'Transfered';
+                $scope.SectionStatus = 'TRANSFERED';
+                $scope.form.departmentTransfer = '';
+                $scope.form.transferComments = '';
+                $location.path("/ticket_list_ip");
+            })
+            .catch(function (error) {
+                console.error('Error reopening ticket:', error);
+                alert('There was an error reopening the ticket.');
+            });
+    };
+
+
+    // Dropdown state
+    $scope.isDropdownOpen = false;
+    $scope.isModalOpen = false;
+    $scope.selectedPeriod = localStorage.getItem('selectedPeriod');
+
+    // Toggle dropdown visibility
+    $scope.toggleDropdown = function () {
+        $scope.isDropdownOpen = !$scope.isDropdownOpen;
+    };
+
+    // Format date helper
+    function formatDate(date) {
+        const d = new Date(date);
+        const day = String(d.getDate()).padStart(2, '0');
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const year = d.getFullYear();
+        return `${day}-${month}-${year}`;
+    }
+
+    // Get date range for predefined periods
+    function getDateRange(period) {
+        const currentDate = new Date();
+        let fromDate, toDate;
+
+        switch (period) {
+            case 'Today':
+                fromDate = toDate = formatDate(currentDate);
+                break;
+            case 'Previous Day':
+                currentDate.setDate(currentDate.getDate() - 1);
+                fromDate = toDate = formatDate(currentDate);
+                break;
+            case 'Last 24 Hours':
+                fromDate = formatDate(new Date(currentDate.getTime() - 24 * 60 * 60 * 1000));
+                toDate = formatDate(currentDate);
+                break;
+            case 'Last 7 Days':
+                fromDate = formatDate(new Date(currentDate.getTime() - 6 * 24 * 60 * 60 * 1000));
+                toDate = formatDate(currentDate);
+                break;
+            case 'Last 30 Days':
+                fromDate = formatDate(new Date(currentDate.getTime() - 29 * 24 * 60 * 60 * 1000));
+                toDate = formatDate(currentDate);
+                break;
+            case 'Last 90 Days':
+                fromDate = formatDate(new Date(currentDate.getTime() - 89 * 24 * 60 * 60 * 1000));
+                toDate = formatDate(currentDate);
+                break;
+            case 'Current Month':
+                fromDate = formatDate(new Date(currentDate.getFullYear(), currentDate.getMonth(), 1));
+                toDate = formatDate(currentDate);
+                break;
+            case 'Previous Month':
+                const previousMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+                fromDate = formatDate(previousMonth);
+                toDate = formatDate(new Date(previousMonth.getFullYear(), previousMonth.getMonth() + 1, 0));
+                break;
+            case 'Last 365 Days':
+                fromDate = formatDate(new Date(currentDate.getTime() - 365 * 24 * 60 * 60 * 1000));
+                toDate = formatDate(currentDate);
+                break;
+            default:
+                fromDate = toDate = null;
+        }
+
+        return { fromDate, toDate };
+    }
+
+    // Handle period selection
+    $scope.selectPeriod = function (period) {
+        if (period === 'Custom Date') {
+            $scope.isModalOpen = true;
+            $scope.isDropdownOpen = false;
+        } else {
+            const { fromDate, toDate } = getDateRange(period);
+            $scope.selectedPeriod = period;
+            localStorage.setItem('fromDate', fromDate);
+            localStorage.setItem('toDate', toDate);
+            localStorage.setItem('selectedPeriod', period);
+            $scope.isDropdownOpen = false;
+            console.log(`From Date: ${fromDate}, To Date: ${toDate}`);
+            $scope.ticketDashboard();
+        }
+    };
+
+    // Apply custom date range
+    $scope.applyCustomDate = function () {
+        if ($scope.customStartDate && $scope.customEndDate) {
+            $scope.selectedPeriod = `${formatDate($scope.customStartDate)} to ${formatDate($scope.customEndDate)}`;
+            localStorage.setItem('fromDate', formatDate($scope.customStartDate));
+            localStorage.setItem('toDate', formatDate($scope.customEndDate));
+            localStorage.setItem('selectedPeriod', $scope.selectedPeriod);
+            $scope.isModalOpen = false;
+            $scope.userActivityDashboard();
+        } else {
+            alert('Please select both start and end dates.');
+        }
+    };
+
+    // Close modal
+    $scope.closeModal = function () {
+        $scope.isModalOpen = false;
+    };
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function (event) {
+        if (!event.target.closest('.dropdown-container')) {
+            $scope.$apply(() => {
+                $scope.isDropdownOpen = false;
+            });
+        }
+    });
+
+
+    $scope.setupapplication = function () {
+        $scope.moduleCategories = {};
+    
+        // Define the API endpoints
+        const endpoints = [
+            { url: '/ward.php', key: 'IP' },
+            { url: '/department.php', key: 'OP' },
+            { url: '/ward2.php', key: 'PCF' },
+            { url: '/esr_wards.php', key: 'ISR' },
+            { url: '/incident_wards.php', key: 'INCIDENT' }
+        ];
+    
+        // Create an array 
+        let requests = endpoints.map((endpoint) => {
+            const apiUrl = $rootScope.baseurl_main + endpoint.url;
+            return fetchModuleData(apiUrl, endpoint.key);
+        });
+    
+        Promise.all(requests).then(() => {
+            console.log('All modules loaded:', $scope.moduleCategories);
+        });
+    
+        // Function to fetch data
+        function fetchModuleData(apiUrl, moduleKey) {
+            return $http.get(apiUrl).then(
+                function (response) {
+                    
+                    // Store the question_set in the moduleCategories object
+                    $scope.moduleCategories[moduleKey] = response.data.question_set || [];
+                    console.log(`Categories for ${moduleKey}:`, $scope.moduleCategories[moduleKey]);
+                },
+                function (error) {
+                    console.error(`Error loading data from ${apiUrl}:`, error);
+                }
+            );
+        }
+    };
+    
+    $scope.setupapplication();
+    
 
 
 });

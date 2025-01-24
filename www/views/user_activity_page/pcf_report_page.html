@@ -9,7 +9,7 @@
         <!-- Loop through tickets if available -->
         <!-- ng-repeat="feedback in allIPFeedbacks" -->
 
-        <li class="card-comment" style="padding: 0; margin: 0; border: none;">
+        <li class="card-comment" style="padding: 0; margin-top: 15px; border: none;">
 
             <div class="card" style="width: 100%;">
                 <div class="card-body" style="padding: 10px; border-bottom: 2px solid rgba(0, 0, 0, 0.1);" ng-repeat="feedback in ticketsData">
@@ -23,11 +23,11 @@
                                 style="margin-left: 5px;">{{feedback.dataset.name}}</span>
                         </span><br>
                         <span class="icon-text">
-                            <i class="fa fa-building"></i> <b style="margin-left: 1px;">Floor:</b> <span
+                            <i class="fa fa-building"></i> <b style="margin-left: 1px;">Floor/ Ward:</b> <span
                                 style="margin-left: 5px;">{{feedback.ward}}</span>
                         </span><br>
                         <span class="icon-text">
-                            <i class="fa fa-bed"></i> <b style="margin-left: -4px;">Bed Number:</b> <span
+                            <i class="fa fa-bed"></i> <b style="margin-left: -4px;">Room/ Bed No.:</b> <span
                                 style="margin-left: 5px;">{{feedback.bed_no}}</span>
                         </span><br>
                         <span class="icon-text">
