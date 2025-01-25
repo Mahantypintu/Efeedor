@@ -231,6 +231,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             ticketId: $scope.ticketDetail.ticketId,
             status: $scope.ticketDetail.status,
             departmentTransfer: $scope.form.departmentTransfer,
+            sourceDepartmentTransfer: $scope.ticketDetail.departmentid,
             transferComments: $scope.form.transferComments,
             module: $rootScope.TicketDepartment
         };
