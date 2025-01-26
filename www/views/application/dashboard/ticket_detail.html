@@ -274,7 +274,7 @@
                             ng-hide="ticketDetail.status === 'Closed' || submissionCompleted || (ticketDetail.status !== 'Assigned' && ticketDetail.status !== 'Re-assigned')">
                             Describe</option>
                         <option value="Re-assigned"
-                            ng-hide="ticketDetail.status === 'Closed' || submissionCompleted || ticketDetail.status !== 'Described'">
+                            ng-show="ticketDetail.status == 'Assigned'">
                             Re-assign</option>
                         <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"
                             ng-disabled="submissionCompleted">{{ (ticketDetail.status === 'Closed' &&
@@ -342,7 +342,7 @@
             <span class="has-float-label">
                 <select class="form-control" ng-model="form.departmentTransfer" style="margin-top: 5px;">
                     <option value="">Select Department</option>
-                    <option ng-repeat="x in moduleCategories.IP" value="{{x.category}}">{{x.category}}
+                    <option ng-repeat="x in moduleCategories.IP" value="{{x.question[0].id}}">{{x.category}}
                     </option>
                 </select>
             </span>
@@ -402,7 +402,7 @@
             <span class="has-float-label">
                 <select class="form-control" ng-model="form.departmentTransfer" style="margin-top: 5px;">
                     <option value="">Select Department</option>
-                    <option ng-repeat="x in moduleCategories.OP" value="{{x.category}}">{{x.category}}
+                    <option ng-repeat="x in moduleCategories.OP" value="{{x.question[0].id}}">{{x.category}}
                     </option>
                 </select>
             </span>
@@ -463,7 +463,7 @@
             <span class="has-float-label">
                 <select class="form-control" ng-model="form.departmentTransfer" style="margin-top: 5px;">
                     <option value="">Select Department</option>
-                    <option ng-repeat="x in moduleCategories.PCF" value="{{x.category}}">{{x.category}}
+                    <option ng-repeat="x in moduleCategories.PCF" value="{{x.question[0].id}}">{{x.category}}
                     </option>
                 </select>
             </span>
@@ -518,9 +518,22 @@
         <div class="status-section" ng-hide="SectionStatus == 'ASSIGNED'" ng-if="ticketDetail.status === 'Assigned'"
             style="margin-left:7px;">
             <h5>Assign request to respective users</h5>
-
+            <div>
+                <label>Assign Users:</label>
+                <div ng-repeat="x in moduleCategories.ISR.user" style="margin-top: 5px;">
+                    <input 
+                        type="checkbox" 
+                        ng-model="form.AssignUser[x.user_id]" 
+                        id="user_{{x.user_id}}" 
+                        value="{{x.user_id}}" 
+                    />
+                    <label for="user_{{x.user_id}}">
+                        {{x.firstname}}
+                    </label>
+                </div>
+            </div>
             <textarea class="form-control" placeholder="Your inputs here" rows="4"
-                ng-model="form.assignISRDetails" style="margin-top: 15px;"></textarea>
+                ng-model="form.assignDetails" style="margin-top: 15px;"></textarea>
             <div style="text-align: center; margin-top: 15px;">
                 <button type="button" class="btn btn-success" ng-click="submitAssign()">Submit</button>
             </div>
@@ -534,7 +547,7 @@
             <span class="has-float-label">
                 <select class="form-control" ng-model="form.departmentTransfer" style="margin-top: 5px;">
                     <option value="">Select Category</option>
-                    <option ng-repeat="x in moduleCategories.ISR" value="{{x.category}}">{{x.category}}
+                    <option ng-repeat="x in moduleCategories.ISR" value="{{x.question[0].id}}">{{x.category}}
                     </option>
                 </select>
             </span>
@@ -576,8 +589,22 @@
         <div class="status-section" ng-hide="SectionStatus == 'ASSIGNED'" ng-if="ticketDetail.status === 'Assigned'"
             style="margin-left:7px;">
             <h5>Assign incident to respective users</h5>
+            <div>
+                <label>Assign Users:</label>
+                <div ng-repeat="x in moduleCategories.ISR.user" style="margin-top: 5px;">
+                    <input 
+                        type="checkbox" 
+                        ng-model="form.AssignUser[x.user_id]" 
+                        id="user_{{x.user_id}}" 
+                        value="{{x.user_id}}" 
+                    />
+                    <label for="user_{{x.user_id}}">
+                        {{x.firstname}}
+                    </label>
+                </div>
+            </div>
             <span>Additional Notes</span><textarea class="form-control" placeholder="Your inputs here" rows="4"
-                ng-model="form.assignISRDetails"></textarea>
+                ng-model="form.assignDetails"></textarea>
             <div style="text-align: center; margin-top: 15px;">
                 <button type="button" class="btn btn-success" ng-click="submitAssign()">Submit</button>
             </div>
@@ -587,10 +614,24 @@
         <div class="status-section" ng-hide="SectionStatus == 'REASSIGNED'"
             ng-if="ticketDetail.status === 'Re-assigned'" style="margin-left:7px;">
             <h5>Re-assign incident to respective users</h5>
+            <div>
+                <label>Assign Users:</label>
+                <div ng-repeat="x in moduleCategories.ISR.user" style="margin-top: 5px;">
+                    <input 
+                        type="checkbox" 
+                        ng-model="form.AssignUser[x.user_id]" 
+                        id="user_{{x.user_id}}" 
+                        value="{{x.user_id}}" 
+                    />
+                    <label for="user_{{x.user_id}}">
+                        {{x.firstname}}
+                    </label>
+                </div>
+            </div>
             <span>Additional Notes</span><textarea class="form-control" placeholder="Your inputs here" rows="4"
-                ng-model="form.reassignDetails"></textarea>
+                ng-model="form.assignDetails"></textarea>
             <div style="text-align: center; margin-top: 15px;">
-                <button type="button" class="btn btn-success" ng-click="submitAssign()">Submit</button>
+                <button type="button" class="btn btn-success" ng-click="submitReAssign()">Submit</button>
             </div>
         </div>
 
@@ -626,7 +667,7 @@
             <span class="has-float-label">
                 <select class="form-control" ng-model="form.departmentTransfer" style="margin-top: 5px;">
                     <option value="">Select Category</option>
-                    <option ng-repeat="x in moduleCategories.INCIDENT" value="{{x.category}}">{{x.category}}
+                    <option ng-repeat="x in moduleCategories.INCIDENT" value="{{x.question[0].id}}">{{x.category}}
                     </option>
                 </select>
             </span>

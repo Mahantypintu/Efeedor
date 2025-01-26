@@ -38,8 +38,12 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
 
         const fromDate = localStorage.getItem('fromDate');
         const toDate = localStorage.getItem('toDate');
+        let apiUrl = $rootScope.baseurl_main + '/ticketDashboard.php?'  + $rootScope.profilen.data.ids;
 
-        $http.post($rootScope.baseurl_main + '/ticketDashboard.php', { 'module': $rootScope.TicketDepartment, 'uid': $rootScope.profilen.data.ids, fromDate, toDate })
+        if (fromDate && toDate) {
+            apiUrl += `&fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
+        }
+        $http.post(apiUrl, { 'module': $rootScope.TicketDepartment, 'uid': $rootScope.profilen.data.ids, fromDate, toDate })
             .then(function (response) {
                 // Assuming response contains an object with the keys: totalTicket, openTicket, closedTicket
                 const data = response.data;
@@ -65,7 +69,12 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         $scope.ticketType = localStorage.getItem('ticketType');
         $rootScope.SectionStatus = localStorage.getItem('ticketType');
         // Make HTTP POST request to fetch tickets
-        $http.post($rootScope.baseurl_main + '/allTickets.php', { 'module': $rootScope.TicketDepartment, 'section': section, 'status': $scope.ticketType, 'uid': $rootScope.profilen.data.ids })
+        let apiUrl = $rootScope.baseurl_main + '/allTickets.php?'  + $rootScope.profilen.data.ids;
+
+        if (fromDate && toDate) {
+            apiUrl += `&fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
+        }
+        $http.post(apiUrl, { 'module': $rootScope.TicketDepartment, 'section': section, 'status': $scope.ticketType, 'uid': $rootScope.profilen.data.ids })
             .then(function (response) {
                 // Check if the response contains expected data
                 if (response && response.data) {
@@ -252,6 +261,53 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
     };
 
 
+    $scope.submitAssign = function () {
+        const payload = {
+            ticketId: $scope.ticketDetail.ticketId,
+            status: $scope.ticketDetail.status,
+            assignTo: $scope.form.AssignUser,
+            assignDetails: $scope.form.assignDetails,
+            module: $rootScope.TicketDepartment
+        };
+
+        $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
+            .then(function (response) {
+                //$scope.submissionCompleted = false;
+                $scope.ticketDetail.status = 'Transfered';
+                $scope.SectionStatus = 'TRANSFERED';
+                $scope.form.departmentTransfer = '';
+                $scope.form.transferComments = '';
+                $location.path("/ticket_list_ip");
+            })
+            .catch(function (error) {
+                console.error('Error reopening ticket:', error);
+                alert('There was an error reopening the ticket.');
+            });
+    };
+    $scope.submitReAssign = function () {
+        const payload = {
+            ticketId: $scope.ticketDetail.ticketId,
+            status: $scope.ticketDetail.status,
+            reAssignTo: $scope.form.AssignUser,
+            assignDetails: $scope.form.assignDetails,
+            module: $rootScope.TicketDepartment
+        };
+
+        $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
+            .then(function (response) {
+                //$scope.submissionCompleted = false;
+                $scope.ticketDetail.status = 'Transfered';
+                $scope.SectionStatus = 'TRANSFERED';
+                $scope.form.departmentTransfer = '';
+                $scope.form.transferComments = '';
+                $location.path("/ticket_list_ip");
+            })
+            .catch(function (error) {
+                console.error('Error reopening ticket:', error);
+                alert('There was an error reopening the ticket.');
+            });
+    };
+    
     // Dropdown state
     $scope.isDropdownOpen = false;
     $scope.isModalOpen = false;
@@ -395,7 +451,8 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
                     
                     // Store the question_set in the moduleCategories object
                     $scope.moduleCategories[moduleKey] = response.data.question_set || [];
-                    console.log(`Categories for ${moduleKey}:`, $scope.moduleCategories[moduleKey]);
+                    $scope.moduleCategories[moduleKey]['user'] = response.data.user || [];
+                    console.log(`Categories for ${moduleKey}:`, response.data);
                 },
                 function (error) {
                     console.error(`Error loading data from ${apiUrl}:`, error);
