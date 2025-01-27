@@ -135,6 +135,35 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
                 if ($scope.ticketDetail.status == 'Addressed') {
                     $rootScope.SectionStatus = 'ADDRESSED';
                 }
+
+                if ($scope.ticketDetail.status == 'Described') {
+                    $rootScope.SectionStatus = 'DESCRIBED';
+                }
+
+                if ($scope.ticketDetail.status === 'Reopen') {
+                    $scope.SectionStatus = 'REOPEN';
+                }
+
+                if ($scope.ticketDetail.status === 'Verified') {
+                    $scope.SectionStatus = 'VERIFIED';
+                }
+
+                if ($scope.ticketDetail.status === 'Assigned') {
+                    $scope.SectionStatus = 'ASSIGNED';
+                }
+
+                if ($scope.ticketDetail.status === 'Transfered') {
+                    $scope.SectionStatus = 'TRANSFERED';
+                }
+
+                if ($scope.ticketDetail.status === 'Re-assigned') {
+                    $scope.SectionStatus = 'REASSIGNED';
+                }
+
+
+
+
+
                 // Extract concern from the datasetGroup (handling dynamic keys)
                 if ($scope.ticketDetail.datasetGroup && $scope.ticketDetail.datasetGroup.comment) {
                     // Loop through the keys in comment object and extract values dynamically
@@ -192,8 +221,15 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             .then(function (response) {
                 // Handle the success response
                 $scope.submissionCompleted = true; // Mark submission as complete
-                $scope.ticketDetail.status = 'Closed';
-                $scope.SectionStatus = 'CLOSED';
+                if ($scope.ticketDetail.status == 'Closed') {
+                    $rootScope.SectionStatus = 'CLOSED';
+                }
+                if ($scope.ticketDetail.status == 'Addressed') {
+                    $rootScope.SectionStatus = 'ADDRESSED';
+                }
+                if ($scope.ticketDetail.status == 'Described') {
+                    $rootScope.SectionStatus = 'DESCRIBED';
+                }
                 $scope.form.rca = '';
                 $scope.form.capa = '';
 
@@ -221,10 +257,12 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
             .then(function (response) {
                 //$scope.submissionCompleted = false;
-                $scope.ticketDetail.status = 'Reopen';
-                $scope.ticketDetail.status = 'Verified';
-                $scope.SectionStatus = 'REOPEN';
-                $scope.SectionStatus = 'VERIFIED';
+                if ($scope.ticketDetail.status === 'Reopen') {
+                    $scope.SectionStatus = 'REOPEN';
+                }
+                if ($scope.ticketDetail.status === 'Verified') {
+                    $scope.SectionStatus = 'VERIFIED';
+                }
                 $scope.form.reopenDetails = '';
                 $scope.form.verifyDetails = '';
                 $location.path("/ticket_list_ip");
@@ -250,8 +288,9 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
             .then(function (response) {
                 //$scope.submissionCompleted = false;
-                $scope.ticketDetail.status = 'Transfered';
-                $scope.SectionStatus = 'TRANSFERED';
+                if ($scope.ticketDetail.status === 'Transfered') {
+                    $scope.SectionStatus = 'TRANSFERED';
+                }
                 $scope.form.departmentTransfer = '';
                 $scope.form.transferComments = '';
                 $location.path("/ticket_list_ip");
@@ -275,8 +314,9 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
             .then(function (response) {
                 //$scope.submissionCompleted = false;
-                $scope.ticketDetail.status = 'Transfered';
-                $scope.SectionStatus = 'TRANSFERED';
+                if ($scope.ticketDetail.status === 'Assigned') {
+                    $scope.SectionStatus = 'ASSIGNED';
+                }
                 $scope.form.departmentTransfer = '';
                 $scope.form.transferComments = '';
                 $location.path("/ticket_list_ip");
@@ -298,8 +338,9 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
             .then(function (response) {
                 //$scope.submissionCompleted = false;
-                $scope.ticketDetail.status = 'Transfered';
-                $scope.SectionStatus = 'TRANSFERED';
+                if ($scope.ticketDetail.status === 'Re-assigned') {
+                    $scope.SectionStatus = 'REASSIGNED';
+                }
                 $scope.form.departmentTransfer = '';
                 $scope.form.transferComments = '';
                 $location.path("/ticket_list_ip");
@@ -455,6 +496,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
                     $scope.moduleCategories[moduleKey] = response.data.question_set || [];
                     $scope.moduleCategories[moduleKey]['user'] = response.data.user || [];
                     console.log(`Categories for ${moduleKey}:`, response.data);
+                    console.log(response.data.user);
                 },
                 function (error) {
                     console.error(`Error loading data from ${apiUrl}:`, error);

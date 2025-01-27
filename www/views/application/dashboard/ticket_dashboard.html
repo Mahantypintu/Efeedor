@@ -65,7 +65,8 @@
             TicketDepartment === 'OP' ? 'OP Feedback Tickets' : TicketDepartment === 'PCF' ? 'IP
             Complaints/Requests' :
             TicketDepartment === 'ISR' ? 'Internal Service Requests' : TicketDepartment === 'INCIDENT' ? 'Incidents' :
-            'TOTAL' }}
+            'TOTAL' }} 
+            <span ng-show="fromDate && toDate"> from {{fromDate}} to {{toDate}}</span>
         </p>
         <div class="small-box bg-info" style="margin-top: 25px;height: 130px; padding-top: 4px;">
             <div class="inner">
