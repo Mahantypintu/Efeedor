@@ -68,6 +68,8 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         console.log('Fetching tickets for section:', section); // Replaced alert with console log
         $scope.ticketType = localStorage.getItem('ticketType');
         $rootScope.SectionStatus = localStorage.getItem('ticketType');
+        const fromDate = localStorage.getItem('fromDate');
+        const toDate = localStorage.getItem('toDate');
         // Make HTTP POST request to fetch tickets
         let apiUrl = $rootScope.baseurl_main + '/allTickets.php?'  + $rootScope.profilen.data.ids;
 
