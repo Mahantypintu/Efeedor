@@ -97,10 +97,10 @@
                                 ticket.dataset.name || 'Unknown' }} ({{ ticket.patientid }})</span><br>
 
                             <i class="fa fa-question-circle"></i> <b>Concern:</b> <span style="font-size: 14px;">{{
-                                ticket.departmentName }}</span><br>
+                                ticket.departDesc }}</span><br>
 
                             <i class="fa fa-building"></i> <b>Department:</b> <span style="font-size: 14px;">{{
-                                ticket.departDesc }}</span><br>
+                                ticket.department.description }}</span><br>
 
                             <i class="fa fa-calendar"></i> <b>Created on:</b> <span
                                 style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span>
@@ -132,12 +132,12 @@
                             <i class="fa fa-th-large"></i> <b>Floor:</b> <span style="font-size: 14px;">{{
                                 ticket.ward }}</span><br>
                             <i class="fa fa-location-arrow"></i> <b>Site:</b> <span style="font-size: 14px;">{{
-                                ticket.bed_no }}</span><br>
+                                ticket.patinet.bed_no }}</span><br>
 
                             <i class="fa fa-question-circle"></i> <b>Request:</b> <span style="font-size: 14px;">{{
-                                ticket.departmentName }}</span><br>
-                            <i class="fa fa-building"></i> <b>Category:</b> <span style="font-size: 14px;">{{
                                 ticket.departDesc }}</span><br>
+                            <i class="fa fa-building"></i> <b>Category:</b> <span style="font-size: 14px;">{{
+                                ticket.department.description }}</span><br>
 
                             <i class="fa fa-calendar"></i> <b>Created on:</b> <span
                                 style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span><br>
@@ -168,13 +168,13 @@
                             <i class="fa fa-th-large"></i> <b>Floor:</b> <span style="font-size: 14px;">{{
                                 ticket.ward }}</span><br>
                             <i class="fa fa-location-arrow"></i> <b>Site:</b> <span style="font-size: 14px;">{{
-                                ticket.bed_no }}</span><br>
+                                ticket.patinet.bed_no }}</span><br>
 
                             <i class="fa fa-question-circle"></i> <b>Incident:</b> <span style="font-size: 14px;">{{
-                                ticket.departmentName }}</span><br>
+                                ticket.departDesc }}</span><br>
 
                             <i class="fa fa-building"></i> <b>Category:</b> <span style="font-size: 14px;">{{
-                                ticket.departDesc }}</span><br>
+                                ticket.department.description }}</span><br>
 
                             <i class="fa fa-calendar"></i> <b>Created on:</b> <span
                                 style="font-size: 14px;">{{ticket.created_on | date:'dd MMMM yyyy,hh:mm a' }}</span><br>
