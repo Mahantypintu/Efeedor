@@ -41,6 +41,8 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         let apiUrl = $rootScope.baseurl_main + '/ticketDashboard.php?'  + $rootScope.profilen.data.ids;
 
         if (fromDate && toDate) {
+            $scope.fromDate = fromDate;
+            $scope.toDate = toDate;
             apiUrl += `&fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
         }
         $http.post(apiUrl, { 'module': $rootScope.TicketDepartment, 'uid': $rootScope.profilen.data.ids, fromDate, toDate })
@@ -419,6 +421,16 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         return { fromDate, toDate };
     }
 
+    $scope.selectedPeriod = localStorage.getItem('selectedPeriod') || 'Last 30 Days' ;
+    $scope.isDropdownOpen = false;
+
+    $scope.loadDataForPeriod = function(period) {
+        console.log("Loading data for:", period);
+    };
+
+    $scope.loadDataForPeriod($scope.selectedPeriod);
+
+
     // Handle period selection
     $scope.selectPeriod = function (period) {
         if (period === 'Custom Date') {
@@ -430,6 +442,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             localStorage.setItem('fromDate', fromDate);
             localStorage.setItem('toDate', toDate);
             localStorage.setItem('selectedPeriod', period);
+            $scope.loadDataForPeriod(period);
             $scope.isDropdownOpen = false;
             console.log(`From Date: ${fromDate}, To Date: ${toDate}`);
             $scope.ticketDashboard();

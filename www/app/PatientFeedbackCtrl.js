@@ -17075,55 +17075,60 @@ app.controller(
     $scope.tab0 = true;
     $scope.tab1 = false;
     $scope.next0 = function () {
-      // Validate mobile number first
-      if ($scope.feedback.contactnumber == undefined) {
-        alert('Please Enter Valid Mobile Number');
+      if (
+        $scope.feedback.contactnumber === undefined ||
+        $scope.feedback.contactnumber === ""
+      ) {
+        alert("Please Enter Valid Mobile Number");
         return false;
       }
-      if ($scope.feedback.contactnumber < 1111111111 || $scope.feedback.contactnumber > 9999999999) {
-        alert('Please Enter Valid Mobile Number');
+
+      if (isNaN($scope.feedback.contactnumber)) {
+        alert("Please Enter Valid Mobile Number");
         return false;
       }
-  
-      // Call reCAPTCHA v3 and get the token before making the HTTP request
-      grecaptcha.ready(function () {
-        grecaptcha.execute('6Lc8CkcqAAAAACv2WebgYioIVJhljcDhqJk5AbAz', { action: 'submit_mobile_number' }).then(function (token) {
-          $http({
-            method: 'GET',
-            url: $rootScope.baseurl_main + '/mobile_inpatient.php?mobile=' + $scope.feedback.contactnumber + '&recaptcha_token=' + token,
-            timeout: 20000
-          }).then(function (responsedata) {
-            // console.log("reCAPTCHA score:", responsedata.data.recaptcha_score);
-            if (responsedata.data.pinfo == 'NO') {
-              $scope.step0 = false;
-              $scope.step1 = true;
-              $scope.feedback.name = '';
-              $scope.feedback.section = 'IP';
-              $scope.backtonumber = false;
-            } else {
-              $scope.step0 = false;
-              $scope.step2 = true;
-              $scope.feedback.name = responsedata.data.pinfo.name;
-              $scope.feedback.admissiondate = responsedata.data.pinfo.admited_date;
-              $scope.feedback.email = responsedata.data.pinfo.email;
-              $scope.feedback.contactnumber = responsedata.data.pinfo.mobile;
-              $scope.feedback.bedno = responsedata.data.pinfo.bed_no;
-              $scope.feedback.bednok = responsedata.data.pinfo.bed_nok;
-              $scope.feedback.bednom = responsedata.data.pinfo.bed_nom;
-              $scope.feedback.consultant = responsedata.data.pinfo.consultant;
-              $scope.feedback.ward = responsedata.data.pinfo.ward;
-              $scope.feedback.section = 'IP';
-              $scope.feedback.patientid = responsedata.data.pinfo.patient_id;
-              $scope.backtonumber = true;
-              console.log($scope.feedback);
-            }
-          },
-            function myError(response) {
-              $rootScope.loader = false;
-              alert('An error occurred while processing your request.');
-            });
-        });
-      });
+
+      if (
+        $scope.feedback.contactnumber < 1111111111 ||
+        $scope.feedback.contactnumber > 9999999999
+      ) {
+        alert("Please Enter Valid Mobile Number");
+        return false;
+      }
+      $http.get($rootScope.baseurl_main + '/mobile_inpatient.php?mobile=' + $scope.feedback.contactnumber, { timeout: 20000 }).then(function (responsedata) {
+        if (responsedata.data.pinfo == 'NO') {
+          $scope.tab0 = false;
+          $scope.tab1 = true;
+          $scope.feedback.name = '';
+          $scope.feedback.section = 'IP';
+          $scope.backtonumber = false;
+        } else {
+          $scope.tab0 = false;
+          $scope.tab2 = true;
+          $scope.feedback.name = responsedata.data.pinfo.name;
+          $scope.feedback.admissiondate = responsedata.data.pinfo.admited_date;
+          $scope.feedback.email = responsedata.data.pinfo.email;
+          $scope.feedback.contactnumber = responsedata.data.pinfo.mobile;
+          $scope.feedback.bedno = responsedata.data.pinfo.bed_no;
+          $scope.feedback.ward = responsedata.data.pinfo.ward;
+          $scope.feedback.section = 'IP';
+          $scope.feedback.patientid = responsedata.data.pinfo.patient_id;
+          $scope.backtonumber = true;
+          console.log($scope.feedback);
+        }
+      },
+        function myError(response) {
+          $rootScope.loader = false;
+          //IN CASE INTERNET NOT THERE / SERVER DOWN
+          $scope.tab0 = false;
+          $scope.tab1 = true;
+          $scope.feedback.name = '';
+          $scope.feedback.section = 'IP';
+          $scope.backtonumber = false;
+
+        }
+      );
+
     }
     $scope.tab1 = false;
     $scope.tab2 = false;

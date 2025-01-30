@@ -41,14 +41,20 @@
             <td>
                 <div>
                     <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
-                        <option value="Open" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">Open
+                        <option value="Open"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                            Open
                         </option>
-                        <option value="Addressed" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                        <option value="Addressed"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Addressed' ? 'Addressed' : 'Address' }}</option>
-                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status === 'Closed' ? 'Closed' : 'Close' }}</option>
-                        <option value="Transfered" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status
+                            === 'Closed' ? 'Closed' : 'Close' }}</option>
+                        <option value="Transfered"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Transfered' ? 'Transfered' : 'Transfer' }}</option>
-                        <option value="Reopen" ng-show="ticketDetail.status === 'Reopen'" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
+                        <option value="Reopen" ng-show="ticketDetail.status === 'Reopen'"
+                            ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
                         </option>
                     </select>
 
@@ -94,14 +100,20 @@
             <td>
                 <div>
                     <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
-                        <option value="Open" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">Open
+                        <option value="Open"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                            Open
                         </option>
-                        <option value="Addressed" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                        <option value="Addressed"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Addressed' ? 'Addressed' : 'Address' }}</option>
-                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status === 'Closed' ? 'Closed' : 'Close' }}</option>
-                        <option value="Transfered" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status
+                            === 'Closed' ? 'Closed' : 'Close' }}</option>
+                        <option value="Transfered"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Transfered' ? 'Transfered' : 'Transfer' }}</option>
-                        <option value="Reopen" ng-show="ticketDetail.status === 'Reopen'" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
+                        <option value="Reopen" ng-show="ticketDetail.status === 'Reopen'"
+                            ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
                         </option>
                     </select>
                 </div>
@@ -143,14 +155,20 @@
             <td>
                 <div>
                     <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
-                        <option value="Open" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">Open
+                        <option value="Open"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                            Open
                         </option>
-                        <option value="Addressed" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                        <option value="Addressed"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Addressed' ? 'Addressed' : 'Address' }}</option>
-                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status === 'Closed' ? 'Closed' : 'Close' }}</option>
-                        <option value="Transfered" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status
+                            === 'Closed' ? 'Closed' : 'Close' }}</option>
+                        <option value="Transfered"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Transfered' ? 'Transfered' : 'Transfer' }}</option>
-                        <option value="Reopen" ng-show="ticketDetail.status === 'Reopen'" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
+                        <option value="Reopen" ng-show="ticketDetail.status === 'Reopen'"
+                            ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
                         </option>
                     </select>
                 </div>
@@ -200,12 +218,16 @@
                             ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted || ticketDetail.status === 'Assigned'">
                             Open
                         </option>
-                        <option value="Assigned" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                        <option value="Assigned"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Assigned' ? 'Assigned' : 'Assign' }}</option>
-                        <option value="Addressed" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                        <option value="Addressed"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Addressed' ? 'Addressed' : 'Address' }}</option>
-                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status === 'Closed' ? 'Closed' : 'Close' }}</option>
-                        <option value="Transfered" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status
+                            === 'Closed' ? 'Closed' : 'Close' }}</option>
+                        <option value="Transfered"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Transfered' ? 'Transfered' : 'Transfer' }}</option>
                         <option value="Reopen" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
                         </option>
@@ -258,17 +280,22 @@
             <td>
                 <div>
                     <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
-                        <option value="Open" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">Open
+                        <option value="Open"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                            Open
                         </option>
-                        <option value="Assigned" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                        <option value="Assigned"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Assigned' ? 'Assigned' : 'Assign' }}</option>
                         <option value="Described"
                             ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted || (ticketDetail.status !== 'Assigned' && ticketDetail.status !== 'Re-assigned')">
                             {{ ticketDetail.status === 'Described' ? 'Described' : 'Describe' }}</option>
                         <option value="Re-assigned" ng-show="ticketDetail.status == 'Assigned'">
                             {{ ticketDetail.status === 'Re-assigned' ? 'Re-assigned' : 'Re-assign' }}</option>
-                            <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status === 'Closed' ? 'Closed' : 'Close' }}</option>
-                        <option value="Transfered" ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                        <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status
+                            === 'Closed' ? 'Closed' : 'Close' }}</option>
+                        <option value="Transfered"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Transfered' ? 'Transfered' : 'Transfer' }}</option>
                         <option value="Reopen" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
                         </option>
@@ -336,8 +363,8 @@
                 </select>
             </span>
 
-            <textarea class="form-control" placeholder="Enter the reason for ticket transfer"
-                rows="4" ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
+            <textarea class="form-control" placeholder="Enter the reason for ticket transfer" rows="4"
+                ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
             <div style="text-align: center; margin-top: 15px;">
                 <button type="button" class="btn btn-success" ng-click="submitTransfer()">Submit</button>
             </div>
@@ -396,8 +423,8 @@
                 </select>
             </span>
 
-            <textarea class="form-control" placeholder="Enter the reason for ticket transfer"
-                rows="4" ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
+            <textarea class="form-control" placeholder="Enter the reason for ticket transfer" rows="4"
+                ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
             <div style="text-align: center; margin-top: 15px;">
                 <button type="button" class="btn btn-success" ng-click="submitTransfer()">Submit</button>
             </div>
@@ -412,7 +439,7 @@
         <div class="status-section" ng-hide="SectionStatus == 'ADDRESSED'" ng-if="ticketDetail.status === 'Addressed'"
             style="margin-left:7px;">
             <h5>Address this complaint</h5>
-            
+
             <textarea class="form-control" placeholder="Please enter your initial response message" rows="4"
                 ng-model="form.addressDetails"></textarea>
             <div style="text-align: center; margin-top: 15px;">
@@ -456,8 +483,8 @@
                     </option>
                 </select>
             </span>
-            <textarea class="form-control" placeholder="Enter the reason for complaint transfer"
-                rows="4" ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
+            <textarea class="form-control" placeholder="Enter the reason for complaint transfer" rows="4"
+                ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
             <div style="text-align: center; margin-top: 15px;">
                 <button type="button" class="btn btn-success" ng-click="submitTransfer()">Submit</button>
             </div>
@@ -509,20 +536,17 @@
             <h5>Assign request to respective users</h5>
             <div>
                 <label>Assign Users:</label>
-                <div ng-repeat="x in moduleCategories.ISR.user" ng-if="x.firstname !== 'developer'" style="margin-top: 5px;">
-                    <input 
-                        type="checkbox" 
-                        ng-model="form.AssignUser[x.user_id]" 
-                        id="user_{{x.user_id}}" 
-                        value="{{x.user_id}}" 
-                    />
+                <div ng-repeat="x in moduleCategories.ISR.user" ng-if="x.firstname !== 'developer'"
+                    style="margin-top: 5px;">
+                    <input type="checkbox" ng-model="form.AssignUser[x.user_id]" id="user_{{x.user_id}}"
+                        value="{{x.user_id}}" />
                     <label for="user_{{x.user_id}}">
                         {{x.firstname}}
                     </label>
                 </div>
             </div>
-            <textarea class="form-control" placeholder="Your inputs here" rows="4"
-                ng-model="form.assignDetails" style="margin-top: 15px;"></textarea>
+            <textarea class="form-control" placeholder="Your inputs here" rows="4" ng-model="form.assignDetails"
+                style="margin-top: 15px;"></textarea>
             <div style="text-align: center; margin-top: 15px;">
                 <button type="button" class="btn btn-success" ng-click="submitAssign()">Submit</button>
             </div>
@@ -540,8 +564,8 @@
                     </option>
                 </select>
             </span>
-            <textarea class="form-control" placeholder="Enter the reason for ticket transfer"
-                rows="4" ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
+            <textarea class="form-control" placeholder="Enter the reason for ticket transfer" rows="4"
+                ng-model="form.transferComments" style="margin-top: 15px;"></textarea>
             <div style="text-align: center; margin-top: 15px;">
                 <button type="button" class="btn btn-success" ng-click="submitTransfer()">Submit</button>
             </div>
@@ -581,12 +605,8 @@
             <div>
                 <label>Assign Users:</label>
                 <div ng-repeat="x in moduleCategories.ISR.user" ng-if="x.user_id !== 1" style="margin-top: 5px;">
-                    <input 
-                        type="checkbox" 
-                        ng-model="form.AssignUser[x.user_id]" 
-                        id="user_{{x.user_id}}" 
-                        value="{{x.user_id}}" 
-                    />
+                    <input type="checkbox" ng-model="form.AssignUser[x.user_id]" id="user_{{x.user_id}}"
+                        value="{{x.user_id}}" />
                     <label for="user_{{x.user_id}}">
                         {{x.firstname}}
                     </label>
@@ -606,12 +626,8 @@
             <div>
                 <label>Assign Users:</label>
                 <div ng-repeat="x in moduleCategories.ISR.user" ng-if="x.user_id !== 1" style="margin-top: 5px;">
-                    <input 
-                        type="checkbox" 
-                        ng-model="form.AssignUser[x.user_id]" 
-                        id="user_{{x.user_id}}" 
-                        value="{{x.user_id}}" 
-                    />
+                    <input type="checkbox" ng-model="form.AssignUser[x.user_id]" id="user_{{x.user_id}}"
+                        value="{{x.user_id}}" />
                     <label for="user_{{x.user_id}}">
                         {{x.firstname}}
                     </label>
@@ -762,5 +778,130 @@
     .status-section button {
         display: block;
         margin: 0 auto;
+    }
+</style>
+
+<style>
+    @media (min-width: 600px) and (max-width: 1024px) {
+        .container {
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        h5.head {
+            font-size: 22px;
+            color: rgba(0, 0, 0, 0.7);
+            margin-bottom: 15px;
+            text-align: left;
+            font-weight: 600;
+            margin-top: 80px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border: 1px solid grey;
+        }
+
+        th,
+        td {
+            font-size: 16px;
+            padding: 12px;
+        }
+
+        .status-section {
+            margin-left: 15px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .status-section h5 {
+            font-size: 18px;
+            margin: 0 0 15px;
+            text-align: left;
+            background-color: #d3d3d3;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .status-section textarea {
+            width: 100%;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .status-section button {
+            display: block;
+            margin: 0 auto;
+        }
+
+        .btn {
+            font-size: 18px;
+            padding: 15px 25px;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            font-size: 18px;
+            padding: 12px 25px;
+            width: auto;
+        }
+
+        textarea.form-control,
+        select.form-control {
+            font-size: 16px;
+            padding: 14px;
+        }
+
+        .card-body,
+        .card-footer {
+            padding: 20px;
+        }
+
+        th {
+            font-size: 18px;
+        }
+
+        .card-text {
+            font-size: 16px;
+        }
+
+        .card-comment {
+            font-size: 16px;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .column {
+            width: 48%;
+            margin-bottom: 20px;
+        }
+
+        .column.full-width {
+            width: 100%;
+        }
+
+        .btn-primary {
+            width: 100%;
+            font-size: 20px;
+            margin-top: 30px;
+        }
     }
 </style>

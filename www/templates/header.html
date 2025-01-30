@@ -1,5 +1,5 @@
 <nav class="navbar navbar-static-top">
-    <div style="display: flex; align-items: center;">
+    <div class="navb" style="display: flex; align-items: center;">
         <!-- Sidebar toggle button-->
         <a href="#" ng-click="backtohomepage()" class="navbar-left"><img src="dist/img/profile.png"
                 class="homeicon"></a>
@@ -9,7 +9,7 @@
             </span>
         </a>
 
-        <a href="#!/dash_insights" class="btn btn-light mr-6 dashboard-btn"
+        <a href="#!/dash_insights" class="btn btn-block mr-6 dashboard-btn"
             style="background-color: #fff; width: auto; height: 31px; margin-left: 5px; cursor: pointer; color: #494747; font-size: 14px; font-weight: bold; margin-top: 5px; text-align: left; display: inline-flex; align-items: center; padding: 0 10px;">Dashboard
         </a>
 
@@ -32,9 +32,91 @@
 </nav>
 
 <style>
-    @media (max-width: 768px) {
+    @media only screen and (max-width: 768px) {
         .navbar-custom-menu {
             margin-left: 110px;
+        }
+    }
+
+    @media only screen and (min-width: 768px) and (max-width: 1024px) {
+        .navbar-custom-menu {
+            margin-left: 150px;
+        }
+    }
+
+
+    @media only screen and (max-width: 362px) {
+        .navb {
+            display: flex;
+            align-items: center;
+        }
+    }
+</style>
+
+<style>
+    @media (min-width: 600px) and (max-width: 1024px) {
+        .navbar .navb {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            width: 100%;
+        }
+
+        .homeicon {
+            width: 40px;
+            height: auto;
+        }
+
+        .dashboard-btn {
+            font-size: 18px;
+            padding: 8px 15px;
+            margin-top: 5px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            color: #494747;
+            background-color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .navbar-custom-menu {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-left: auto;
+            /* Align to the right */
+        }
+
+        .navbar-custom-menu .nav>li {
+            margin-left: 20px;
+        }
+
+        .fa-bell,
+        .fa-bars {
+            font-size: 26px;
+        }
+
+        .dropdown .fa-bell {
+            position: relative;
+        }
+
+        .dropdown .fa-bell span {
+            font-size: 16px;
+            background: red;
+            padding: 6px 12px;
+            border-radius: 50%;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .navbar .navb a,
+        .navbar-custom-menu a {
+            display: inline-flex;
+            align-items: center;
         }
     }
 </style>

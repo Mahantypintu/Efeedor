@@ -16,10 +16,10 @@
     <li class="active treeview">
         <a href="#!/dash_insights" ng-click="hidemenu()"><i class="fa fa-dashboard"></i>Access Web Dashboard</a>
     </li>
-    <li class="active treeview">
+    <li ng-if="profilen['USER-ACTIVITY'] == true" class="active treeview">
         <a href="#!/user_activity" ng-click="hidemenu()" ><i class="fa fa-user"></i>User Activity</a>
     </li>
-    <li class="active treeview">
+    <li ng-if="profilen['MANAGE-TICKETS'] == true" class="active treeview">
         <a href="#!/ticket_dashboard" ng-click="hidemenu()" ><i class="fa fa-ticket"></i>Manage Tickets</a>
     </li>
     <li class="active treeview">

@@ -46,10 +46,14 @@
 
     </div>
 
-    <a class="btn btn-success btn-block" style="width: 39%; margin: 49px 18px; font-size: 15px; height: 38px; float:left;margin-top: 17px;" href="#!/user_activity">
+    <a ng-if="profilen['USER-ACTIVITY'] == true" class="btn btn-success btn-block" id="user_activity"
+      style="width: 39%; margin: 49px 18px; font-size: 15px; height: 38px; float:left;margin-top: 17px;"
+      href="#!/user_activity">
       <i class="fa fa-user" aria-hidden="true"></i> User Activity
     </a>
-    <a class="btn btn-success btn-block" style="width: 39%; padding-left: 6px; margin: 49px 18px; font-size: 15px; height: 38px; float:right;margin-top: 17px;" href="#!/ticket_dashboard">
+    <a ng-if="profilen['MANAGE-TICKETS'] == true" class="btn btn-success btn-block" id="manage_tkts"
+      style="width: 39%; padding-left: 6px; margin: 49px 18px; font-size: 15px; height: 38px; float:right;margin-top: 17px;"
+      href="#!/ticket_dashboard">
       <i class="fa fa-ticket" aria-hidden="true"></i> Manage Tickets
     </a>
 
@@ -59,7 +63,7 @@
 
 
     <!-- /.box-body -->
-    <div style="background: transparent; margin-top:75px; padding-bottom: 15px; width: 100%;">
+    <div class="footer-logo" style="background: transparent; margin-top:-40px; padding-bottom: 15px; width: 100%;">
       <br><br>
       <img class="profile-user-img img-responsive" style="width: 110px;" src="dist/img/logo.png"
         alt="User profile picture">
@@ -70,6 +74,69 @@
 
     <!--<a href="whatsapp://send?text={{weblink}}" target="_blank" class="btn btn-primary" data-action="share/whatsapp/share" style="text-align: center;
     width: 163px;    color: #fff;    margin: 0px auto;    display: block;    margin-top: 112px;"><i class="fa fa-share-alt" aria-hidden="true"></i> Share via Whatsapp</a>-->
-    
+
   </div>
 </div>
+
+<style>
+  @media only screen and (max-width: 767px) {
+
+    #user_activity,
+    #manage_tkts {
+      width: 38% !important;
+      float: none !important;
+      display: inline-block;
+      margin-top: 17px;
+    }
+
+    #user_activity {
+      margin-right: 4% !important;
+    }
+
+    #manage_tkts {
+      margin-left: 7% !important;
+    }
+
+    .footer-logo {
+      margin-top: -30px;
+    }
+  }
+
+  @media only screen and (max-width: 362px) {
+
+    #user_activity,
+    #manage_tkts {
+      font-size: 12px;
+
+    }
+  }
+
+  @media only screen and (min-width: 768px) and (max-width: 1024px) {
+
+    #user_activity,
+    #manage_tkts {
+      width: 45% !important;
+      /* Adjust width for tablet screens */
+      float: none !important;
+      display: inline-block;
+      text-align: center;
+      font-size: 14px;
+      padding: 10px 12px;
+    }
+
+    #user_activity {
+      margin-right: 3% !important;
+      /* Reduce space between buttons */
+    }
+
+    #manage_tkts {
+      margin-left: 3% !important;
+      /* Reduce space between buttons */
+    }
+
+    .footer-logo {
+      margin-top: -20px;
+      /* Adjust footer position for tablets */
+    }
+  }
+</style>

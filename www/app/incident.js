@@ -911,7 +911,7 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
                     if ((responsedata.status = "success")) {
                         $rootScope.loader = false;
                         $scope.step6 = true;
-                        $scope.step4 = false;
+                        $scope.step5 = false;
                     } else {
                         alert("Feeback already submitted for this patient!!");
                     }

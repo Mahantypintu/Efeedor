@@ -9,7 +9,9 @@
 
 
         <div class="page-heading" style="margin-top: 23px; margin-left: 18px;">
-            <h4 style="font-size: 16px;">This page gives you a brief summary of your activity across the different tools of Efeedor, highlighting the number of feedbacks, concerns, internal requests, and incidents recorded.</h4>
+            <h4 style="font-size: 16px;">This page gives you a brief summary of your activity across the different tools
+                of Efeedor, highlighting the number of feedbacks, concerns, internal requests, and incidents recorded.
+            </h4>
         </div>
 
         <div class="dropdown-container" style="margin-top: 25px; margin-left: 18px;">
@@ -56,6 +58,7 @@
                     <div class="panel panel-default" style="overflow:auto;">
                         <div class="panel-heading">
                             <a data-toggle="tooltip" data-placement="bottom"
+                                ng-click="ip_report_page('ip_report_page','all')"
                                 title="Click here for detailed analysis of IP Discharge feedback"
                                 style="color: inherit;">
                                 <span>
@@ -63,7 +66,8 @@
                                 </span>
                             </a>
                         </div>
-                        <div class="panel-body" style="height:135px; max-height:150px;">
+                        <div class="panel-body" style="height:135px; max-height:150px;"
+                            ng-click="ip_report_page('ip_report_page','all')">
                             <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
                                 <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                     <div class="panel-body" style="height: 60px;">
@@ -97,13 +101,15 @@
                     <div class="panel panel-default" style="overflow:auto;">
                         <div class="panel-heading">
                             <a data-toggle="tooltip" data-placement="bottom"
+                                ng-click="op_report_page('op_report_page','all')"
                                 title="Click here for detailed analysis of OP feedback" style="color: inherit;">
                                 <span>
                                     <h5>OP FEEDBACKS</h5>
                                 </span>
                             </a>
                         </div>
-                        <div class="panel-body" style="height:135px; max-height:150px;">
+                        <div class="panel-body" style="height:135px; max-height:150px;"
+                            ng-click="op_report_page('op_report_page','all')">
                             <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
                                 <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                     <div class="panel-body" style="height: 60px;">
@@ -135,13 +141,15 @@
                     <div class="panel panel-default" style="overflow:auto;">
                         <div class="panel-heading">
                             <a data-toggle="tooltip" data-placement="bottom"
+                                ng-click="pcf_report_page('pcf_report_page','all')"
                                 title="Click here for detailed analysis of Patient Complaints" style="color: inherit;">
                                 <span>
                                     <h5>INPATIENT CONCERNS</h5>
                                 </span>
                             </a>
                         </div>
-                        <div class="panel-body" style="height:135px; max-height:150px;">
+                        <div class="panel-body" style="height:135px; max-height:150px;"
+                            ng-click="pcf_report_page('pcf_report_page','all')">
                             <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
                                 <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                     <div class="panel-body" style="height: 60px;">
@@ -182,7 +190,8 @@
                             </a>
                         </div>
                         <div class="panel-body" style="height:135px; max-height:150px;">
-                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3"
+                                ng-click="isr_activity('isr_activity','all')">
                                 <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                     <div class="panel-body" style="height: 60px;">
                                         <div class="statistic-box">
@@ -202,7 +211,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3"
+                                ng-click="isr_activity('isr_activity','open')">
                                 <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                     <div class="panel-body" style="height: 60px;">
                                         <div class="statistic-box">
@@ -222,7 +232,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3"
+                                ng-click="isr_activity('isr_activity','assigne')">
                                 <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                     <div class="panel-body" style="height: 60px;">
                                         <div class="statistic-box">
@@ -242,7 +253,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3"
+                                ng-click="isr_activity('isr_activity','close')">
                                 <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                     <div class="panel-body" style="height: 60px;">
                                         <div class="statistic-box">
@@ -281,7 +293,8 @@
                             </a>
                         </div>
                         <div class="panel-body" style="height:135px; max-height:150px;">
-                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3"
+                                ng-click="incident_activity('incident_activity','all')">
                                 <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                     <div class="panel-body" style="height: 60px;">
                                         <div class="statistic-box">
@@ -301,7 +314,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3"
+                                ng-click="incident_activity('incident_activity','open')">
                                 <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                     <div class="panel-body" style="height: 60px;">
                                         <div class="statistic-box">
@@ -321,7 +335,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3"
+                                ng-click="incident_activity('incident_activity','assigne')">
                                 <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                     <div class="panel-body" style="height: 60px;">
                                         <div class="statistic-box">
@@ -341,7 +356,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3"
+                                ng-click="incident_activity('incident_activity','close')">
                                 <div class="panel panel-bd" style=" width: 110%; margin-left: -13px; ">
                                     <div class="panel-body" style="height: 60px;">
                                         <div class="statistic-box">
@@ -729,6 +745,181 @@
         to {
             opacity: 1;
             transform: scale(1);
+        }
+    }
+</style>
+
+<style>
+    @media (min-width: 600px) and (max-width: 1024px) {
+        .loginpage {
+            padding: 20px;
+        }
+
+        .box.box-primary.profilepage {
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-heading h4 {
+            font-size: 22px;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 10px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .page-heading h4 {
+            font-size: 18px;
+            line-height: 1.4;
+            margin-top: 20px;
+        }
+
+        .dropdown-container {
+            margin-top: 30px;
+            margin-left: 0;
+        }
+
+        .dropdown-button {
+            font-size: 16px;
+            padding: 12px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .dropdown-menu.dropdownTOP li {
+            font-size: 16px;
+            padding: 10px;
+        }
+
+        .modalBox .modal-content {
+            padding: 20px;
+            width: 90%;
+            margin: 0 auto;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+        }
+
+        .modal-body input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .content p {
+            font-size: 18px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .panel-default {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .panel-heading h5 {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .panel-body {
+            height: auto;
+            padding: 15px;
+        }
+
+        .statistic-box h2 {
+            font-size: 24px;
+            color: black;
+        }
+
+        .statistic-box .small {
+            font-size: 16px;
+        }
+
+        .panel-bd {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .panel-body a {
+            font-size: 16px;
+            font-weight: 500;
+            color: #007bff;
+            margin-top: 10px;
+        }
+
+        .btn,
+        .btn-primary {
+            font-size: 18px;
+            padding: 12px 20px;
+            width: 100%;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .column {
+            width: 48%;
+            margin-bottom: 20px;
+        }
+
+        .column.full-width {
+            width: 100%;
+        }
+
+        .card-body,
+        .card-footer {
+            padding: 20px;
+        }
+
+        .panel-body {
+            padding: 20px;
+        }
+
+        .statistic-box h2 {
+            font-size: 22px;
+        }
+
+        .statistic-box .small {
+            font-size: 14px;
+        }
+
+        .dropdown-container {
+            width: 250px;
+        }
+
+        .dropdown-button {
+            font-size: 16px;
+            padding: 10px 14px;
+        }
+
+        .dropdown-menu {
+            width: 250px;
+        }
+
+        .modal-content {
+            width: 400px;
+            padding: 25px;
+        }
+
+        .modal-body input[type="date"] {
+            font-size: 16px;
+            padding: 10px;
+        }
+
+        .btn {
+            font-size: 16px;
+            padding: 10px 18px;
         }
     }
 </style>

@@ -761,28 +761,36 @@
 
                     <!-- Thank you page start -->
                     <fieldset ng-show="step6 == true">
-                        <div class="form-card">
-                            <!-- logo  -->
-                            <div class="row justify-content-center">
-                                <!--<div class="col-3"> <img src="dist/tick.png" class="fit-image"> </div>-->
-                            </div>
-                            <br><br>
-                            <!-- thank you  -->
-                            <h2 class="fs-title text-center" style="font-weight: 300;">{{lang.thankyou}}</h2> <br>
-                            <div class="row justify-content-center">
+                        <div class="jumbotron" ng-controller="ApplicationCtrl">
+							<div style="background: transparent;    margin-top:38px; bottom: 28px;    width: 100%;">
+								<img class="profile-user-img img-responsive" style="width: 150px;"
+									src="{{setting_data.logo}}" alt="User profile picture">
+							</div>
+							<h3 style="text-align:center; margin-top: 45px;font-weight: 700;" class="display-3">
+								{{lang.thankyou}}</h3>
+							<div>
+								<img style="display:table;margin:0 auto; margin-top: 6%;" src="dist/img/tick.png"
+									class="img-responsive img-centre">
+								<p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">
+									{{lang.thankyoumessage}}</p>
+							</div>
 
-                                <!-- Your issue is registered with us! One of our executive will get in touch with you shortly. -->
-                                <div class="col-12 text-center">
-                                    <img src="dist/tick.png"> <br>
-                                    <p style="text-align:center; margin-top: 45px; font-weight: 300;" class="lead">
-                                        {{lang.thankyoumessage}}</p>
-                                    <br>
+							<hr>
 
-                                </div>
-                            </div>
-                        </div>
+							<p class="lead">
+								<a style="display:table;margin:0 auto;" class="btn btn-primary btn-lg" href="#!/profile"
+									role="button">Continue to
+									homepage</a>
+							</p>
+							<p>&nbsp;</p>
+
+							<div
+								style="background: transparent;  left:0px;  margin-top: 61px;    position: fixed;    bottom: 28px;    width: 100%;">
+								<img class="profile-user-img img-responsive" style="width: 150px;"
+									src="dist/img/logo.png" alt="User profile picture">
+							</div>
+						</div>
                     </fieldset>
-
                     </form>
                 </div>
             </div>
