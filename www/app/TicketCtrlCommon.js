@@ -2,10 +2,27 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
     $window.setTimeout(function () {
         $(window).scrollTop(0);
     }, 0);
-
+    $scope.activeModules = [];
+    // Mapping of keys to their respective names
+    const moduleMapping = {
+        "IP-MODULE": "IP",
+        "OP-MODULE": "OP",
+        "PCF-MODULE": "PCF",
+        "ISR-MODULE": "ISR",
+        "INCIDENT-MODULE": "INCIDENT",
+        "GRIEVANCE-MODULE": "GRIEVANCE",
+        "ADF-MODULE": "ADF"
+    };
     if (localStorage.getItem("ehandor")) {
         $rootScope.profilen = JSON.parse(localStorage.getItem('ehandor'));
+        const response = $rootScope.profilen;
+        angular.forEach(moduleMapping, (moduleName, key) => {
+            if (response[key]) {
+                $scope.activeModules.push(moduleName);
+            }
+        });
     }
+    console.log( $scope.activeModules)
 
     $scope.gobackHome = function () {
         $location.path('/ticket_list_ip');
@@ -22,8 +39,9 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
 
     if (localStorage.getItem('selectedDepartment')) {
         $scope.selectedDepartment = localStorage.getItem('selectedDepartment');  // Retrieve and set the value
+        $rootScope.TicketDepartment = $scope.selectedDepartment;
     } else {
-        $scope.selectedDepartment = "IP";
+        $scope.selectedDepartment = $scope.activeModules[0];
     }
 
     $scope.change_department = function (department) {

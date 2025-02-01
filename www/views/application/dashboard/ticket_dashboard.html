@@ -15,11 +15,11 @@
         style="margin-top: 25px; display: flex; justify-content: space-between; align-items: center;">
         <select class="drop-select" ng-model="selectedDepartment" ng-change="change_department(selectedDepartment)"
             style="width: 100%; height: 38px; margin-left:-75px; ">
-            <option value="IP" ng-selected="selectedDepartment === 'IP'" selected>IP Feedback Tickets</option>
-            <option value="OP" ng-selected="selectedDepartment === 'OP'">OP Feedback Tickets</option>
-            <option value="PCF" ng-selected="selectedDepartment === 'PCF'">IP Complaints/ Requests</option>
-            <option value="ISR" ng-selected="selectedDepartment === 'ISR'">Internal Service Requests</option>
-            <option value="INCIDENT" ng-selected="selectedDepartment === 'INCIDENT'">Incidents</option>
+            <option ng-if="activeModules.includes('IP')" value="IP" ng-selected="selectedDepartment === 'IP'">IP Feedback Tickets</option>
+            <option ng-if="activeModules.includes('OP')" value="OP" ng-selected="selectedDepartment === 'OP'">OP Feedback Tickets</option>
+            <option ng-if="activeModules.includes('PCF')" value="PCF" ng-selected="selectedDepartment === 'PCF'">IP Complaints/Requests</option>
+            <option ng-if="activeModules.includes('ISR')" value="ISR" ng-selected="selectedDepartment === 'ISR'">Internal Service Requests</option>
+            <option ng-if="activeModules.includes('INCIDENT')" value="INCIDENT" ng-selected="selectedDepartment === 'INCIDENT'">Incidents</option>
         </select>
 
         <div class="dropdown-button-container" style="margin-right: -75px;">

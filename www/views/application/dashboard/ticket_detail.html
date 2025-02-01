@@ -313,7 +313,7 @@
     <!-- Wrapper status section for all module -->
     <!-- IP module  -->
     <div
-        ng-show="TicketDepartment != 'OP' && TicketDepartment != 'PCF' && TicketDepartment != 'ISR' && TicketDepartment != 'INCIDENT'">
+        ng-show="TicketDepartment == 'IP'">
 
         <!-- Address Section (When status is Addressed and not submitted) -->
         <div class="status-section" ng-hide="SectionStatus == 'ADDRESSED'" ng-if="ticketDetail.status === 'Addressed'"
