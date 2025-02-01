@@ -5,13 +5,11 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
     $scope.activeModules = [];
     // Mapping of keys to their respective names
     const moduleMapping = {
-        "IP-MODULE": "IP",
-        "OP-MODULE": "OP",
-        "PCF-MODULE": "PCF",
-        "ISR-MODULE": "ISR",
-        "INCIDENT-MODULE": "INCIDENT",
-        "GRIEVANCE-MODULE": "GRIEVANCE",
-        "ADF-MODULE": "ADF"
+        "IP-TICKETS-DASHBOARD": "IP",
+        "OP-TICKETS-DASHBOARD": "OP",
+        "PC-COMPLAINTS-DASHBOARD": "PCF",
+        "ISR-REQUESTS-DASHBOARD": "ISR",
+        "INC-INCIDENTS-DASHBOARD": "INCIDENT",
     };
     if (localStorage.getItem("ehandor")) {
         $rootScope.profilen = JSON.parse(localStorage.getItem('ehandor'));

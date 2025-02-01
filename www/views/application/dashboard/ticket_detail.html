@@ -213,13 +213,14 @@
             <th>Request Status</th>
             <td>
                 <div>
+
                     <select ng-change="handleStatusChange()" ng-model="ticketDetail.status" class="form-control">
                         <option value="Open"
                             ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted || ticketDetail.status === 'Assigned'">
                             Open
                         </option>
                         <option value="Assigned"
-                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                            ng-hide="profilen['ISR-ASSIGNED-REQUEST'] == true && ( ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted )">
                             {{ ticketDetail.status === 'Assigned' ? 'Assigned' : 'Assign' }}</option>
                         <option value="Addressed"
                             ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
@@ -285,12 +286,12 @@
                             Open
                         </option>
                         <option value="Assigned"
-                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                            ng-hide="profilen['IN-ASSIGNED-INCIDENTS'] == true  && (ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted)">
                             {{ ticketDetail.status === 'Assigned' ? 'Assigned' : 'Assign' }}</option>
                         <option value="Described"
-                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted || (ticketDetail.status !== 'Assigned' && ticketDetail.status !== 'Re-assigned')">
+                            ng-hide="profilen['DESCRIBING-INCIDENTS'] == true  &&  (ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted || (ticketDetail.status !== 'Assigned' && ticketDetail.status !== 'Re-assigned'))">
                             {{ ticketDetail.status === 'Described' ? 'Described' : 'Describe' }}</option>
-                        <option value="Re-assigned" ng-show="ticketDetail.status == 'Assigned'">
+                        <option value="Re-assigned" ng-show="profilen['IN-REASSIGNED-INCIDENTS'] == true &&  ticketDetail.status == 'Assigned'">
                             {{ ticketDetail.status === 'Re-assigned' ? 'Re-assigned' : 'Re-assign' }}</option>
                         <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status
                             === 'Closed' ? 'Closed' : 'Close' }}</option>
@@ -299,7 +300,7 @@
                             {{ ticketDetail.status === 'Transfered' ? 'Transfered' : 'Transfer' }}</option>
                         <option value="Reopen" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
                         </option>
-                        <option value="Verified" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">
+                        <option value="Verified" ng-hide="profilen['IN-VERIFY-INCIDENTS'] == true && (ticketDetail.status !== 'Closed' && !submissionCompleted)">
                             {{ ticketDetail.status === 'Verified' ? 'Verified' : 'Verify' }}
                         </option>
                     </select>
