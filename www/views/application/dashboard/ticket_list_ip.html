@@ -22,7 +22,7 @@
                     <div class="card" style="width: 100%;">
                         <div class="card-body" style="padding: 10px;">
 
-                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
+                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)" style="color: rgba(0, 0, 0, 0.7);">
                                 <p class="card-text"
                                     ng-show="TicketDepartment != 'ISR' && TicketDepartment != 'INCIDENT' && TicketDepartment != 'PCF' && TicketDepartment != 'OP'">
 
@@ -62,7 +62,7 @@
 
                                 </p>
                             </a>
-                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
+                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)" style="color: rgba(0, 0, 0, 0.7);">
                                 <p class="card-text" ng-show="TicketDepartment == 'OP'">
 
                                     <i class="fa fa-ticket"></i><b>Ticket ID:</b> <span style="font-size: 14px;">{{
@@ -103,7 +103,7 @@
                                 </p>
                             </a>
 
-                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
+                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)" style="color: rgba(0, 0, 0, 0.7);">
                                 <p class="card-text" ng-show="TicketDepartment == 'PCF'">
 
                                     <i class="fa fa-ticket"></i><b>Complaint ID:</b> <span style="font-size: 14px;">{{
@@ -144,8 +144,8 @@
                                 </p>
                             </a>
 
-                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
-                                <p class="card-text" ng-show="TicketDepartment == 'ISR'">
+                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)" style="color: rgba(0, 0, 0, 0.7);">
+                                <p class="card-text" ng-show="TicketDepartment == 'ISR'" >
                                     <i class="fa fa-ticket"></i><b>Request ID:</b> <span style="font-size: 14px;">{{
                                         ticket.ticketID }}</span><br>
 
@@ -187,7 +187,7 @@
                                 </p>
                             </a>
 
-                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)">
+                            <a href="#!/ticket_detail" ng-click="ticketDetail(ticket.ticketID)" style="color: rgba(0, 0, 0, 0.7);">
                                 <p class="card-text" ng-show="TicketDepartment == 'INCIDENT'">
                                     <i class="fa fa-ticket"></i><b>Incident ID:</b> <span style="font-size: 14px;">{{
                                         ticket.ticketID }}</span><br>
