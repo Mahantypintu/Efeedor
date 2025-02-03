@@ -682,6 +682,10 @@
             <textarea class="form-control mb-3"
                 placeholder="Enter your resolution comment (visible to the user who raised the issue)" rows="4"
                 ng-model="form.resNote"></textarea>
+
+            <label class="form-label mb-3">Upload supporting file (Max limit 10MB)</label>
+            <input type="file" class="form-control mb-3" ng-model="form.picture">
+
             <div style="text-align: center;">
                 <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
             </div>
