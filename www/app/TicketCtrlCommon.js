@@ -211,6 +211,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         capa: '',
         comment: '',
         resNote: '',
+        picture: '',
         reopenDetails: '',
         
         verifyDetails: '',
@@ -222,8 +223,55 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
 
     $scope.submissionCompleted = false;
 
+    $scope.fileChanged = function (element) {
+        var file = element.files[0];
+    
+        if (file) {
+            // Maximum file size: 10MB
+            var maxSize = 10 * 1024 * 1024;
+            if (file.size > maxSize) {
+                alert("File size exceeds 10MB limit.");
+                return;
+            }
+    
+            // Allowed file extensions
+            var validExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.doc', '.docx', '.xls', '.xlsx', '.pdf'];
+            var fileName = file.name.toLowerCase();
+    
+            if (!validExtensions.some(ext => fileName.endsWith(ext))) {
+                alert("Invalid file type. Please upload an image, DOC, DOCX, XLS, XLSX, or PDF file.");
+                return;
+            }
+    
+            // Read file and store base64 data
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                $scope.$apply(function () {
+                    $scope.form.pictureName = file.name;
+                    $scope.form.pictureData = e.target.result;
+                });
+            };
+            reader.readAsDataURL(file);
+        } else {
+            // No file selected, remove picture field (optional upload)
+            $scope.$apply(function () {
+                $scope.form.pictureName = null;
+                $scope.form.pictureData = null;
+            });
+        }
+    };
+    
+    
     // Address, close and describe(incident) code
     $scope.submitForm = function () {
+
+        if (!$scope.form.picture) {
+            // No file selected
+            $scope.form.picture = null;
+            $scope.form.pictureName = null;
+            $scope.form.pictureData = null;
+        }
+
         const payload = {
             ticketId: $scope.ticketDetail.ticketId,
             status: $scope.ticketDetail.status,
@@ -232,6 +280,10 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             rca: $scope.form.rca,
             capa: $scope.form.capa,
             resNote: $scope.form.resNote,
+            picture: $scope.form.picture ? {
+                filename: $scope.form.pictureName,
+                filedata: $scope.form.pictureData.split(',')[1]
+            } : null ,
             comment: $scope.form.comment,
             module: $rootScope.TicketDepartment
         };

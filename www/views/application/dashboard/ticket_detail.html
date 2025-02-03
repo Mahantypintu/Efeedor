@@ -683,10 +683,10 @@
                 placeholder="Enter your resolution comment (visible to the user who raised the issue)" rows="4"
                 ng-model="form.resNote"></textarea>
 
-            <label class="form-label mb-3">Upload supporting file (Max limit 10MB)</label>
-            <input type="file" class="form-control mb-3" ng-model="form.picture">
+            <label class="form-label mb-3" style="margin-top: 10px;">Upload supporting file (Max limit 10MB)</label>
+            <input type="file" class="form-control mb-3" style="width: 75%;" ng-model="form.picture" onchange="angular.element(this).scope().fileChanged(this)">
 
-            <div style="text-align: center;">
+            <div style="text-align: center; margin-top: 20px;">
                 <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
             </div>
         </div>
