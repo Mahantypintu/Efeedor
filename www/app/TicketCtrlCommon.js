@@ -210,6 +210,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         rca: '',
         capa: '',
         comment: '',
+        resNote: '',
         reopenDetails: '',
         
         verifyDetails: '',
@@ -230,6 +231,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             describeDetails: $scope.form.describeDetails,
             rca: $scope.form.rca,
             capa: $scope.form.capa,
+            resNote: $scope.form.resNote,
             comment: $scope.form.comment,
             module: $rootScope.TicketDepartment
         };
@@ -250,6 +252,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
                 }
                 $scope.form.rca = '';
                 $scope.form.capa = '';
+                $scope.form.resNote = '';
 
                 $location.path("/ticket_list_ip");
             })

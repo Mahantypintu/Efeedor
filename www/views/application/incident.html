@@ -565,10 +565,10 @@
                                     ng-model="feedback.image"
                                     onchange="angular.element(this).scope().encodeImage(this)" />
                                 <br>
-                                <img ng-src="{{feedback.image}}" alt="Encoded Image" ng-show="feedback.image" />
+                                <img ng-src="{{feedback.image}}" style="width: 300px;" alt="Encoded Image" ng-show="feedback.image" />
 
                                 <br>
-                                <label for="fileInput" class="custom-file-upload" style="font-weight: bold;">
+                                <label for="fileInput" class="custom-file-upload" style="font-weight: bold; margin-top: 10px;">
                                     {{lang.attach_file}}
                                 </label>
 
@@ -978,6 +978,7 @@
         </div>
     </div>
 </div>
+
 
 
 <style>

@@ -83,6 +83,9 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
 
     }
 
+
+
+
     $scope.encodeFile = function (element) {
         var file = element.files[0];  // Get the uploaded file
         var formData = new FormData();
@@ -121,23 +124,51 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
                 img.src = e.target.result;
 
                 img.onload = function () {
-                    // Create a canvas element to manipulate the image
                     var canvas = document.createElement('canvas');
                     var ctx = canvas.getContext('2d');
 
-                    // Set the canvas dimensions
-                    canvas.width = img.width;
-                    canvas.height = img.height;
+                    // Reduce image dimensions for smaller size
+                    var MAX_WIDTH = 800;
+                    var MAX_HEIGHT = 800;
+                    var width = img.width;
+                    var height = img.height;
 
-                    // Draw the image on the canvas
-                    ctx.drawImage(img, 0, 0, img.width, img.height);
+                    if (width > MAX_WIDTH || height > MAX_HEIGHT) {
+                        if (width > height) {
+                            height *= MAX_WIDTH / width;
+                            width = MAX_WIDTH;
+                        } else {
+                            width *= MAX_HEIGHT / height;
+                            height = MAX_HEIGHT;
+                        }
+                    }
 
-                    // Compress the image
-                    var compressedImageData = canvas.toDataURL('image/jpeg', 0.1); // Adjust the quality as needed
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
 
-                    // Update the $scope.feedback.image with the compressed image data
-                    $scope.$apply(function () {
-                        $scope.feedback.image = compressedImageData;
+                    // Function to compress until Base64 is < 300KB
+                    function compressImage(quality) {
+                        return new Promise((resolve) => {
+                            let compressedData = canvas.toDataURL('image/jpeg', quality);
+                            let sizeInBytes = compressedData.length * (3 / 4); // Convert Base64 size to bytes
+                            let sizeInKB = sizeInBytes / 1024; // Convert bytes to KB
+
+                            if (sizeInKB <= 300) {
+                                resolve(compressedData);
+                            } else if (quality > 0.05) {
+                                resolve(compressImage(quality - 0.05)); // Reduce quality stepwise
+                            } else {
+                                resolve(compressedData); // If quality is too low, still return image
+                            }
+                        });
+                    }
+
+                    // Start compression with an initial quality of 0.3 to ensure small size
+                    compressImage(0.3).then((compressedImageData) => {
+                        $scope.$apply(function () {
+                            $scope.feedback.image = compressedImageData;
+                        });
                     });
                 };
             };
@@ -147,6 +178,68 @@ app.controller('incident', function ($rootScope, $scope, $http, $location) {
             $scope.feedback.image = null;
         }
     };
+
+
+
+    // $scope.encodeImage = function (input) {
+    //     var file = input.files[0];
+
+    //     if (file) {
+    //         var reader = new FileReader();
+
+    //         reader.onload = function (e) {
+    //             var img = new Image();
+    //             img.src = e.target.result;
+
+    //             img.onload = function () {
+    //                 var canvas = document.createElement('canvas');
+    //                 var ctx = canvas.getContext('2d');
+
+    //                 var width = img.width;
+    //                 var height = img.height;
+    //                 var quality = 1.0; // Start with highest quality
+
+    //                 var compressedImageData;
+    //                 do {
+    //                     // Set canvas size and draw image
+    //                     canvas.width = width;
+    //                     canvas.height = height;
+    //                     ctx.clearRect(0, 0, width, height);
+    //                     ctx.drawImage(img, 0, 0, width, height);
+
+    //                     // Compress image
+    //                     compressedImageData = canvas.toDataURL('image/jpeg', quality);
+    //                     console.log("Size:", (compressedImageData.length / 1024).toFixed(2), "KB, Quality:", quality);
+
+    //                     // Reduce quality & dimensions aggressively
+    //                     quality -= 0.05;
+    //                     width *= 0.95;
+    //                     height *= 0.95;
+
+    //                 } while (compressedImageData.length / 1024 > 300); // Keep looping until size ≤ 300KB
+
+    //                 console.log("Final Image Size:", (compressedImageData.length / 1024).toFixed(2), "KB");
+
+    //                 // Store Base64 in AngularJS model
+    //                 $scope.$apply(function () {
+    //                     $scope.feedback.image = compressedImageData;
+    //                 });
+    //             };
+    //         };
+
+    //         reader.readAsDataURL(file);
+    //     } else {
+    //         $scope.feedback.image = null;
+    //     }
+    // };
+
+
+
+
+
+
+
+
 
     $scope.language = function (type) {
         $scope.typel = type;

@@ -187,6 +187,10 @@
             <td><b>Request:</b> {{ ticketDetail.departmentName }}</td>
         </tr>
         <tr>
+            <th>Request Description</th>
+            <td>{{ ticketDetail.datasetGroup.other }}</td>
+        </tr>
+        <tr>
             <th>Priority</th>
             <td
                 ng-style="{'color': ticketDetail.datasetGroup.priority === 'Low' ? 'blue' : ticketDetail.datasetGroup.priority === 'Medium' ? 'orange' : ticketDetail.datasetGroup.priority === 'High' ? 'red' : 'black'}">
@@ -219,9 +223,11 @@
                             ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted || ticketDetail.status === 'Assigned'">
                             Open
                         </option>
-                        <option value="Assigned"
-                            ng-hide="profilen['ISR-ASSIGNED-REQUEST'] == true && ( ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted )">
-                            {{ ticketDetail.status === 'Assigned' ? 'Assigned' : 'Assign' }}</option>
+                        <option value="Assigned" ng-if="profilen['ISR-ASSIGNED-REQUEST'] == true"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                            {{ ticketDetail.status === 'Assigned' ? 'Assigned' : 'Assign' }}
+                        </option>
+
                         <option value="Addressed"
                             ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             {{ ticketDetail.status === 'Addressed' ? 'Addressed' : 'Address' }}</option>
@@ -250,6 +256,10 @@
         </tr>
         <tr>
             <td><b>Incident Type:</b> {{ ticketDetail.datasetGroup.incident_type }}</td>
+        </tr>
+        <tr>
+            <th>Incident Description</th>
+            <td>{{ ticketDetail.datasetGroup.other }}</td>
         </tr>
         <tr>
             <th>Priority</th>
@@ -285,13 +295,17 @@
                             ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
                             Open
                         </option>
-                        <option value="Assigned"
-                            ng-hide="profilen['IN-ASSIGNED-INCIDENTS'] == true  && (ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted)">
-                            {{ ticketDetail.status === 'Assigned' ? 'Assigned' : 'Assign' }}</option>
-                        <option value="Described"
-                            ng-hide="profilen['DESCRIBING-INCIDENTS'] == true  &&  (ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted || (ticketDetail.status !== 'Assigned' && ticketDetail.status !== 'Re-assigned'))">
-                            {{ ticketDetail.status === 'Described' ? 'Described' : 'Describe' }}</option>
-                        <option value="Re-assigned" ng-show="profilen['IN-REASSIGNED-INCIDENTS'] == true &&  ticketDetail.status == 'Assigned'">
+                        <option value="Assigned" ng-if="profilen['IN-ASSIGNED-INCIDENTS'] == true"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                            {{ ticketDetail.status === 'Assigned' ? 'Assigned' : 'Assign' }}
+                        </option>
+
+                        <option value="Described" ng-if="profilen['DESCRIBING-INCIDENTS'] == true"
+                            ng-hide="ticketDetail.status === 'Reopen' || ticketDetail.status === 'Closed' || submissionCompleted">
+                            {{ ticketDetail.status === 'Described' ? 'Described' : 'Describe' }}
+                        </option>
+                        <option value="Re-assigned"
+                            ng-show="profilen['IN-REASSIGNED-INCIDENTS'] == true ||  ticketDetail.status == 'Assigned'">
                             {{ ticketDetail.status === 'Re-assigned' ? 'Re-assigned' : 'Re-assign' }}</option>
                         <option value="Closed" ng-selected="ticketDetail.status === 'Closed'"> {{ ticketDetail.status
                             === 'Closed' ? 'Closed' : 'Close' }}</option>
@@ -300,7 +314,8 @@
                             {{ ticketDetail.status === 'Transfered' ? 'Transfered' : 'Transfer' }}</option>
                         <option value="Reopen" ng-hide="ticketDetail.status !== 'Closed' && !submissionCompleted">Reopen
                         </option>
-                        <option value="Verified" ng-hide="profilen['IN-VERIFY-INCIDENTS'] == true && (ticketDetail.status !== 'Closed' && !submissionCompleted)">
+                        <option value="Verified"
+                            ng-hide="profilen['IN-VERIFY-INCIDENTS'] == true || (ticketDetail.status !== 'Closed' && !submissionCompleted)">
                             {{ ticketDetail.status === 'Verified' ? 'Verified' : 'Verify' }}
                         </option>
                     </select>
@@ -313,8 +328,7 @@
 
     <!-- Wrapper status section for all module -->
     <!-- IP module  -->
-    <div
-        ng-show="TicketDepartment == 'IP'">
+    <div ng-show="TicketDepartment == 'IP'">
 
         <!-- Address Section (When status is Addressed and not submitted) -->
         <div class="status-section" ng-hide="SectionStatus == 'ADDRESSED'" ng-if="ticketDetail.status === 'Addressed'"
@@ -521,11 +535,14 @@
         <!-- RCA and CAPA Section (When status is Closed and not submitted) -->
         <div class="status-section" ng-hide="SectionStatus == 'CLOSED'" ng-if="ticketDetail.status === 'Closed'"
             style="margin-left:7px;">
-            <h5>Please submit an RCA and CAPA to close this request</h5>
-            <textarea class="form-control mb-3" placeholder="Enter an RCA (Root Cause Analysis)" rows="4"
+            <h5>Enter resolution comment to close the request</h5>
+            <!-- <textarea class="form-control mb-3" placeholder="Enter an RCA (Root Cause Analysis)" rows="4"
                 ng-model="form.rca"></textarea>
             <textarea class="form-control mb-3" placeholder="Enter CAPA (Corrective Action and Preventive Action)"
-                rows="4" ng-model="form.capa"></textarea>
+                rows="4" ng-model="form.capa"></textarea> -->
+            <textarea class="form-control mb-3"
+                placeholder="Enter your resolution comment (visible to the user who raised the issue)" rows="4"
+                ng-model="form.resNote"></textarea>
             <div style="text-align: center;">
                 <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
             </div>
@@ -605,7 +622,8 @@
             <h5>Assign incident to respective users</h5>
             <div>
                 <label>Assign Users:</label>
-                <div ng-repeat="x in moduleCategories.ISR.user" ng-if="x.user_id !== 1" style="margin-top: 5px;">
+                <div ng-repeat="x in moduleCategories.ISR.user" ng-if="x.firstname !== 'developer'"
+                    style="margin-top: 5px;">
                     <input type="checkbox" ng-model="form.AssignUser[x.user_id]" id="user_{{x.user_id}}"
                         value="{{x.user_id}}" />
                     <label for="user_{{x.user_id}}">
@@ -613,7 +631,7 @@
                     </label>
                 </div>
             </div>
-            <span>Additional Notes</span><textarea class="form-control" placeholder="Your inputs here" rows="4"
+            <textarea class="form-control" placeholder="Your inputs here" rows="4"
                 ng-model="form.assignDetails"></textarea>
             <div style="text-align: center; margin-top: 15px;">
                 <button type="button" class="btn btn-success" ng-click="submitAssign()">Submit</button>
@@ -626,7 +644,8 @@
             <h5>Re-assign incident to respective users</h5>
             <div>
                 <label>Assign Users:</label>
-                <div ng-repeat="x in moduleCategories.ISR.user" ng-if="x.user_id !== 1" style="margin-top: 5px;">
+                <div ng-repeat="x in moduleCategories.ISR.user" ng-if="x.firstname !== 'developer'"
+                    style="margin-top: 5px;">
                     <input type="checkbox" ng-model="form.AssignUser[x.user_id]" id="user_{{x.user_id}}"
                         value="{{x.user_id}}" />
                     <label for="user_{{x.user_id}}">
@@ -634,7 +653,7 @@
                     </label>
                 </div>
             </div>
-            <span>Additional Notes</span><textarea class="form-control" placeholder="Your inputs here" rows="4"
+            <textarea class="form-control" placeholder="Your inputs here" rows="4"
                 ng-model="form.assignDetails"></textarea>
             <div style="text-align: center; margin-top: 15px;">
                 <button type="button" class="btn btn-success" ng-click="submitReAssign()">Submit</button>
@@ -655,11 +674,14 @@
         <!-- RCA and CAPA Section (When status is Closed and not submitted) -->
         <div class="status-section" ng-hide="SectionStatus == 'CLOSED'" ng-if="ticketDetail.status === 'Closed'"
             style="margin-left:7px;">
-            <h5>Please submit an RCA and CAPA to close this incident</h5>
+            <h5>Enter RCA, CAPA, and Resolution Comment to Close the Incident</h5>
             <textarea class="form-control mb-3" placeholder="Enter an RCA (Root Cause Analysis)" rows="4"
                 ng-model="form.rca"></textarea>
             <textarea class="form-control mb-3" placeholder="Enter CAPA (Corrective Action and Preventive Action)"
                 rows="4" ng-model="form.capa"></textarea>
+            <textarea class="form-control mb-3"
+                placeholder="Enter your resolution comment (visible to the user who raised the issue)" rows="4"
+                ng-model="form.resNote"></textarea>
             <div style="text-align: center;">
                 <button type="button" class="btn btn-success" ng-click="submitForm()">Submit</button>
             </div>
