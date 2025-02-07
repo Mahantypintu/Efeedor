@@ -10,6 +10,8 @@
   "mobile_placeholder":"Enter Your 10 digit mobile number",
   "emailid" : "Email id",
   "emailid_placeholder" : "Enter Email id",
+  "speciality": "Speciality",
+  "consultant": "Primary consultant",
   
   "pagetitle":"OUTPATIENT FEEDBACK FORM",
   "guestname":"Dear ",

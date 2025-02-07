@@ -346,123 +346,126 @@ app.controller('TicketCtrlUser', function ($rootScope, $scope, $http, $location,
     };
 
 
-     // Dropdown state
-     $scope.isDropdownOpen = false;
-     $scope.isModalOpen = false;
-     $scope.selectedPeriod = localStorage.getItem('selectedPeriod');
+    // Dropdown state
+    $scope.isDropdownOpen = false;
+    $scope.isModalOpen = false;
+    $scope.selectedPeriod = localStorage.getItem('selectedPeriod');
 
-     // Toggle dropdown visibility
-     $scope.toggleDropdown = function () {
-         $scope.isDropdownOpen = !$scope.isDropdownOpen;
-     };
+    // Toggle dropdown visibility
+    $scope.toggleDropdown = function () {
+        $scope.isDropdownOpen = !$scope.isDropdownOpen;
+    };
 
-     $scope.gobackHome = function(){
+    $scope.gobackHome = function () {
         $location.path('/profile');
-     }
-     $scope.gobackUserActivity = function(){
+    }
+    $scope.gobackUserActivity = function () {
         $location.path('/user_activity');
-     }
-     // Format date helper
-     function formatDate(date) {
-         const d = new Date(date);
-         const day = String(d.getDate()).padStart(2, '0');
-         const month = String(d.getMonth() + 1).padStart(2, '0');
-         const year = d.getFullYear();
-         return `${day}-${month}-${year}`;
-     }
+    }
+    // Format date helper
+    function formatDate(date) {
+        const d = new Date(date);
+        const day = String(d.getDate()).padStart(2, '0');
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const year = d.getFullYear();
+        return `${day}-${month}-${year}`;
+    }
 
-     // Get date range for predefined periods
-     function getDateRange(period) {
-         const currentDate = new Date();
-         let fromDate, toDate;
+    // Get date range for predefined periods
+    function getDateRange(period) {
+        const currentDate = new Date();
+        let fromDate, toDate;
 
-         switch (period) {
-             case 'Today':
-                 fromDate = toDate = formatDate(currentDate);
-                 break;
-             case 'Previous Day':
-                 currentDate.setDate(currentDate.getDate() - 1);
-                 fromDate = toDate = formatDate(currentDate);
-                 break;
-             case 'Last 24 Hours':
-                 fromDate = formatDate(new Date(currentDate.getTime() - 24 * 60 * 60 * 1000));
-                 toDate = formatDate(currentDate);
-                 break;
-             case 'Last 7 Days':
-                 fromDate = formatDate(new Date(currentDate.getTime() - 6 * 24 * 60 * 60 * 1000));
-                 toDate = formatDate(currentDate);
-                 break;
-             case 'Last 30 Days':
-                 fromDate = formatDate(new Date(currentDate.getTime() - 29 * 24 * 60 * 60 * 1000));
-                 toDate = formatDate(currentDate);
-                 break;
-             case 'Last 90 Days':
-                 fromDate = formatDate(new Date(currentDate.getTime() - 89 * 24 * 60 * 60 * 1000));
-                 toDate = formatDate(currentDate);
-                 break;
-             case 'Current Month':
-                 fromDate = formatDate(new Date(currentDate.getFullYear(), currentDate.getMonth(), 1));
-                 toDate = formatDate(currentDate);
-                 break;
-             case 'Previous Month':
-                 const previousMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
-                 fromDate = formatDate(previousMonth);
-                 toDate = formatDate(new Date(previousMonth.getFullYear(), previousMonth.getMonth() + 1, 0));
-                 break;
-             case 'Last 365 Days':
-                 fromDate = formatDate(new Date(currentDate.getTime() - 365 * 24 * 60 * 60 * 1000));
-                 toDate = formatDate(currentDate);
-                 break;
-             default:
-                 fromDate = toDate = null;
-         }
+        switch (period) {
+            case 'Today':
+                fromDate = toDate = formatDate(currentDate);
+                break;
+            case 'Previous Day':
+                currentDate.setDate(currentDate.getDate() - 1);
+                fromDate = toDate = formatDate(currentDate);
+                break;
+            case 'Last 24 Hours':
+                fromDate = formatDate(new Date(currentDate.getTime() - 24 * 60 * 60 * 1000));
+                toDate = formatDate(currentDate);
+                break;
+            case 'Last 7 Days':
+                fromDate = formatDate(new Date(currentDate.getTime() - 6 * 24 * 60 * 60 * 1000));
+                toDate = formatDate(currentDate);
+                break;
+            case 'Last 30 Days':
+                fromDate = formatDate(new Date(currentDate.getTime() - 29 * 24 * 60 * 60 * 1000));
+                toDate = formatDate(currentDate);
+                break;
+            case 'Last 90 Days':
+                fromDate = formatDate(new Date(currentDate.getTime() - 89 * 24 * 60 * 60 * 1000));
+                toDate = formatDate(currentDate);
+                break;
+            case 'Current Month':
+                fromDate = formatDate(new Date(currentDate.getFullYear(), currentDate.getMonth(), 1));
+                toDate = formatDate(currentDate);
+                break;
+            case 'Previous Month':
+                const previousMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+                fromDate = formatDate(previousMonth);
+                toDate = formatDate(new Date(previousMonth.getFullYear(), previousMonth.getMonth() + 1, 0));
+                break;
+            case 'Last 365 Days':
+                fromDate = formatDate(new Date(currentDate.getTime() - 365 * 24 * 60 * 60 * 1000));
+                toDate = formatDate(currentDate);
+                break;
+            default:
+                fromDate = toDate = null;
+        }
 
-         return { fromDate, toDate };
-     }
+        return { fromDate, toDate };
+    }
 
-     // Handle period selection
-     $scope.selectPeriod = function (period) {
-         if (period === 'Custom Date') {
-             $scope.isModalOpen = true;
-             $scope.isDropdownOpen = false;
-         } else {
-             const { fromDate, toDate } = getDateRange(period);
-             $scope.selectedPeriod = period;
-             localStorage.setItem('fromDate', fromDate);
-             localStorage.setItem('toDate', toDate);
-             localStorage.setItem('selectedPeriod', period);
-             $scope.isDropdownOpen = false;
-             console.log(`From Date: ${fromDate}, To Date: ${toDate}`);
-             $scope.userActivityDashboard();
-         }
-     };
+    // Handle period selection
+    $scope.selectPeriod = function (period) {
+        if (period === 'Custom Date') {
+            $scope.isModalOpen = true;
+            $scope.isDropdownOpen = false;
+        } else {
+            const { fromDate, toDate } = getDateRange(period);
+            $scope.selectedPeriod = period;
+            localStorage.setItem('fromDate', fromDate);
+            localStorage.setItem('toDate', toDate);
+            localStorage.setItem('selectedPeriod', period);
+            $scope.isDropdownOpen = false;
+            console.log(`From Date: ${fromDate}, To Date: ${toDate}`);
+            $scope.userActivityDashboard();
+        }
+    };
 
-     // Apply custom date range
-     $scope.applyCustomDate = function () {
-         if ($scope.customStartDate && $scope.customEndDate) {
-             $scope.selectedPeriod = `${formatDate($scope.customStartDate)} to ${formatDate($scope.customEndDate)}`;
-             localStorage.setItem('fromDate', formatDate($scope.customStartDate));
-             localStorage.setItem('toDate', formatDate($scope.customEndDate));
-             localStorage.setItem('selectedPeriod', $scope.selectedPeriod);
-             $scope.isModalOpen = false;
-             $scope.userActivityDashboard();
-         } else {
-             alert('Please select both start and end dates.');
-         }
-     };
+    // Apply custom date range
+    $scope.applyCustomDate = function () {
+        if ($scope.customStartDate && $scope.customEndDate) {
+            $scope.selectedPeriod = `${formatDate($scope.customStartDate)} to ${formatDate($scope.customEndDate)}`;
+            localStorage.setItem('fromDate', formatDate($scope.customStartDate));
+            localStorage.setItem('toDate', formatDate($scope.customEndDate));
+            localStorage.setItem('selectedPeriod', $scope.selectedPeriod);
+            $scope.isModalOpen = false;
+            $scope.userActivityDashboard();
+        } else {
+            alert('Please select both start and end dates.');
+        }
+    };
 
-     // Close modal
-     $scope.closeModal = function () {
-         $scope.isModalOpen = false;
-     };
+    // Close modal
+    $scope.closeModal = function () {
+        $scope.isModalOpen = false;
+    };
 
-     // Close dropdown when clicking outside
-     document.addEventListener('click', function (event) {
-         if (!event.target.closest('.dropdown-container')) {
-             $scope.$apply(() => {
-                 $scope.isDropdownOpen = false;
-             });
-         }
-     });
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function (event) {
+        if (!event.target.closest('.dropdown-container')) {
+            $scope.$apply(() => {
+                $scope.isDropdownOpen = false;
+            });
+        }
+    });
 
+
+
+    
 });

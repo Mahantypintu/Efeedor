@@ -19,6 +19,8 @@
    "admissiondate": "Admission date",
    "bedno_placeholder": "Enter Bed no",
    "mailid_placeholder": "Enter Mail Id",
+   "speciality": "Speciality",
+   "consultant": "Primary consultant",
 
    "discharge_reason": "Reason for discharge?",
    "doc_advice": "On advice by doctor",

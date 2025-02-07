@@ -89,6 +89,10 @@ app.config(['$routeProvider', function($routeProvider) {
         templateUrl: "views/pages/qrscan_all.html"
     }).
 
+    when("/share_all", {
+        templateUrl: "views/pages/share_all.html"
+    }).
+
     when("/qrscan", {
         templateUrl: "views/pages/qrscan.html"
     }).
@@ -321,6 +325,12 @@ app.config(['$routeProvider', function($routeProvider) {
         controller: "ApplicationCtrl"
 
     }).
+
+    when("/shareapk", {
+        templateUrl: "views/application/shareapk.html",
+        controller: "ApplicationCtrl"
+
+    }).
   
     when("/dash_insights", {
         templateUrl: "views/application/dash_insights.html",
@@ -390,7 +400,7 @@ app.config(['$routeProvider', function($routeProvider) {
 		$location.path('/qrscan_all');
 	}
 	$rootScope.gotosharepage = function(){
-		$location.path('/sharepage');
+		$location.path('/share_all');
 	}
 	
     $rootScope.internetcheck = function() {

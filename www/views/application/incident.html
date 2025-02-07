@@ -659,6 +659,15 @@
 
                                     </tr>
 
+                                    <tr ng-show="feedback.file">
+                                        <td class="details-label" style="border: 1px solid #dddddd; padding: 10px;">{{lang.file}}</td>
+                                        <td style="border: 1px solid #dddddd; padding: 10px;">
+                                            <a ng-href="{{feedback.file}}" download="{{feedback.fileName}}" ng-show="feedback.file">
+                                                {{feedback.fileName}}
+                                            </a>
+                                        </td>
+                                    </tr>
+
                                     <tr>
                                         <td class="details-label" style="border: 1px solid #dddddd; padding: 10px;">
                                             {{lang.showpriority}}</td>

@@ -14,7 +14,7 @@
             <div class="card" style="width: 100%;">
                 <div class="card-body" style="padding: 10px; border-bottom: 2px solid rgba(0, 0, 0, 0.1);"
                     ng-repeat="feedback in ticketsData">
-                    <p class="card-text">
+                    <p class="card-text" ng-click="showResolutionComment = !showResolutionComment">
                         <span class="icon-text">
                             <i class="fa fa-id-badge"></i> <b style="margin-left: 7px;">Incident ID:</b> <span
                                 style="margin-left: 5px;">INC-{{feedback.id}}</span>
@@ -49,14 +49,35 @@
                                 style="margin-left: 5px;">{{feedback.created_on}}</span>
                         </span><br>
                         <span class="icon-text">
-                            <i class="fa fa-circle"></i> <b>Status:</b> <span style="margin-left: 5px;" ng-class="{
+                            <i class="fa fa-circle"></i> <b>Status:</b> <span style="margin-left: 5px;"
+                                ng-click="showResolutionComment = !showResolutionComment" ng-class="{
                                 'status-assigned': feedback.status === 'Assigned',
                                 'status-open': feedback.status === 'Open',
                                 'status-closed': feedback.status === 'Closed',
                                 'status-reopen': feedback.status === 'Reopen'
-                            }">{{feedback.status}}</span>
+                            }">{{feedback.status}}</span> <span ng-if="feedback.status === 'Closed'"
+                                style="margin-left: 12px; cursor: pointer;">
+                                <i class="fa fa-hand-o-left" style="margin-right: 1px; margin-top: -3px;"></i> Click for details
+                            </span>
                         </span><br>
                     </p>
+
+
+                    <span ng-if="showResolutionComment && feedback.status === 'Closed'" class="comment-text"
+                        style="display: block;">
+                        <i class="fa fa-comment"></i> <b>Resolution comment:</b>
+                        <span style="margin-left: 5px;">{{ feedback.replymessage[0].resolution_note }}</span>
+                    </span>
+                    <br>
+                    <span ng-if="showResolutionComment && feedback.status === 'Closed'" class="comment-text"
+                        style="display: block;margin-top: -13px;">
+                        <i class="fa fa-file"></i> <b>Attached File:</b>
+                        <span style="margin-left: 5px;">
+                            <a ng-href="{{ feedback.replymessage[0].picture }}" target="_blank" download>
+                                {{ feedback.replymessage[0].picture }}
+                            </a>
+                        </span>
+                    </span><br>
 
                 </div>
             </div>

@@ -8,8 +8,11 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         "IP-TICKETS-DASHBOARD": "IP",
         "OP-TICKETS-DASHBOARD": "OP",
         "PC-COMPLAINTS-DASHBOARD": "PCF",
+        "COMPLAINTS-DASHBOARD": "PCF", 
         "ISR-REQUESTS-DASHBOARD": "ISR",
+        "REQUESTS-DASHBOARD": "ISR",
         "INC-INCIDENTS-DASHBOARD": "INCIDENT",
+        "INCIDENTS-DASHBOARD": "INCIDENT",
     };
     if (localStorage.getItem("ehandor")) {
         $rootScope.profilen = JSON.parse(localStorage.getItem('ehandor'));
@@ -20,7 +23,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             }
         });
     }
-    console.log( $scope.activeModules)
+    console.log($scope.activeModules)
 
     $scope.gobackHome = function () {
         $location.path('/ticket_list_ip');
@@ -54,14 +57,14 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
 
         const fromDate = localStorage.getItem('fromDate');
         const toDate = localStorage.getItem('toDate');
-        let apiUrl = $rootScope.baseurl_main + '/ticketDashboard.php?'  + $rootScope.profilen.data.ids;
+        let apiUrl = $rootScope.baseurl_main + '/ticketDashboard.php?' + $rootScope.profilen.userid;
 
         if (fromDate && toDate) {
             $scope.fromDate = fromDate;
             $scope.toDate = toDate;
             apiUrl += `&fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
         }
-        $http.post(apiUrl, { 'module': $rootScope.TicketDepartment, 'uid': $rootScope.profilen.data.ids, fromDate, toDate })
+        $http.post(apiUrl, { 'module': $rootScope.TicketDepartment, 'uid': $rootScope.profilen.userid, fromDate, toDate })
             .then(function (response) {
                 // Assuming response contains an object with the keys: totalTicket, openTicket, closedTicket
                 const data = response.data;
@@ -89,12 +92,12 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         const fromDate = localStorage.getItem('fromDate');
         const toDate = localStorage.getItem('toDate');
         // Make HTTP POST request to fetch tickets
-        let apiUrl = $rootScope.baseurl_main + '/allTickets.php?'  + $rootScope.profilen.data.ids;
+        let apiUrl = $rootScope.baseurl_main + '/allTickets.php?' + $rootScope.profilen.userid;
 
         if (fromDate && toDate) {
             apiUrl += `&fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
         }
-        $http.post(apiUrl, { 'module': $rootScope.TicketDepartment, 'section': section, 'status': $scope.ticketType, 'uid': $rootScope.profilen.data.ids })
+        $http.post(apiUrl, { 'module': $rootScope.TicketDepartment, 'section': section, 'status': $scope.ticketType, 'uid': $rootScope.profilen.userid })
             .then(function (response) {
                 // Check if the response contains expected data
                 if (response && response.data) {
@@ -213,7 +216,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         resNote: '',
         picture: '',
         reopenDetails: '',
-        
+
         verifyDetails: '',
         describeDetails: '',
 
@@ -225,7 +228,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
 
     $scope.fileChanged = function (element) {
         var file = element.files[0];
-    
+
         if (file) {
             // Maximum file size: 10MB
             var maxSize = 10 * 1024 * 1024;
@@ -233,44 +236,38 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
                 alert("File size exceeds 10MB limit.");
                 return;
             }
-    
+
             // Allowed file extensions
-            var validExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.doc', '.docx', '.xls', '.xlsx', '.pdf'];
+            var validExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.doc', '.docx', '.xls', '.xlsx', '.pdf'];
             var fileName = file.name.toLowerCase();
-    
+
             if (!validExtensions.some(ext => fileName.endsWith(ext))) {
                 alert("Invalid file type. Please upload an image, DOC, DOCX, XLS, XLSX, or PDF file.");
                 return;
             }
-    
+
             // Read file and store base64 data
             var reader = new FileReader();
             reader.onload = function (e) {
                 $scope.$apply(function () {
                     $scope.form.pictureName = file.name;
-                    $scope.form.pictureData = e.target.result;
+                    $scope.form.pictureData = e.target.result.split(',')[1]; // Store only base64 data
                 });
             };
             reader.readAsDataURL(file);
         } else {
-            // No file selected, remove picture field (optional upload)
+            // No file selected, remove picture fields
             $scope.$apply(function () {
                 $scope.form.pictureName = null;
                 $scope.form.pictureData = null;
             });
         }
     };
-    
-    
+
+
+
     // Address, close and describe(incident) code
     $scope.submitForm = function () {
-
-        if (!$scope.form.picture) {
-            // No file selected
-            $scope.form.picture = null;
-            $scope.form.pictureName = null;
-            $scope.form.pictureData = null;
-        }
 
         const payload = {
             ticketId: $scope.ticketDetail.ticketId,
@@ -280,13 +277,17 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             rca: $scope.form.rca,
             capa: $scope.form.capa,
             resNote: $scope.form.resNote,
-            picture: $scope.form.picture ? {
-                filename: $scope.form.pictureName,
-                filedata: $scope.form.pictureData.split(',')[1]
-            } : null ,
             comment: $scope.form.comment,
-            module: $rootScope.TicketDepartment
+            module: $rootScope.TicketDepartment,
+            name: $rootScope.profilen.data.name
         };
+
+        if ($scope.form.pictureName && $scope.form.pictureData) {
+            payload.picture = {
+                filename: $scope.form.pictureName,
+                filedata: $scope.form.pictureData
+            };
+        }
 
         // Send the data to your server
         $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
@@ -324,7 +325,8 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             status: $scope.ticketDetail.status,
             reopenDetails: $scope.form.reopenDetails,
             verifyDetails: $scope.form.verifyDetails,
-            module: $rootScope.TicketDepartment
+            module: $rootScope.TicketDepartment,
+            name: $rootScope.profilen.data.name
         };
 
         $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
@@ -355,7 +357,8 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             departmentTransfer: $scope.form.departmentTransfer,
             sourceDepartmentTransfer: $scope.ticketDetail.departmentid,
             transferComments: $scope.form.transferComments,
-            module: $rootScope.TicketDepartment
+            module: $rootScope.TicketDepartment,
+            name: $rootScope.profilen.data.name
         };
 
         $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
@@ -381,7 +384,9 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             status: $scope.ticketDetail.status,
             assignTo: $scope.form.AssignUser,
             assignDetails: $scope.form.assignDetails,
-            module: $rootScope.TicketDepartment
+            module: $rootScope.TicketDepartment,
+            name: $rootScope.profilen.data.name
+
         };
 
         $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
@@ -405,7 +410,9 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             status: $scope.ticketDetail.status,
             reAssignTo: $scope.form.AssignUser,
             assignDetails: $scope.form.assignDetails,
-            module: $rootScope.TicketDepartment
+            module: $rootScope.TicketDepartment,
+            name: $rootScope.profilen.data.name
+
         };
 
         $http.post($rootScope.baseurl_main + '/save-ticket-details.php', payload)
@@ -423,7 +430,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
                 alert('There was an error reopening the ticket.');
             });
     };
-    
+
     // Dropdown state
     $scope.isDropdownOpen = false;
     $scope.isModalOpen = false;
@@ -492,10 +499,10 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
         return { fromDate, toDate };
     }
 
-    $scope.selectedPeriod = localStorage.getItem('selectedPeriod') || 'Last 30 Days' ;
+    $scope.selectedPeriod = localStorage.getItem('selectedPeriod') || 'Last 30 Days';
     $scope.isDropdownOpen = false;
 
-    $scope.loadDataForPeriod = function(period) {
+    $scope.loadDataForPeriod = function (period) {
         console.log("Loading data for:", period);
     };
 
@@ -551,7 +558,7 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
 
     $scope.setupapplication = function () {
         $scope.moduleCategories = {};
-    
+
         // Define the API endpoints
         const endpoints = [
             { url: '/ward.php', key: 'IP' },
@@ -560,22 +567,22 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             { url: '/esr_wards.php', key: 'ISR' },
             { url: '/incident_wards.php', key: 'INCIDENT' }
         ];
-    
+
         // Create an array 
         let requests = endpoints.map((endpoint) => {
             const apiUrl = $rootScope.baseurl_main + endpoint.url;
             return fetchModuleData(apiUrl, endpoint.key);
         });
-    
+
         Promise.all(requests).then(() => {
             console.log('All modules loaded:', $scope.moduleCategories);
         });
-    
+
         // Function to fetch data
         function fetchModuleData(apiUrl, moduleKey) {
             return $http.get(apiUrl).then(
                 function (response) {
-                    
+
                     // Store the question_set in the moduleCategories object
                     $scope.moduleCategories[moduleKey] = response.data.question_set || [];
                     $scope.moduleCategories[moduleKey]['user'] = response.data.user || [];
@@ -588,9 +595,9 @@ app.controller('TicketCtrl', function ($rootScope, $scope, $http, $location, $wi
             );
         }
     };
-    
+
     $scope.setupapplication();
-    
+
 
 
 });

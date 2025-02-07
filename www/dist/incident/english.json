@@ -93,6 +93,8 @@
    "attach_img":"Attach image",
    "image":"Attached image",
    "attach_file": "Upload Documents",
+   "file":"Attached file",
+
 
    "incident_Type":"Incident Severity",
    "showincident_type":"Incident Severity",
