@@ -67,7 +67,7 @@ app.controller('TicketCtrlUser', function ($rootScope, $scope, $http, $location,
         const toDate = localStorage.getItem('toDate');
 
         // Build the API URL with or without date range parameters
-        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_api/' + $rootScope.profilen.data.ids;
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_api/' + $rootScope.profilen.userid;
 
         if (fromDate && toDate) {
             $scope.fromDate = fromDate;
@@ -109,7 +109,7 @@ app.controller('TicketCtrlUser', function ($rootScope, $scope, $http, $location,
         const toDate = localStorage.getItem('toDate');
 
         // Build the API URL with or without date range parameters
-        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_opf/' + $rootScope.pageType + '/' + $rootScope.profilen.data.ids;
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_opf/' + $rootScope.pageType + '/' + $rootScope.profilen.userid;
 
         if (fromDate && toDate) {
             apiUrl += `?fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
@@ -150,7 +150,7 @@ app.controller('TicketCtrlUser', function ($rootScope, $scope, $http, $location,
         const toDate = localStorage.getItem('toDate');
 
         // Build the API URL with or without date range parameters
-        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_ipd/' + $rootScope.pageType + '/' + $rootScope.profilen.data.ids;
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_ipd/' + $rootScope.pageType + '/' + $rootScope.profilen.userid;
 
         if (fromDate && toDate) {
             apiUrl += `?fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;
@@ -190,7 +190,7 @@ app.controller('TicketCtrlUser', function ($rootScope, $scope, $http, $location,
         const toDate = localStorage.getItem('toDate');
 
         // Build the API URL with or without date range parameters
-        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_incident/' + $rootScope.pageType + '/' + $rootScope.profilen.data.ids;
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_incident/' + $rootScope.pageType + '/' + $rootScope.profilen.userid;
 
         if (fromDate && toDate) {
             apiUrl += `?tdate=${encodeURIComponent(fromDate)}&fdate=${encodeURIComponent(toDate)}`;
@@ -230,7 +230,7 @@ app.controller('TicketCtrlUser', function ($rootScope, $scope, $http, $location,
         const toDate = localStorage.getItem('toDate');
 
         // Build the API URL with or without date range parameters
-        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_isr/' + $rootScope.pageType + '/' + $rootScope.profilen.data.ids;
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_isr/' + $rootScope.pageType + '/' + $rootScope.profilen.userid;
 
         if (fromDate && toDate) {
             apiUrl += `?tdate=${encodeURIComponent(fromDate)}&fdate=${encodeURIComponent(toDate)}`;
@@ -318,7 +318,7 @@ app.controller('TicketCtrlUser', function ($rootScope, $scope, $http, $location,
         const toDate = localStorage.getItem('toDate');
 
         // Build the API URL with or without date range parameters
-        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_pcf/' + $rootScope.pageType + '/' + $rootScope.profilen.data.ids;
+        let apiUrl = $rootScope.baseurl_main_live + 'view/user_activity_pcf/' + $rootScope.pageType + '/' + $rootScope.profilen.userid;
 
         if (fromDate && toDate) {
             apiUrl += `?fdate=${encodeURIComponent(fromDate)}&tdate=${encodeURIComponent(toDate)}`;

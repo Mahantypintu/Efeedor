@@ -109,6 +109,14 @@ app.config(['$routeProvider', function ($routeProvider) {
             templateUrl: "views/pages/sharepage.html"
         }).
 
+        when("/sharepage_ip", {
+            templateUrl: "views/pages/sharepage_ip.html"
+        }).
+
+        when("/sharepage_op", {
+            templateUrl: "views/pages/sharepage_op.html"
+        }).
+
         when("/wardlist", {
             templateUrl: "views/application/wardlist.html",
             controller: "ApplicationCtrl"
@@ -389,6 +397,7 @@ app.config(['$routeProvider', function ($routeProvider) {
     $rootScope.baseurl_main = 'https://dev.efeedor.com/api';
     $rootScope.baseurl_main_live = 'https://dev.efeedor.com/';
     $rootScope.baseurl = 'https://dev.efeedor.com';
+    $rootScope.baseurl_login = 'https://dev.efeedor.com/login';
     $rootScope.weblink = 'http://dev.efeedor.com/ipfeedback';
     //$location.path('/');
     $rootScope.loginactive = true;
@@ -420,6 +429,15 @@ app.config(['$routeProvider', function ($routeProvider) {
     $rootScope.gohome = function () {
         $location.path('/profile');
     }
+
+    $rootScope.go_scan = function () {
+        $location.path('/qrscan_all');
+    }
+
+    $rootScope.go_share = function () {
+        $location.path('/share_all');
+    }
+
     //Module list
     $rootScope.handover = true;
     $rootScope.nurshingnotes = true;
@@ -517,6 +535,7 @@ app.config(['$routeProvider', function ($routeProvider) {
     $rootScope.profilen = {};
     if (localStorage.getItem("ehandor")) {
         $rootScope.profilen = JSON.parse(localStorage.getItem('ehandor'));
+
         // console.log($rootScope.profilen);
     }
 
@@ -525,6 +544,7 @@ app.config(['$routeProvider', function ($routeProvider) {
         //VISHNU: ADDED FOR LOGO OFLINE
         if (localStorage.getItem("setting_data")) {
             $rootScope.setting_data = JSON.parse(localStorage.getItem("setting_data"));
+            localStorage.setItem("android_apk", $rootScope.setting_data.android_apk || "");
         }
         // if (localStorage.getItem("setting_data")) {
         //     console.log('SETTING IS THERE');
@@ -724,47 +744,74 @@ app.config(['$qProvider', function ($qProvider) {
 }]);
 
 
-// function shareApp(event) {
-//     event.preventDefault(); // Prevents default navigation
-
-//     if (navigator.share) {
-//         navigator.share({
-//             title: 'Check out this App',
-//             text: 'Download and try this amazing app!',
-//             url: 'https://your-app-link.com'
-//         })
-//         .then(() => console.log('Shared successfully'))
-//         .catch((error) => console.log('Error sharing:', error));
-//     } else {
-//         alert('Sharing is not supported on this device.');
-//     }
-// }
 
 
+
+// Share App Function
 function shareApp(event) {
     event.preventDefault(); // Prevent default navigation
 
-    document.addEventListener("deviceready", function () {
-        var filePath = cordova.file.externalDataDirectory + "EF-DEV.apk"; // Path to APK file
+    var android_apk = localStorage.getItem("android_apk");
 
-        // Check if the file exists before sharing
-        window.resolveLocalFileSystemURL(filePath, function (fileEntry) {
-            console.log("File found at:", fileEntry.nativeURL);
+    // Debugging
+    console.log("Sharing APK Path:", android_apk);
 
-            window.plugins.socialsharing.share(
-                'Check out this amazing app!',  // Message
-                'My App',  // Subject
-                fileEntry.nativeURL,  // File path
-                null,      // URL (set to null if not needed)
-                function () { console.log('Shared successfully'); },
-                function (error) { console.log('Error sharing:', error); }
-            );
-        }, function (error) {
-            console.error("File not found. Ensure the APK exists at:", filePath, error);
-            alert("APK file not found. Please download or move it to the correct location.");
-        });
-    });
+    if (!android_apk) {
+        alert("No APK file found. Please check the app settings.");
+        return;
+    }
+
+    // Show a temporary loader
+    let loader = document.createElement("div");
+    loader.style.position = "fixed";
+    loader.style.top = "50%";
+    loader.style.left = "50%";
+    loader.style.transform = "translate(-50%, -50%)";
+    loader.style.background = "rgba(0, 0, 0, 0.8)";
+    loader.style.color = "#fff";
+    loader.style.padding = "10px 20px";
+    loader.style.borderRadius = "8px";
+    loader.style.fontSize = "16px";
+    loader.style.fontWeight = "bold";
+    loader.style.display = "flex";
+    loader.style.alignItems = "center";
+    loader.style.gap = "10px";
+    loader.style.zIndex = "9999"; // Ensure it appears on top
+    loader.style.whiteSpace = "nowrap";
+
+    // Add spinner
+    let spinner = document.createElement("div");
+    spinner.style.width = "16px";
+    spinner.style.height = "16px";
+    spinner.style.border = "3px solid #fff";
+    spinner.style.borderTop = "3px solid transparent";
+    spinner.style.borderRadius = "50%";
+    spinner.style.animation = "spin 1s linear infinite";
+
+    loader.appendChild(spinner);
+    loader.appendChild(document.createTextNode("Preparing to share..."));
+    document.body.appendChild(loader);
+
+    // Add spinner animation
+    let style = document.createElement("style");
+    style.innerHTML = `@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`;
+    document.head.appendChild(style);
+
+    window.plugins.socialsharing.share(
+        'Check out this amazing app!',  // Message
+        'My App',  // Subject
+        android_apk,  // APK file URL or path
+        null,        // No file attachment
+        function () { console.log('Shared successfully'); document.body.removeChild(loader); },
+        function (error) { console.log('Error sharing:', error); document.body.removeChild(loader); }
+    );
 }
+
+
+
+
+
+
 
 
 

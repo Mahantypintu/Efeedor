@@ -10,16 +10,29 @@
 
             <!-- Add an icon and link here -->
             <p style="margin-left: 25px;">
-                <button>
+                <!-- <button>
                     <a href="{{baseurl}}" style="text-decoration: none;">
                         <i class="fa fa-globe" style="margin-right: 5px;"></i>
                         Click here to open the link
                     </a>
+                </button> -->
+
+                <button ng-click="openLink()">
+                    <i class="fa fa-globe" style="margin-right: 5px;"></i>
+                    Click here to open the link
                 </button>
+                
             </p>
         </div>
 
         <!-- /.box-body -->
     </div>
 
+    <div>
+        <a href="#!/profile">
+            <button class="btn btn-primary"
+                style="text-align: left;width: 80px;margin-left: 20px; margin-top: 172px; margin-bottom: 50px; font-size: 20px;">Back</button>
+        </a>
+    </div>
+    
 </div>

@@ -1,66 +1,77 @@
-<div class="loginpage"  ng-controller="ApplicationCtrl"   >
+<div class="loginpage" ng-controller="ApplicationCtrl">
 
-		<div class="box box-primary profilepage" style="background: rgba(255,255,255,0.5);
+	<div class="box box-primary profilepage" style="background: rgba(255,255,255,0.5);
     box-shadow: none;">
-            <div class="box-body box-profile " style="text-align:center;">
-				<p>&nbsp;</p>
-				<h3 style="margin-top: 31%;">Share feedback form online link</h3>
-				<p>&nbsp;</p>
-				<ul class="sharebutton">
-					<li><a ng-click="shareviamessage(1)"><i class="fa fa-comment "></i></a></li>
-					<li><a ng-click="shareviamessage(2)"><i class="fa fa-whatsapp"></i></a></li>
-					<li><a ng-click="shareviamessage(3)"><i class="fa fa-envelope-o"></i></a></li>
-					
-				</ul>
+		<div class="box-body box-profile " style="text-align:center;">
+			<p>&nbsp;</p>
+			<h3 style="margin-top: 20%; font-size: 21px;">Share feedback form online link to Share IP concern/ request
+				form link via SMS, WhatsApp and Email</h3>
+			<p>&nbsp;</p>
+			<ul class="sharebutton">
+				<li><a ng-click="shareviamessage(1)"><i class="fa fa-comment "></i></a></li>
+				<li><a ng-click="shareviamessage(2)"><i class="fa fa-whatsapp"></i></a></li>
+				<li><a ng-click="shareviamessage(3)"><i class="fa fa-envelope-o"></i></a></li>
 
-             
+			</ul>
 
-			</div>
-            <!-- /.box-body -->
+
+
 		</div>
-    <input type="button" style="display:none;" id="ongoback" ng-click="gohome()">
-    <input type="button" style="display:none;" id="send_message_now" onclick="send_message_now_fun()">
-  
+		<!-- /.box-body -->
+	</div>
+	<input type="button" style="display:none;" id="ongoback" ng-click="go_share()">
+	<input type="button" style="display:none;" id="send_message_now" onclick="send_message_now_fun()">
+
+	<div>
+		<a href="#!/share_all">
+			<button class="btn btn-primary"
+				style="text-align: left;width: 80px;margin-left: 14px; margin-top: 225px; margin-bottom: 50px; font-size: 20px;">Back</button>
+		</a>
+	</div>
+
+
 </div>
 <style>
-ul.sharebutton li {
-    float: left;
-    width: 30%;
-    list-style: none;
-   background: #55c4a9;
-    margin: 5px;
-    padding: 3px !important;
-    /* font-size: 17px; */
-}
-ul.sharebutton {
-    margin: 0px;
-    padding: 0px;
-}
-ul.sharebutton li a {
-    color: #fff;
-    font-size: 38px;
-    padding: 0px;
-    margin: 0px;
-}
+	ul.sharebutton li {
+		float: left;
+		width: 30%;
+		list-style: none;
+		background: #55c4a9;
+		margin: 5px;
+		padding: 3px !important;
+		/* font-size: 17px; */
+	}
+
+	ul.sharebutton {
+		margin: 0px;
+		padding: 0px;
+	}
+
+	ul.sharebutton li a {
+		color: #fff;
+		font-size: 38px;
+		padding: 0px;
+		margin: 0px;
+	}
 </style>
 <script>
-function send_message_now_fun(){
-//alert(1);
-	var message = localStorage.getItem("online_feedback");
-	var messagelink = localStorage.getItem("messagelink");
-	var type = localStorage.getItem("type_message");
-	//alert(type);
-	if(type == 1){
-		
-		window.plugins.socialsharing.shareViaSMS(message, null, null, messagelink)
-	}
-	if(type == 2){
-		
-		window.plugins.socialsharing.shareViaWhatsApp(message, null, null, messagelink)
-	}
-	if(type == 3){
-		
-		window.plugins.socialsharing.shareViaEmail(message, null, null, messagelink)
-	}
-} 
+	function send_message_now_fun() {
+		//alert(1);
+		var message = localStorage.getItem("online_feedback");
+		var messagelink = localStorage.getItem("messagelink");
+		var type = localStorage.getItem("type_message");
+		//alert(type);
+		if (type == 1) {
+
+			window.plugins.socialsharing.shareViaSMS(message, null, null, messagelink)
+		}
+		if (type == 2) {
+
+			window.plugins.socialsharing.shareViaWhatsApp(message, null, null, messagelink)
+		}
+		if (type == 3) {
+
+			window.plugins.socialsharing.shareViaEmail(message, null, null, messagelink)
+		}
+	} 
 </script>

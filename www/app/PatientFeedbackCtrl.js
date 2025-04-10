@@ -16936,6 +16936,15 @@ app.controller(
     $scope.recommend1_definite_grey = -1;
 
 
+    $scope.$watch('recommend1_definite_grey', function (newVal) {
+      document.getElementById('npsdtractor').style.display = 'none'; // Hide by default
+
+      if (newVal >= 0 && newVal <= 6) {
+        document.getElementById('npsdtractor').style.display = 'block'; // Show for values 0-6
+      }
+    });
+
+
     $scope.savefeedback = function () {
       if (
         $scope.recommend1_definite_grey == 0 ||
@@ -16947,13 +16956,13 @@ app.controller(
         return false;
       }
 
-       if (
-			($scope.feedback.recommend1Score >= 0 && $scope.feedback.recommend1Score <= 3) &&
-			($scope.feedback.detractorcomment === "" || $scope.feedback.detractorcomment === undefined)
-		) {
-			alert("Please describe reason for low rating");
-			return false;
-		}
+      if (
+        ($scope.feedback.recommend1Score >= 0 && $scope.feedback.recommend1Score <= 3) &&
+        ($scope.feedback.detractorcomment === "" || $scope.feedback.detractorcomment === undefined)
+      ) {
+        alert("Please describe reason for low rating");
+        return false;
+      }
       /*if($scope.attendantValue == true){
       if($scope.feedback.relationshipText == '' || $scope.feedback.relationshipText == undefined){
         alert("Please provide relation with Attendant")
@@ -16963,7 +16972,7 @@ app.controller(
 
       $rootScope.loader = true;
 
-    
+
       $scope.feedback.loginemail = $rootScope.profilen.data.email;
 
       $scope.feedback.patientType = "In-Patient";

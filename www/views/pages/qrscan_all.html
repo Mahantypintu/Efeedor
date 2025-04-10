@@ -1,7 +1,13 @@
 <div class="loginpage" ng-controller="ApplicationCtrl">
 
-    <div class="box box-primary profilepage" style="background: rgba(255,255,255,0.5); box-shadow: none;">
-        <div class="box-body box-profile " style="text-align:center; ">
+    <div class="box box-primary profilepage" style="box-shadow: none;">
+
+        <div class="page-heading" style="margin-top: 60px; margin-left: 18px;">
+            <h4 style="font-size: 17px;">Use the buttons below to open the QR codes, allowing patients to access the respective forms and provide feedback on IP discharge, OP feedback, or raise any concerns or requests during their stay.
+            </h4>
+        </div>
+
+        <div class="box-body box-profile " style="text-align:center; margin-top: -60px;">
             <!-- Buttons for different QR scan options -->
             <a class="btn btn-success btn-block" style="width: 65%; height: 40px; padding: 9px; border-radius: 5px; font-size: 16px; box-shadow: 0px 1px 1px rgba(0,0,0,0.5); border:none; margin-bottom: 30px; margin-left: 60px; margin-top: 100px;" href="#!/qrscan_ip">
                 <i class="fa fa-qrcode" aria-hidden="true"></i> IP feedback QR code
@@ -9,7 +15,7 @@
             <a class="btn btn-primary btn-block" style="width: 65%; height: 40px; padding: 9px; border-radius: 5px; font-size: 16px; box-shadow: 0px 1px 1px rgba(0,0,0,0.5); border:none; margin-bottom: 30px; margin-left: 60px; margin-top: 40px;" href="#!/qrscan_op">
                 <i class="fa fa-qrcode" aria-hidden="true"></i> OP feedback QR code
             </a>
-            <a class="btn btn-warning btn-block" style="width: 65%; height: 40px; padding: 9px; border-radius: 5px; font-size: 16px; box-shadow: 0px 1px 1px rgba(0,0,0,0.5); border:none; margin-bottom: 30px; margin-left: 60px; margin-top: 40px;" href="#!/qrscan">
+            <a class="btn btn-warning btn-block" style="background-color: #DB6B97; width: 65%; height: 40px; padding: 9px; border-radius: 5px; font-size: 16px; box-shadow: 0px 1px 1px rgba(0,0,0,0.5); border:none; margin-bottom: 30px; margin-left: 60px; margin-top: 40px;" href="#!/qrscan">
                 <i class="fa fa-qrcode" aria-hidden="true"></i> IP complaint/ request
             </a>
 
@@ -17,5 +23,12 @@
         
     </div>
     <input type="button" style="display:none;" id="ongoback" ng-click="gohome()">
+
+    <div>
+		<a href="#!/profile">
+			<button class="btn btn-primary"
+				style="text-align: left;width: 80px;margin-left: 15px; margin-top: 90px; margin-bottom: 50px; font-size: 20px;">Back</button>
+		</a>
+	</div>
 
 </div>

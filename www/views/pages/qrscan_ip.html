@@ -3,7 +3,7 @@
     <div class="box box-primary profilepage" style="background: rgba(255,255,255,0.5); box-shadow: none;">
         <div class="box-body box-profile " style="text-align:center; ">
             <p>&nbsp;</p>
-            <h3 style="margin-top: 31%;">Scan QR code to open the Inpatient discharge feedback form</h3>
+            <h3 style="margin-top: 20%; font-size: 21px;">Scan QR code to open the Inpatient discharge feedback form</h3>
             <p>&nbsp;</p>
             <img src="{{setting_data.ip_qr_code_image}}" style="width:270px; margin:0px auto; height:auto;">
 
@@ -12,6 +12,13 @@
         </div>
         <!-- /.box-body -->
     </div>
-    <input type="button" style="display:none;" id="ongoback" ng-click="gohome()">
+    <input type="button" style="display:none;" id="ongoback" ng-click="go_scan()">
+
+    <div>
+        <a href="#!/qrscan_all">
+            <button class="btn btn-primary"
+                style="text-align: left;width: 80px;margin-left: 14px; margin-top: 200px; margin-bottom: 50px; font-size: 20px;">Back</button>
+        </a>
+    </div>
 
 </div>

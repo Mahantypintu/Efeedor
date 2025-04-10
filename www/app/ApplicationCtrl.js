@@ -324,7 +324,7 @@ app.controller('ApplicationCtrl', function($rootScope, $scope, $http, $location,
 	
 	$scope.shareviamessage = function(type){
 		//alert(2);
-		var message = 'Kindly open the below weblink and give your valuable feedbacks:'+$rootScope.setting_data.online_feedback;
+		var message = 'Hi, Kindly use the below link to raise your concern or request during your stay.: '+$rootScope.setting_data.online_feedback;
 		console.log(message);
 		localStorage.setItem("online_feedback", message);
 		localStorage.setItem("messagelink", $rootScope.setting_data.online_feedback);
@@ -349,4 +349,73 @@ app.controller('ApplicationCtrl', function($rootScope, $scope, $http, $location,
 		}
 	}
 
+    $scope.shareviamessage_ip = function(type){
+		//alert(2);
+		var message = 'Hi, Kindly use the below link to provide your valuable feedback on our Inpatient services.: '+$rootScope.setting_data.ip_feedback;
+		console.log(message);
+		localStorage.setItem("ip_feedback", message);
+		localStorage.setItem("messagelink", $rootScope.setting_data.ip_feedback);
+		localStorage.setItem("type_message", type);
+		$('#send_message_now').click();
+		$('#send_message_now').click();
+		
+		
+		
+		var messagelink = $rootScope.setting_data.ip_feedback;
+		if(type == 1){
+			alert(1);
+			window.plugins.socialsharing.shareViaSMS(message, null, null, messagelink)
+		}
+		if(type == 2){
+			alert(2);
+			window.plugins.socialsharing.shareViaWhatsApp(message, null, null, messagelink)
+		}
+		if(type == 3){
+			alert(3)
+			window.plugins.socialsharing.shareViaEmail(message, null, null, messagelink)
+		}
+	}
+
+    $scope.shareviamessage_op = function(type){
+		//alert(2);
+		var message = 'Hi, Kindly use the below link to provide your valuable feedback on our Outpatient services.: '+$rootScope.setting_data.op_feedback;
+		console.log(message);
+		localStorage.setItem("op_feedback", message);
+		localStorage.setItem("messagelink", $rootScope.setting_data.op_feedback);
+		localStorage.setItem("type_message", type);
+		$('#send_message_now').click();
+		$('#send_message_now').click();
+		
+		
+		
+		var messagelink = $rootScope.setting_data.op_feedback;
+		if(type == 1){
+			alert(1);
+			window.plugins.socialsharing.shareViaSMS(message, null, null, messagelink)
+		}
+		if(type == 2){
+			alert(2);
+			window.plugins.socialsharing.shareViaWhatsApp(message, null, null, messagelink)
+		}
+		if(type == 3){
+			alert(3)
+			window.plugins.socialsharing.shareViaEmail(message, null, null, messagelink)
+		}
+	}
+
+
+    $scope.openLink = function () {
+        if ($rootScope.profilen && $rootScope.profilen.userid) {
+            var userId = $rootScope.profilen.userid;
+            var url = $rootScope.baseurl_login + "/?userid=" + userId;
+            window.open(url, '_blank'); // Opens in a new tab
+        } else {
+            alert("User ID not found!");
+        }
+    };
+    
+
 })
+
+
+

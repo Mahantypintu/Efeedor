@@ -855,6 +855,17 @@ app.controller('PatientFeedbackCtrlOP', function ($rootScope, $scope, $http, $lo
 
 
     $scope.recommend1_definite_grey = -1;
+
+
+    $scope.$watch('recommend1_definite_grey', function (newVal) {
+        document.getElementById('npsdtractor').style.display = 'none'; // Hide by default
+
+        if (newVal >= 0 && newVal <= 6) {
+            document.getElementById('npsdtractor').style.display = 'block'; // Show for values 0-6
+        }
+    });
+
+
     $scope.savefeedbackOP = function () {
         if ($scope.recommend1_definite_grey == 0 || $scope.recommend1_definite_grey > 0) {
             console.log('ok');
@@ -864,12 +875,12 @@ app.controller('PatientFeedbackCtrlOP', function ($rootScope, $scope, $http, $lo
         }
 
         if (
-			($scope.feedback.recommend1Score >= 0 && $scope.feedback.recommend1Score <= 3) &&
-			($scope.feedback.detractorcomment === "" || $scope.feedback.detractorcomment === undefined)
-		) {
-			alert("Please describe reason for low rating");
-			return false;
-		}
+            ($scope.feedback.recommend1Score >= 0 && $scope.feedback.recommend1Score <= 3) &&
+            ($scope.feedback.detractorcomment === "" || $scope.feedback.detractorcomment === undefined)
+        ) {
+            alert("Please describe reason for low rating");
+            return false;
+        }
 
         //if ($scope.feedback.staffname === '' || typeof $scope.feedback.staffname === 'undefined') {
         // alert('Please enter staff name');

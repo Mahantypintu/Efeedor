@@ -570,12 +570,10 @@
                         </div>
                      </div>
                      
-                     <div class="textbox hidden form-group " id="textBoxContainer">
-
-                        <br>
-
-                        <input class="form-control " placeholder="{{lang.detractor}}"
-                           ng-model="feedback.detractorcomment" style="display: table;margin:0 auto;">
+                     <div>
+                        <input type="text" id="npsdtractor" ng-model="feedback.detractorcomment" style="display:none; width: 100%; margin-top: 7px;" placeholder="Please describe reason for low rating">
+                        <input type="text" id="npspassive" ng-model="feedback.passivecomment" style="display:none;" placeholder="Passive feedback...">
+                        <input type="text" id="npspromoter" ng-model="feedback.promotercomment" style="display:none;" placeholder="Promoter feedback...">
                      </div>
 
 
@@ -741,7 +739,7 @@
                            class="btn btn-default pull-left" type="button" id="prev15"
                            ng-click="prev2()">{{lang.previous}}</button>
                         <button style="width: 120px; height: 40px; font-size:18px ;margin-top: 3%;"
-                           ng-show="loader ==  false" class="btn btn-primary pull-right" type="button" id="next16"
+                           ng-show="loader ==  false" ng-disabled="loader" class="btn btn-primary pull-right" type="button" id="next16"
                            ng-click="savefeedback()">{{lang.submit}}</button>
                      </div>
                   </div>
