@@ -3,9 +3,30 @@ app.controller('TicketCtrlUser', function ($rootScope, $scope, $http, $location,
         $(window).scrollTop(0);
     }, 0);
 
+    $scope.activeModules = [];
+    // Mapping of keys to their respective names
+    const moduleMapping = {
+        "IP-FEEDBACKS-DASHBOARD": "IP",
+        "IP-TICKETS-DASHBOARD": "IP",
+        "OP-FEEDBACKS-DASHBOARD": "OP",
+        "OP-TICKETS-DASHBOARD": "OP",
+        "PC-COMPLAINTS-DASHBOARD": "PCF",
+        "COMPLAINTS-DASHBOARD": "PCF",
+        "ISR-REQUESTS-DASHBOARD": "ISR",
+        "REQUESTS-DASHBOARD": "ISR",
+        "INC-INCIDENTS-DASHBOARD": "INCIDENT",
+        "INCIDENTS-DASHBOARD": "INCIDENT",
+    };
     if (localStorage.getItem("ehandor")) {
         $rootScope.profilen = JSON.parse(localStorage.getItem('ehandor'));
+        
+        angular.forEach(moduleMapping, (moduleName, key) => {
+            if ($rootScope.profilen[key]) {
+                $scope.activeModules.push(moduleName);
+            }
+        });
     }
+    console.log($scope.activeModules)
 
 
 
@@ -467,5 +488,5 @@ app.controller('TicketCtrlUser', function ($rootScope, $scope, $http, $location,
 
 
 
-    
+
 });

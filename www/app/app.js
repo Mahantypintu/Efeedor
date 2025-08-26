@@ -394,11 +394,11 @@ app.config(['$routeProvider', function ($routeProvider) {
 }]).run(['$rootScope', '$http', '$browser', '$timeout', "$route", "$location", "$window", function ($rootScope, $http, $browser, $timeout, $route, $location, $window) {
     $rootScope.youimage = 'dist/img/maleavatar.png';
     //localStorage.removeItem('ehandor');
-    $rootScope.baseurl_main = 'https://dev.efeedor.com/api';
-    $rootScope.baseurl_main_live = 'https://dev.efeedor.com/';
-    $rootScope.baseurl = 'https://dev.efeedor.com';
-    $rootScope.baseurl_login = 'https://dev.efeedor.com/login';
-    $rootScope.weblink = 'http://dev.efeedor.com/ipfeedback';
+    $rootScope.baseurl_main = 'https://staging.efeedor.com/api';
+    $rootScope.baseurl_main_live = 'https://staging.efeedor.com/';
+    $rootScope.baseurl = 'https://staging.efeedor.com';
+    $rootScope.baseurl_login = 'https://staging.efeedor.com/login';
+    $rootScope.weblink = 'http://staging.efeedor.com/ipfeedback';
     //$location.path('/');
     $rootScope.loginactive = true;
     $rootScope.activesubmenu = false;
